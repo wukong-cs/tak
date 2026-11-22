@@ -1,0 +1,712 @@
+{
+ "kitap": "TYT Not Kitabı · 1. sürüm",
+ "bolumler": [
+  {
+   "no": 1,
+   "baslik": "Yazım ve Noktalama",
+   "ders": "Türkçe · TDE 9",
+   "sorular": [
+    {
+     "id": "S1",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "Y2, Y5, Y7, Y10",
+     "cozum": "Akrabalık adı özel addan sonra küçük yazılır: Ayşe teyze (Y2). A'da \"ilçesi\" küçük (Y5), B'de tarih bildirmeyen gün adı küçük (Y10), D'de kurum adına gelen ek kesmesiz (Y7): hepsi doğru."
+    },
+    {
+     "id": "İ1",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "Y5, Y7, Y8, Y9",
+     "cozum": "\"ilçesi\" tür adıdır, adın parçası değildir: Seydişehir ilçesinde (Y5). C'de üniversite bir kurumdur, ekin kesmesiz yazılması doğrudur (Y7)."
+    },
+    {
+     "id": "S2",
+     "tip": "ÖSYM ayarı",
+     "cevap": "D",
+     "kural": "B1, B7, B8, B9",
+     "cozum": "\"bir şey\" ayrı yazılır (B8). \"herkes\" kalıplaşmış bitişik, \"de\" bağlaç ayrı, \"çarpıvermek\" -ı ile kurulmuş birleşik fiil (B7), \"doğasever\" -sever ile kurulmuş sıfat (B9)."
+    },
+    {
+     "id": "İ2",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "B1, B2",
+     "cozum": "\"de\" çıkarılınca cümle bozulmuyor (\"Annem bu kitabı okumak istiyor\"): bağlaçtır, ayrı yazılır, Annem de (B1). \"Sanki\" kalıplaşmış bitişiktir (B2)."
+    },
+    {
+     "id": "S3",
+     "tip": "ÖSYM ayarı",
+     "cevap": "B",
+     "kural": "N4, N1, N6",
+     "cozum": "Konuşmayı başlatan \"sordum\" ve \"anlattı\"dan sonra iki nokta (N4). \"vardı\" ile cümle bitti: nokta (N1). \"Ne oldu, hatırlıyor musunuz?\" soru bildiren sıralı cümle: arada virgül, sonda soru işareti (N6)."
+    },
+    {
+     "id": "İ3",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "N2, N3, N1",
+     "cozum": "Eş görevli kelimeler virgülle ayrılır (N2). İçinde virgül bulunan iki grup (\"elma, armut\" ile \"domates, biber\") birbirinden noktalı virgülle ayrılır (N3). Cümle sonu nokta (N1)."
+    },
+    {
+     "id": "S4",
+     "tip": "ÖSYM ayarı",
+     "cevap": "A",
+     "kural": "Y4, Y7, Y12",
+     "cozum": "Kurum adlarına gelen ekler kesmeyle ayrılmaz: Türk Dil Kurumunun (Y7). E doğrudur: -ce ile türeyen dil adına gelen ek kesmesiz yazılır (Y4)."
+    },
+    {
+     "id": "İ4",
+     "tip": "İkizi",
+     "cevap": "E",
+     "kural": "Y4, Y12, N1",
+     "cozum": "-ce ile türeyen dil adına gelen ek kesmeyle ayrılmaz: İngilizceden (Y4). C'de THY \"te-he-ye\" okunur, ek \"nin\" doğru (Y12)."
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "baslik": "Ses, Yapı, Sözcük Türleri, Öge",
+   "ders": "Türkçe · TDE 9-10",
+   "sorular": [
+    {
+     "id": "S1",
+     "tip": "ÖSYM ayarı",
+     "cevap": "D",
+     "kural": "S4",
+     "cozum": "ağız + ı → ağzı: ikinci hecedeki dar ünlü düştü (S4). A sertleşme, C ünsüz düşmesi ve ünlü daralması, E kaynaştırma."
+    },
+    {
+     "id": "İ1",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "S5",
+     "cozum": "ufak + cık → ufacık: k düştü (S5). C'deki \"oğlu\" ünlü düşmesidir, E'deki \"bekliyorum\" ünlü daralması."
+    },
+    {
+     "id": "S2",
+     "tip": "ÖSYM ayarı",
+     "cevap": "A",
+     "kural": "E1, E2, E3",
+     "cozum": "göz-le-m-ci-ler (E2, E3). B: \"neyi kaydetti? değişimi\" → -i belirtme hâli. C: -le burada \"ile\"dir. D: -ti kip eki, çekimdir. E: -ki sıfat yapan ektir."
+    },
+    {
+     "id": "İ2",
+     "tip": "İkizi",
+     "cevap": "C",
+     "kural": "E2, E3",
+     "cozum": "ev-ler-imiz-den: çokluk, iyelik, ayrılma hâli; üçü de çekim. Diğerlerinde -lık, -cı, -lı yapım ekleri var."
+    },
+    {
+     "id": "S3",
+     "tip": "ÖSYM ayarı",
+     "cevap": "A",
+     "kural": "T4, T5, Ö",
+     "cozum": "B: yönelme eki almış isim, yer tamlayıcısı. C: ek almamış yön zarfı, zarf tümleci. D: durum zarfı. E: \"doğru\" burada edattır (T5)."
+    },
+    {
+     "id": "İ3",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "T4, Ö",
+     "cozum": "\"dışarıya\" yönelme eki almış: isimdir, cümlede yer tamlayıcısıdır. Ek almamış \"dışarı, yukarı, ileri\" yön zarfıdır, zarf tümleci olur."
+    },
+    {
+     "id": "S4",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "Ö",
+     "cozum": "\"Yağmurdan kaçan yolcular\" tek öbek: özne. \"durağın küçük çatısı altında\": nerede? yer tamlayıcısı. \"otobüsü\": neyi? belirtili nesne. \"sessizce\": nasıl? E, Apotemi 15'teki hatanın aynısı: nesne atlanmış."
+    },
+    {
+     "id": "İ4",
+     "tip": "İkizi",
+     "cevap": "E",
+     "kural": "Ö",
+     "cozum": "Özne gizli (biz). \"Kütüphanedeki eski kitapları\": neyi? belirtili nesne. \"öğrencilere\": kime? yer tamlayıcısı. \"hafta sonuna kadar\": ne zamana kadar? \"kadar\" edatıyla kurulan öbek, zarf tümleci."
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "baslik": "Temel Sayılar",
+   "ders": "Matematik · MAT 9-10",
+   "sorular": [
+    {
+     "id": "S1",
+     "tip": "ÖSYM ayarı",
+     "cevap": "B",
+     "kural": "A2",
+     "cozum": "Kesişim (1, 4): 1 ve 4 hariç. Tam sayılar 2 ve 3."
+    },
+    {
+     "id": "İ1",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "A2, A3",
+     "cozum": "Birinci koşul: −1, 0, 1, 2, 3, 4, 5. Bunlardan 0'a uzaklığı en az 2 olanlar 2, 3, 4, 5."
+    },
+    {
+     "id": "S2",
+     "tip": "ÖSYM ayarı",
+     "cevap": "A",
+     "kural": "A3",
+     "cozum": "Merkez (48 + 52) ÷ 2 = 50, yarıçap (52 − 48) ÷ 2 = 2. Uçlar dahil: ≤."
+    },
+    {
+     "id": "İ2",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "A3",
+     "cozum": "Katsayıyı dışarı al: |x − 3| < 2 → 1 < x < 5. Tam sayılar 2, 3, 4; toplam 9."
+    },
+    {
+     "id": "S3",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "Ü4, Ü5",
+     "cozum": "Ortak paranteze al: 2ˣ·(2 + 1) = 48 → 2ˣ = 16 → x = 4."
+    },
+    {
+     "id": "İ3",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "Ü4, Ü5",
+     "cozum": "3ˣ·(9 − 1) = 72 → 3ˣ = 9 → x = 2."
+    },
+    {
+     "id": "S4",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "K5",
+     "cozum": "a·b = 2 − 1 = 1 (iki kare farkı). a/b: pay ve paydayı √2 + 1 ile çarp → (√2 + 1)² ÷ 1 = 3 + 2√2. Toplam 4 + 2√2."
+    },
+    {
+     "id": "İ4",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "K5",
+     "cozum": "1/x = (√3 − √2) ÷ (3 − 2) = √3 − √2. Toplam 2√3."
+    },
+    {
+     "id": "S5",
+     "tip": "ÖSYM ayarı",
+     "cevap": "D",
+     "kural": "Ö1",
+     "cozum": "İki kare farkı: (1001 − 999)(1001 + 999) = 2 · 2000 = 4000."
+    },
+    {
+     "id": "İ5",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "Ö1",
+     "cozum": "x² − y² = (x − y)(x + y) → 39 = 3 · (x + y) → x + y = 13. x − y = 3 ile topla: 2x = 16, x = 8."
+    },
+    {
+     "id": "S6",
+     "tip": "ÖSYM ayarı",
+     "cevap": "E",
+     "kural": "B1",
+     "cozum": "36 = 4 · 9. 4: son iki basamak \"4b\" 4'ün katı → b = 0, 4, 8. 9: 7 + a + 4 + b = 11 + a + b, 9'un katı → a + b = 7 ya da 16. b = 8, a = 8 olursa 16 (7848 = 36 · 218)."
+    },
+    {
+     "id": "İ6",
+     "tip": "İkizi",
+     "cevap": "C",
+     "kural": "B1",
+     "cozum": "15 = 3 · 5. b = 0 ise rakam toplamı 12 + a, 3'ün katı → a = 0, 3, 6, 9 (4 sayı). b = 5 ise 17 + a → a = 1, 4, 7 (3 sayı). Toplam 7."
+    },
+    {
+     "id": "S7",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "E1",
+     "cozum": "En büyük eş kare → EBOB(72, 120) = 24. Parça sayısı (72 ÷ 24) · (120 ÷ 24) = 3 · 5 = 15."
+    },
+    {
+     "id": "İ7",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "E1",
+     "cozum": "EKOK(12, 18) = 36 dakika. 08.36, 09.12, 09.48, 10.24, 11.00, 11.36; sıradaki 12.12 süreyi aşar. 6 kez."
+    },
+    {
+     "id": "S8",
+     "tip": "ÖSYM ayarı",
+     "cevap": "B",
+     "kural": "B3",
+     "cozum": "360 = 2³ · 3² · 5. Tek bölenlerde 2 olmaz: 3² · 5 → (2 + 1)(1 + 1) = 6."
+    },
+    {
+     "id": "İ8",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "B3",
+     "cozum": "120 = 4 · 30. 4'ün katı bölen sayısı 30'un bölen sayısı kadardır: 30 = 2·3·5 → 2·2·2 = 8 (4, 8, 12, 20, 24, 40, 60, 120)."
+    },
+    {
+     "id": "S9",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "İ1",
+     "cozum": "Her veriye aynı sayı eklenince merkez ölçüleri o kadar kayar (I, II); yayılım değişmez, standart sapma aynı kalır (III yanlış)."
+    },
+    {
+     "id": "İ9",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "İ1",
+     "cozum": "Çarpınca merkez ve yayılım ölçülerinin hepsi 2 katına çıkar: açıklık 35'ten 70'e çıkar (II yanlış)."
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "baslik": "Üçgenler",
+   "ders": "Matematik · Geometri 9-10",
+   "sorular": [
+    {
+     "id": "S1",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "Açıortay açıları",
+     "cozum": "İki iç açıortay arası 90° + A/2 = 125°. Neden: B/2 + C/2 = (180 − 70)/2 = 55, BDC üçgeninde 180 − 55 = 125."
+    },
+    {
+     "id": "İ1",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "Açıortay açıları",
+     "cozum": "İç ve dış açıortay arasındaki açı A/2'dir: A = 64°."
+    },
+    {
+     "id": "S2",
+     "tip": "ÖSYM ayarı",
+     "cevap": "B",
+     "kural": "G5, G6",
+     "cozum": "Geniş açı: |BC|² > 36 + 81 = 117, yani en az 11. Üçgen eşitsizliği: 15'ten küçük. 11, 12, 13, 14."
+    },
+    {
+     "id": "İ2",
+     "tip": "İkizi",
+     "cevap": "C",
+     "kural": "G5, G6",
+     "cozum": "B dar: |AC|² < 25 + 144 = 169, yani 13'ten küçük. Eşitsizlik: 7 < |AC| < 17. En büyük 12. 16 seçtiysen yalnız G5'i kullandın."
+    },
+    {
+     "id": "S3",
+     "tip": "ÖSYM ayarı",
+     "cevap": "D",
+     "kural": "G8, G9",
+     "cozum": "Lambanın tepesi, Tahsin'in başı ve gölgenin ucu aynı doğruda: iki benzer dik üçgen (AA). 1,5 / 4,5 = gölge / (6 + gölge), yani 6 + gölge = 3 · gölge, gölge 3 m."
+    },
+    {
+     "id": "İ3",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "G8, G9",
+     "cozum": "k = 4/10 = 2/5, alan oranı 4/25. A(ABC) = 8 · 25/4 = 50, dörtgen 50 − 8 = 42. 12 ya da 20 seçtiysen alan oranında k² yerine k kullandın."
+    },
+    {
+     "id": "S4",
+     "tip": "ÖSYM ayarı",
+     "cevap": "D",
+     "kural": "G10",
+     "cozum": "Öklid: |AH|² = 4 · 9 = 36, |AH| = 6. |BC| = 13, alan 13 · 6 / 2 = 39."
+    },
+    {
+     "id": "İ4",
+     "tip": "İkizi",
+     "cevap": "C",
+     "kural": "G12, G10",
+     "cozum": "Hipotenüse ait kenarortay hipotenüsün yarısı: |AC| = 13. Pisagor: |BC|² = 169 − 25 = 144, |BC| = 12."
+    },
+    {
+     "id": "S5",
+     "tip": "ÖSYM ayarı",
+     "cevap": "D",
+     "kural": "G11, G10",
+     "cozum": "30-60-90: 60°nin karşısı 2√3 ise kısa kenar 2, hipotenüs (merdiven) 4. Yeni alt uzaklık 3: yükseklik √(16 − 9) = √7."
+    },
+    {
+     "id": "İ5",
+     "tip": "İkizi",
+     "cevap": "A",
+     "kural": "G13",
+     "cozum": "Karşı kenar |BC| = 3k, komşu |AC| = 4k, hipotenüs 5k. B'nin komşusu |BC|: cos B = 3/5. Kısa yol: sin A = cos B."
+    },
+    {
+     "id": "S6",
+     "tip": "ÖSYM ayarı",
+     "cevap": "B",
+     "kural": "G19",
+     "cozum": "a² = 25 + 64 − 2 · 5 · 8 · ½ = 49, a = 7. √89 seçtiysen −2bc·cos A terimini unuttun, √129 seçtiysen işareti ters aldın."
+    },
+    {
+     "id": "İ6",
+     "tip": "İkizi",
+     "cevap": "C",
+     "kural": "G19",
+     "cozum": "En büyük açı en uzun kenarın karşısında: 49 = 9 + 25 − 30·cos A, cos A = −1/2, A = 120°."
+    },
+    {
+     "id": "S7",
+     "tip": "ÖSYM ayarı",
+     "cevap": "B",
+     "kural": "G17",
+     "cozum": "Aynı yükseklik: A(ADC) = 36 · 1/3 = 12. EDC ile EAC'nin tabanları (ED = EA) ve C'den yükseklikleri eşit: A(EDC) = 12/2 = 6."
+    },
+    {
+     "id": "İ7",
+     "tip": "İkizi",
+     "cevap": "C",
+     "kural": "G15",
+     "cozum": "Kenarortaylar üçgeni alanları eşit 6 parçaya ayırır, GDC bunlardan biri: 54/6 = 9."
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "baslik": "Fizik 9-10",
+   "ders": "Fizik · FİZ 9-10",
+   "sorular": [
+    {
+     "id": "S1",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "F1, F2",
+     "cozum": "Kuvvet türetilmiş ve vektörel, sıcaklık temel ve skaler. Akım temel niceliktir ama skalerdir: temel niceliklerin hiçbiri vektörel değildir."
+    },
+    {
+     "id": "İ1",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "F1, F2",
+     "cozum": "İvmenin yönü vardır, vektöreldir (II yanlış). Enerjinin yönü yoktur, türetilmiştir (III doğru)."
+    },
+    {
+     "id": "S2",
+     "tip": "ÖSYM ayarı",
+     "cevap": "D",
+     "kural": "F4",
+     "cozum": "Q ve m eşit, c ile ΔT ters orantılı: c(X) = c(Y)/2. Kütleler eşit ama öz ısılar farklı: ısı sığaları (m·c) farklı. Y'nin öz ısısı iki kat: aynı ΔT için iki kat ısı."
+    },
+    {
+     "id": "İ2",
+     "tip": "İkizi",
+     "cevap": "A",
+     "kural": "F5, F4",
+     "cozum": "Sıcaklığın sabit kaldığı 60 °C erime sıcaklığı. Erirken sıcaklık sabit ama iç enerji artar. Katı 10 °C/dk, sıvı 7,5 °C/dk ısınıyor: yavaş ısınan sıvının öz ısısı büyüktür."
+    },
+    {
+     "id": "S3",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "F9",
+     "cozum": "Eğim 20/4 = 5. İki üçgenin alanı ½ · 4 · 20 = 40'ar metre. Toplam alan 40 + 6 · 20 + 40 = 200 m."
+    },
+    {
+     "id": "İ3",
+     "tip": "İkizi",
+     "cevap": "C",
+     "kural": "F9",
+     "cozum": "Hız-zaman grafiğinin altı yamuk: (8 + 20)/2 · 4 = 56. 80 seçtiysen son hızı, 32 seçtiysen ilk hızı ortalama sandın."
+    },
+    {
+     "id": "S4",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "F12",
+     "cozum": "Kaybedilen yükseklik 3,2 m: g·Δh = v²/2, yani 32 = v²/2, v² = 64, v = 8. Kütle sadeleşir. 6 seçtiysen 1,8 m'yi, 10 seçtiysen 5 m'yi kullandın."
+    },
+    {
+     "id": "İ4",
+     "tip": "İkizi",
+     "cevap": "C",
+     "kural": "F10",
+     "cozum": "Kaldırırken 50 N kuvvet, 1 m yol: 50 J. Koridorda kuvvet yukarı, yer değiştirme yatay: dik oldukları için iş sıfır. Sabit hız: kinetik enerji değişmez."
+    },
+    {
+     "id": "S5",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "F13",
+     "cozum": "Paralel kısım 4/2 = 2 Ω, toplam 6 Ω: I = 12/6 = 2 A. Özdeş iki kola eşit bölünür: 1'er A. V₁ = 2 · 4 = 8 V; paralel kısma 4 V kalır."
+    },
+    {
+     "id": "İ5",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "F13",
+     "cozum": "Eşdeğer direnç 6 Ω'dan 8 Ω'a çıkar, ana akım 2 A'den 1,5 A'e iner. R₂'nin gerilimi 1,5 · 4 = 6 V: artar. Sıra hep aynı: eşdeğer direnç, ana akım, kollar."
+    },
+    {
+     "id": "S6",
+     "tip": "ÖSYM ayarı",
+     "cevap": "D",
+     "kural": "F18",
+     "cozum": "Frekansı kaynak belirler. Sığda sürat azalır; v = λ·f ve f sabit olduğundan λ kısalır."
+    },
+    {
+     "id": "İ6",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "F16",
+     "cozum": "Sürat ortama bağlı, değişmez: v = 4 · 5 = 20 cm/s. Yeni dalga boyu 20/10 = 2 cm. 8 seçtiysen frekansla dalga boyunu doğru orantılı sandın."
+    },
+    {
+     "id": "S7",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "F19",
+     "cozum": "Ses mekanik dalgadır, katılarda en hızlıdır. Yükseklik frekansa bağlıdır; genliğe bağlı olan şiddettir."
+    },
+    {
+     "id": "İ7",
+     "tip": "İkizi",
+     "cevap": "E",
+     "kural": "F20",
+     "cozum": "Boyuna P dalgası daha hızlıdır. Enine S dalgası sıvıda yayılmaz. İkisi de ortam ister: mekanik."
+    },
+    {
+     "id": "S8",
+     "tip": "ÖSYM ayarı",
+     "cevap": "B",
+     "kural": "F6",
+     "cozum": "Aynı madde: kütle ağırlıklı ortalama (200 · 20 + 100 · 80)/300 = 40. 50 seçtiysen kütleleri hesaba katmadın."
+    },
+    {
+     "id": "İ8",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "F7",
+     "cozum": "İletim hızı kesit alanı ve sıcaklık farkıyla artar, kalınlıkla azalır: yalıtım levhası duvarı kalınlaştırır."
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "baslik": "Kimya 9-10",
+   "ders": "Kimya · KİM 9-10",
+   "sorular": [
+    {
+     "id": "S1",
+     "tip": "ÖSYM ayarı",
+     "cevap": "B",
+     "kural": "Piktogram",
+     "cozum": "Daire üstündeki alev oksitleyiciyi gösterir. A yanıcı, C aşındırıcı, D patlayıcı, E çevre için tehlikeli piktogramının anlamıdır."
+    },
+    {
+     "id": "İ1",
+     "tip": "İkizi",
+     "cevap": "C",
+     "kural": "Piktogram",
+     "cozum": "Ünlem işareti tahriş edici ve zararlı maddeyi gösterir. Kanserojen için göğsünde yıldız olan insan silueti kullanılır."
+    },
+    {
+     "id": "S2",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "Tepkime türleri",
+     "cozum": "İki sulu çözeltiden suda çözünmeyen katı (k) oluşuyor. A yanma, B asit-baz, D analiz, E sentez."
+    },
+    {
+     "id": "İ2",
+     "tip": "İkizi",
+     "cevap": "C",
+     "kural": "KM2",
+     "cozum": "Erime hâl değişimidir, yeni madde oluşmaz. Isı alışverişi tek başına kimyasal değişimi göstermez."
+    },
+    {
+     "id": "S3",
+     "tip": "ÖSYM ayarı",
+     "cevap": "E",
+     "kural": "KM3",
+     "cozum": "Mol kütlesi 16 g/mol: 0,5 · 16 = 8 g. 0,5 · 6 · 10²³ = 3 · 10²³ molekül. Her molekülde 4 H: 2 mol H atomu."
+    },
+    {
+     "id": "İ3",
+     "tip": "İkizi",
+     "cevap": "A",
+     "kural": "KM3",
+     "cozum": "Mol kütleleri 64 ve 32: 64 g alınırsa 1 mol SO₂, 2 mol O₂. Molekül sayıları farklı. O atomu: SO₂'de 2 mol, O₂'de 4 mol."
+    },
+    {
+     "id": "S4",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "KM5",
+     "cozum": "Mol / katsayı: N₂ için 2/1 = 2, H₂ için 3/3 = 1; H₂ biter. 3 mol H₂ 1 mol N₂ harcar ve 2 mol NH₃ verir. Artan N₂ 1 mol."
+    },
+    {
+     "id": "İ4",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "KM6",
+     "cozum": "CaCO₃ 100 g/mol: 50 g = 0,5 mol. Teorik CaO 0,5 · 56 = 28 g. Verim 14/28 · 100 = %50."
+    },
+    {
+     "id": "S5",
+     "tip": "ÖSYM ayarı",
+     "cevap": "D",
+     "kural": "Boyle, KM7",
+     "cozum": "Boyle: sıcaklık sabitken hacim azalınca basınç artar. Ortalama kinetik enerji yalnız sıcaklığa bağlıdır, değişmez. Aynı tanecikler daha küçük hacimde: birim hacimdeki sayı artar."
+    },
+    {
+     "id": "İ5",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "KM7, KM8",
+     "cozum": "He (4) CH₄'ten (16) hafif: hızlıdır. Sıcaklık aynı: ortalama kinetik enerji eşit. Yayılma hızı miktara bağlı değildir."
+    },
+    {
+     "id": "S6",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "KM10",
+     "cozum": "300 g su 100 g'ın 3 katı. 60 °C'de 150 g, 20 °C'de 90 g çözünür: 150 − 90 = 60 g çöker. 20 seçtiysen 100 g su için hesapladın."
+    },
+    {
+     "id": "İ6",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "KM10",
+     "cozum": "Doymuş çözeltide 40 g tuz 140 g çözeltidedir; 70 g bunun yarısı: 20 g. 28 seçtiysen 40 g'ı 100 g çözeltiye göre aldın."
+    },
+    {
+     "id": "S7",
+     "tip": "ÖSYM ayarı",
+     "cevap": "B",
+     "kural": "KM12",
+     "cozum": "Tanecik derişimleri 0,1; 0,2; 0,3 M. Kaynama noktası tanecik derişimiyle artar; donma noktası sıralaması bunun tersidir."
+    },
+    {
+     "id": "İ7",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "KM12",
+     "cozum": "Çözünen eklemek donma noktasını düşürür, kaynama noktasını yükseltir (II yanlış). Koligatif özellik tanecik derişimine bağlıdır."
+    },
+    {
+     "id": "S8",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "KM11",
+     "cozum": "n = 8/40 = 0,2 mol, V = 0,25 L: M = 0,2 / 0,25 = 0,8. 0,2 seçtiysen mol sayısını derişim sandın."
+    },
+    {
+     "id": "İ8",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "KM11",
+     "cozum": "Çözünen tanecik sayısı değişmez: M₁V₁ = M₂V₂, 2 · 100 = M₂ · 400, M₂ = 0,5. 8 seçtiysen oranı ters kurdun."
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "baslik": "Biyoloji 10",
+   "ders": "Biyoloji · BİY 10",
+   "sorular": [
+    {
+     "id": "S1",
+     "tip": "ÖSYM ayarı",
+     "cevap": "D",
+     "kural": "BY1",
+     "cozum": "Glikolizde 4 ATP üretilir, 2'si harcanır: net 2. 6 CO₂'nin 2'si pirüvat oksidasyonunda çıkar. Su, ETS'nin sonunda O₂ elektronları ve hidrojen iyonlarını alınca oluşur."
+    },
+    {
+     "id": "İ1",
+     "tip": "İkizi",
+     "cevap": "C",
+     "kural": "BY1",
+     "cozum": "ETS mitokondrinin iç zarındadır (kristalar). Prokaryotta ETS hücre zarında bulunur."
+    },
+    {
+     "id": "S2",
+     "tip": "ÖSYM ayarı",
+     "cevap": "E",
+     "kural": "BY2",
+     "cozum": "Fermantasyon glikolizle başlar; pirüvat CO₂ vererek etil alkole çevrilir. Ekmek hamurunu kabartan bu CO₂'dir."
+    },
+    {
+     "id": "İ2",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "BY2",
+     "cozum": "Pirüvat (3C) laktik asite (3C) çevrilir, karbon kaybı yok: CO₂ çıkmaz. Fermantasyon yalnız 2 ATP verir."
+    },
+    {
+     "id": "S3",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "BY3",
+     "cozum": "Safra enzim içermez; yağları damlacıklara ayırır, bu mekanik sindirimdir. Yağların kimyasal sindirimi ince bağırsakta enzimlerle olur."
+    },
+    {
+     "id": "İ3",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "BY3",
+     "cozum": "Glikoz zaten yapı birimidir (monosakkarit). Öteki dördü önce yapı birimlerine ayrılmalıdır."
+    },
+    {
+     "id": "S4",
+     "tip": "ÖSYM ayarı",
+     "cevap": "B",
+     "kural": "BY6",
+     "cozum": "I mutualizm, II kommensalizm. Parazitlikte parazit (bit) yarar görür, konak (insan) zarar görür."
+    },
+    {
+     "id": "İ4",
+     "tip": "İkizi",
+     "cevap": "D",
+     "kural": "BY6",
+     "cozum": "Kene parazittir (+ / −). A, B ve E mutualizm (+ / +), C kommensalizm (+ / 0)."
+    },
+    {
+     "id": "S5",
+     "tip": "ÖSYM ayarı",
+     "cevap": "D",
+     "kural": "BY9, BY10",
+     "cozum": "Enerji her basamakta azalır, en çok üreticidedir. Parçalanmayan madde üst basamakta birikir. Bir üst basamağa ancak yaklaşık %10'u geçer."
+    },
+    {
+     "id": "İ5",
+     "tip": "İkizi",
+     "cevap": "B",
+     "kural": "BY9",
+     "cozum": "Üretici 100 000 → birincil 10 000 → ikincil 1 000 → üçüncül 100. 1 000 seçtiysen üçüncül tüketicinin dördüncü basamak olduğunu atladın."
+    },
+    {
+     "id": "S6",
+     "tip": "ÖSYM ayarı",
+     "cevap": "C",
+     "kural": "BY7",
+     "cozum": "Hiç toprak olmayan yerde başladığı için birincil süksesyondur. Süksesyon ilerledikçe tür çeşitliliği artar."
+    },
+    {
+     "id": "İ6",
+     "tip": "İkizi",
+     "cevap": "E",
+     "kural": "BY8",
+     "cozum": "S eğrisi: kaynak sınırlıdır, birey sayısı arttıkça birey başına kaynak azalır ve büyüme taşıma kapasitesinde dengelenir."
+    },
+    {
+     "id": "S7",
+     "tip": "ÖSYM ayarı",
+     "cevap": "B",
+     "kural": "BY11",
+     "cozum": "Ayrıştırıcılar ölü maddeyi solunumla parçalar ve karbonu CO₂ olarak atmosfere geri verir."
+    },
+    {
+     "id": "İ7",
+     "tip": "İkizi",
+     "cevap": "E",
+     "kural": "BY12",
+     "cozum": "Üçü de doğru: bağlama (bakteriler, şimşek), bitkilerin kullanması ve ayrıştırıcılarla geri kazanma döngünün halkalarıdır."
+    }
+   ]
+  }
+ ]
+}

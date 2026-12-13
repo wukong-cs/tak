@@ -1,0 +1,142 @@
+{
+ "surum": 1,
+ "sema": {
+  "bolum": "\"101\" gibi bölüm no → { baslik, kazanim[], kartlar[], meb_ornek[], gorseller[] }",
+  "kart.tip": "kavram | formul | tuzak | ornek | ipucu",
+  "kart.govde": "Markdown; satır içi $...$, blok $$...$$ (KaTeX)",
+  "kart.kazanim": "Kartın bağlı olduğu resmî öğrenme çıktısı kodları",
+  "meb_ornek": "Faz 2: { kaynak, yil, gorsel (data/gorsel/...png), soru_md, cevap, cozum_md }",
+  "gorseller": "Faz 2: { src, alt, kaynak } — resimli özet şeritleri"
+ },
+ "bolumler": {
+  "101": {
+   "baslik": "Sayılar, Sayı Kümeleri ve Aralıklar",
+   "kazanim": [
+    "MAT.9.1.2",
+    "MAT.9.1.3",
+    "MAT.9.1.4"
+   ],
+   "kartlar": [
+    {
+     "tip": "kavram",
+     "baslik": "Sayı kümelerinin zinciri",
+     "kazanim": [
+      "MAT.9.1.3"
+     ],
+     "govde": "$$\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}, \\qquad \\mathbb{Q}\\cup\\mathbb{Q}^{\\prime} = \\mathbb{R},\\quad \\mathbb{Q}\\cap\\mathbb{Q}^{\\prime} = \\varnothing$$\n\n- Doğal sayılar $\\mathbb{N}=\\{0,1,2,\\dots\\}$, sayma sayıları $\\mathbb{N}^{+}=\\{1,2,3,\\dots\\}$\n- Rasyonel: $\\mathbb{Q}=\\left\\{\\frac{a}{b} : a,b\\in\\mathbb{Z},\\ b\\neq 0\\right\\}$ — devirli ondalıklar da rasyoneldir: $0,\\overline{3}=\\frac{1}{3}$\n- İrrasyonel ($\\mathbb{Q}^{\\prime}$): kesir olarak yazılamaz; $\\sqrt{2},\\ \\sqrt[3]{5},\\ \\pi,\\ e$"
+    },
+    {
+     "tip": "formul",
+     "baslik": "Aralık gösterimi",
+     "kazanim": [
+      "MAT.9.1.2"
+     ],
+     "govde": "| Gösterim | Küme | Uçlar |\n|---|---|---|\n| $[a,b]$ | $\\{x\\in\\mathbb{R}: a\\le x\\le b\\}$ | kapalı |\n| $(a,b)$ | $\\{x\\in\\mathbb{R}: a< x< b\\}$ | açık |\n| $[a,b)$ | $\\{x\\in\\mathbb{R}: a\\le x< b\\}$ | yarı açık |\n| $(-\\infty,a]$ | $\\{x\\in\\mathbb{R}: x\\le a\\}$ | sınırsız |\n\nAralıklar kümedir: kesişim $\\cap$, birleşim $\\cup$, fark $\\setminus$ ve tümleme sayı doğrusunda yapılır."
+    },
+    {
+     "tip": "formul",
+     "baslik": "İşlem özellikleri",
+     "kazanim": [
+      "MAT.9.1.4"
+     ],
+     "govde": "- Değişme: $a+b=b+a,\\ \\ ab=ba$\n- Birleşme: $(a+b)+c=a+(b+c)$\n- Dağılma: $a(b+c)=ab+ac$\n- Etkisiz eleman: toplamada $0$, çarpmada $1$\n- Ters eleman: $a$ için toplamaya göre $-a$, çarpmaya göre $\\frac{1}{a}\\ (a\\neq 0)$"
+    },
+    {
+     "tip": "tuzak",
+     "baslik": "Sınav tuzağı · “irrasyonel + irrasyonel”",
+     "kazanim": [
+      "MAT.9.1.3"
+     ],
+     "govde": "İki irrasyonelin toplamı ya da çarpımı **rasyonel olabilir**: $\\sqrt{2}+(-\\sqrt{2})=0$, $\\ \\sqrt{2}\\cdot\\sqrt{8}=4$.\n\nAma rasyonel $\\neq 0$ ile irrasyonelin toplamı/çarpımı **her zaman irrasyoneldir**: $3+\\sqrt{2}\\notin\\mathbb{Q}$."
+    },
+    {
+     "tip": "tuzak",
+     "baslik": "Sınav tuzağı · köşeli parantez",
+     "kazanim": [
+      "MAT.9.1.2"
+     ],
+     "govde": "$\\infty$ bir sayı değildir; ucuna **asla** köşeli parantez yazılmaz: $[2,\\infty)$ doğru, $[2,\\infty]$ yanlış.\n\n$[-2,3)$ aralığındaki tam sayılar $-2,-1,0,1,2$ → **5 tane**; $3$ dahil değil."
+    },
+    {
+     "tip": "tuzak",
+     "baslik": "Sınav tuzağı · görünüşe aldanma",
+     "kazanim": [
+      "MAT.9.1.3"
+     ],
+     "govde": "- $\\sqrt{9}=3$, $\\sqrt{0{,}25}=0{,}5$ → rasyonel; kök işareti irrasyonel demek değildir.\n- $\\pi$ irrasyoneldir ama $\\frac{22}{7}$ ve $3{,}14$ rasyoneldir (yalnızca yaklaşık değer).\n- $0$ doğal sayıdır; $0$’ın çarpmaya göre tersi yoktur."
+    },
+    {
+     "tip": "ipucu",
+     "baslik": "İlk hamle",
+     "kazanim": [
+      "MAT.9.1.2"
+     ],
+     "govde": "Aralık sorusunda önce **sayı doğrusunu çiz**, açık uca boş, kapalı uca dolu nokta koy; kesişim/birleşimi şekilden oku."
+    }
+   ],
+   "meb_ornek": [],
+   "gorseller": []
+  },
+  "301": {
+   "baslik": "Fizik Bilimi ve Kariyer Keşfi",
+   "kazanim": [
+    "FİZ.9.1.1",
+    "FİZ.9.1.2",
+    "FİZ.9.1.3",
+    "FİZ.9.1.4"
+   ],
+   "kartlar": [
+    {
+     "tip": "kavram",
+     "baslik": "Fizik nedir?",
+     "kazanim": [
+      "FİZ.9.1.1"
+     ],
+     "govde": "Madde ve enerjiyi, bunların birbiriyle etkileşimini inceleyen; gözlem ve deneyle evrendeki olayları açıklamaya çalışan bilim. Matematiği **dil** olarak kullanır; kimya, biyoloji, astronomi, müzik gibi alanlarla iç içedir."
+    },
+    {
+     "tip": "kavram",
+     "baslik": "Programdaki 8 alt dal (sınır bu kadar)",
+     "kazanim": [
+      "FİZ.9.1.2"
+     ],
+     "govde": "| Alt dal | İlgi alanı | Örnek |\n|---|---|---|\n| Mekanik | kuvvet, hareket, denge | asansör, köprü, roket |\n| Elektromanyetizma | elektrik yükü, akım, manyetizma | elektrik motoru, pusula |\n| Termodinamik | ısı, sıcaklık, enerji dönüşümü | buzdolabı, motor verimi |\n| Optik | ışık, görme | gözlük, gökkuşağı, fiber optik |\n| Katı hâl fiziği | katıların yapısı, iletkenlik | yarı iletken, transistör, LED |\n| Atom fiziği | elektron–çekirdek sistemi, enerji düzeyleri | lazer, spektrum |\n| Nükleer fizik | çekirdek, radyoaktivite | nükleer santral, MR/PET |\n| Yüksek enerji ve plazma | temel parçacıklar; iyonlaşmış gaz | CERN; şimşek, kutup ışıkları |"
+    },
+    {
+     "tip": "formul",
+     "baslik": "Bilime yön verenler",
+     "kazanim": [
+      "FİZ.9.1.3"
+     ],
+     "govde": "- **İbnülheysem** — optiğin kurucularından; ışığın gözden çıkmadığını, cisimden göze geldiğini savundu.\n- **Hazini** — terazi ve özkütle ölçümleri: $d=\\dfrac{m}{V}$\n- **Isaac Newton** — hareket yasaları ve kütle çekimi: $F_{\\text{net}}=m\\cdot a$\n- **Albert Einstein** — görelilik; kütle–enerji eşdeğerliği: $E=mc^{2}$"
+    },
+    {
+     "tip": "tuzak",
+     "baslik": "Sınav tuzağı · atom mu nükleer mi?",
+     "kazanim": [
+      "FİZ.9.1.2"
+     ],
+     "govde": "Elektronların enerji düzeyleri, lazer, spektrum → **atom fiziği**. Çekirdeğin yapısı, fisyon/füzyon, radyoaktif bozunma → **nükleer fizik**. “Atom bombası” adına aldanma: çekirdek tepkimesidir, nükleer fiziktir."
+    },
+    {
+     "tip": "tuzak",
+     "baslik": "Sınav tuzağı · aynı cihaz, farklı dal",
+     "kazanim": [
+      "FİZ.9.1.2"
+     ],
+     "govde": "Soru hangi **olguyu** soruyor, ona bak: güneş panelinde ışığın soğurulması optik/katı hâl, üretilen akımın taşınması elektromanyetizma, panelin ısınması termodinamik. Cihaz adı değil, olgu belirleyicidir."
+    },
+    {
+     "tip": "ipucu",
+     "baslik": "Kariyer keşfi",
+     "kazanim": [
+      "FİZ.9.1.4"
+     ],
+     "govde": "Fizikle çalışan kurumlar: TÜBİTAK, TENMAK (nükleer enerji ve maden), TUSAŞ, ASELSAN, Türkiye Uzay Ajansı, CERN. Meslekler: fizikçi, mühendis (elektrik-elektronik, nükleer, malzeme), medikal fizikçi, astrofizikçi."
+    }
+   ],
+   "meb_ornek": [],
+   "gorseller": []
+  }
+ }
+}

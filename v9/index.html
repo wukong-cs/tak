@@ -1,153 +1,47 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TAK · TYT Soru Bankası</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#090B0E">
+<title>TAK · YKS Study OS</title>
+<meta name="description" content="TAK 2028 TYT soru bankası: QR testleri, 1–3–7–21 tekrar, video kampı, denemeler ve net takibi.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=IBM+Plex+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<style>
-:root{--ink:#1a1d24;--muted:#4b5563;--line:#d5dae1;--soft:#f3f5f8;--brand:#1B365D;--red:#B83A2D;--redbg:#fdf1ef;--green:#1f7a4d;--greenbg:#ecf7f0;--paper:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--soft);color:var(--ink);font-family:"Atkinson Hyperlegible Next",Arial,sans-serif;font-size:16px;line-height:1.45;font-variant-ligatures:no-common-ligatures}
-header{background:var(--brand);color:var(--paper);padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
-header a{color:var(--paper);text-decoration:none}
-.logo{width:34px;height:34px;flex:none}
-header h1{font-size:17px;margin:0;font-weight:700}
-header nav{margin-left:auto;display:flex;gap:6px}
-header nav a{font-size:14px;padding:5px 10px;border:1px solid rgba(255,255,255,.45);border-radius:6px}
-header nav a.on{background:var(--paper);color:var(--brand)}
-main{max-width:720px;margin:0 auto;padding:14px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
-.mono{font-family:"IBM Plex Mono",monospace;font-size:13px}
-.muted{color:var(--muted)}
-h2{font-size:20px;margin:4px 0 10px}
-.bol{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.bol .n{font-size:30px;font-weight:700;color:var(--brand);width:40px;text-align:center;font-variant-numeric:tabular-nums}
-.bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:var(--green)}
-.q{border-top:1px solid var(--line);padding:12px 0}
-.q:first-child{border-top:none}
-.qh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.tag{background:var(--brand);color:var(--paper);font-weight:700;font-size:13px;padding:2px 8px;border-radius:4px;font-variant-numeric:tabular-nums}
-.tag.ikiz{background:var(--paper);color:var(--brand);border:1.5px dashed var(--brand)}
-.opts{display:flex;gap:8px}
-.opts button{flex:1;font:inherit;font-weight:700;font-size:17px;padding:10px 0;border:1.5px solid var(--line);background:var(--paper);border-radius:8px;color:var(--ink);cursor:pointer}
-.opts button.ok{background:var(--greenbg);border-color:var(--green);color:var(--green)}
-.opts button.no{background:var(--redbg);border-color:var(--red);color:var(--red)}
-.opts button:disabled{cursor:default}
-.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:15px}
-.fb.ok{background:var(--greenbg);border-left:5px solid var(--green)}
-.fb.no{background:var(--redbg);border-left:5px solid var(--red)}
-.fb .cz{font-family:"Source Serif 4",Georgia,serif;margin-top:6px}
-.btn{font:inherit;font-size:14px;font-weight:700;padding:7px 12px;border-radius:7px;border:1.5px solid var(--brand);background:var(--paper);color:var(--brand);cursor:pointer;margin:8px 8px 0 0}
-.btn.p{background:var(--brand);color:var(--paper)}
-.empty{text-align:center;padding:30px 10px}
-.stage{font-size:12px;color:var(--muted)}
-footer{max-width:720px;margin:0 auto;padding:10px 14px 30px;font-size:13px;color:var(--muted)}
-.test-links{display:flex;gap:6px;flex-wrap:wrap}.test-link{padding:10px 12px;color:var(--brand);font-weight:700;text-underline-offset:4px}.test-link[aria-current=page]{background:var(--brand);color:white;text-decoration:none}.qh{flex-wrap:wrap}.cz{overflow-wrap:anywhere}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('tak.os.theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('tak.os.rail')==='1')document.documentElement.classList.add('rail-collapsed')}catch(e){}</script>
 </head>
 <body>
-<header>
-  <a href="#" aria-label="Ana sayfa"><svg class="logo" viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="6" fill="none" stroke="#fff" stroke-width="1.6"/><text x="17" y="22.5" text-anchor="middle" font-family="Atkinson Hyperlegible Next, Arial" font-weight="700" font-size="12.5" fill="#fff" letter-spacing=".5">TAK</text></svg></a>
-  <h1>TAK · TYT Soru Bankası</h1>
-  <nav><a href="#" id="n-ana">Bölümler</a><a href="#tekrar" id="n-tekrar">Tekrar</a></nav>
-</header>
-<main id="app"><div class="card">Yükleniyor…</div></main>
-<footer>Cevapların ve tekrar listen yalnız bu telefonda saklanır. <a href="#yedek">Yedekle / geri yükle</a></footer>
-<script>
-const KEY='tak.v9.2028', ARAL=[1,3,7,21];
-let DATA=null, S=load();
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{cevap:{},tekrar:{}}}catch(e){return {cevap:{},tekrar:{}}}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({...S,kitap:KEY}))}catch(e){}}
-function bugun(){const d=new Date();d.setHours(0,0,0,0);return d.getTime()}
-function gunEkle(n){return bugun()+n*864e5}
-function anahtar(b,q){return 'b'+b+'.'+q}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function soruBul(k){const [b,q]=k.slice(1).split('.');const bo=DATA.bolumler.find(x=>x.no==b);return bo&&{bo,s:bo.sorular.find(x=>x.id==q)}}
-function vadeli(){const t=bugun();return Object.entries(S.tekrar).filter(([k,v])=>v.vade<=t).map(([k])=>k)}
-function rozet(){const n=vadeli().length;document.getElementById('n-tekrar').textContent=n?`Tekrar (${n})`:'Tekrar'}
-function isaretle(k,dogruMu,ilkDeneme){
-  if(dogruMu&&ilkDeneme&&!S.tekrar[k]){S.cevap[k]='dogru'}
-  else if(!dogruMu){S.cevap[k]='yanlis';S.tekrar[k]={asama:0,vade:gunEkle(ARAL[0])}}
-  save();rozet()
-}
-function soruHTML(k,s,mod){
-  const kayit=S.cevap[k];
-  return `<div class="q" data-k="${k}"><div class="qh"><span class="tag ${s.tip==='İkizi'?'ikiz':''}">${esc(s.id)}</span><span class="muted">${esc(s.tip)}</span><span class="mono muted" style="margin-left:auto">${esc(s.kural)}</span></div>
-  <div class="opts">${'ABCDE'.split('').map(h=>`<button data-h="${h}">${h}</button>`).join('')}</div>
-  <div class="fbw"></div>${mod==='bolum'&&kayit?`<div class="stage">Önceki deneme: ${kayit==='dogru'?'doğru':'yanlış'}</div>`:''}</div>`
-}
-function bagla(kok,mod){
-  kok.querySelectorAll('.q').forEach(el=>{
-    const k=el.dataset.k, {s}=soruBul(k); let deneme=0;
-    el.querySelectorAll('.opts button').forEach(bt=>bt.onclick=()=>{
-      deneme++; const h=bt.dataset.h, fb=el.querySelector('.fbw');
-      if(h===s.cevap){
-        el.querySelectorAll('.opts button').forEach(x=>x.disabled=true); bt.classList.add('ok');
-        if(mod==='tekrar'){const t=S.tekrar[k];
-          if(deneme===1){t.asama++; if(t.asama>=ARAL.length){delete S.tekrar[k];S.cevap[k]='dogru'} else t.vade=gunEkle(ARAL[t.asama])}
-          else {t.asama=0;t.vade=gunEkle(ARAL[0])} save();rozet()}
-        else isaretle(k,deneme===1,deneme===1);
-        const sonra=mod==='tekrar'?(S.tekrar[k]?` Sıradaki tekrar ${ARAL[S.tekrar[k].asama]} gün sonra.`:' Bu soru tekrar listesinden çıktı.'):(deneme>1?' İlk denemede bulamadığın için tekrar listesine eklendi.':'');
-        fb.innerHTML=`<div class="fb ok"><b>Doğru.</b>${sonra}<div class="cz">${esc(s.cozum)}</div></div>`;
-      } else {
-        bt.classList.add('no'); bt.disabled=true;
-        if(deneme===1){ if(mod!=='tekrar') isaretle(k,false,true); else {S.tekrar[k].asama=0;S.tekrar[k].vade=gunEkle(1);save()}
-          fb.innerHTML=`<div class="fb no"><b>Olmadı.</b> İşlemini kontrol edip yeniden dene. Soru tekrar listene eklendi (yarın).<br><button class="btn" data-cz>Cevabı ve kaynağı göster</button></div>`;
-          fb.querySelector('[data-cz]').onclick=()=>{fb.querySelector('.fb').insertAdjacentHTML('beforeend',`<div class="cz"><b>Cevap ${s.cevap}.</b> ${esc(s.cozum)}</div>`);fb.querySelector('[data-cz]').remove()}
-        }
-      }
-    })
-  })
-}
-function ana(){
-  const v=vadeli().length;
-  let h=`<div class="card"><h2>${esc(DATA.kitap)}</h2><p class="muted" style="margin:0">Kitaptaki soruyu kâğıtta çöz, cevabını burada işaretle. Yanlışların 1, 3, 7 ve 21 gün sonra karşına tekrar çıkar.</p>${v?`<a class="btn p" href="#tekrar" style="display:inline-block;text-decoration:none">Bugün ${v} soru tekrar edilecek</a>`:''}</div>`;
-  DATA.bolumler.forEach(b=>{const top=b.sorular.length, d=b.sorular.filter(s=>S.cevap[anahtar(b.no,s.id)]==='dogru').length;
-    h+=`<a class="card bol" href="#b${b.no}"><div class="n">${b.sira}</div><div style="flex:1"><b>${esc(b.baslik)}</b><div class="muted mono">${esc(b.ders)} · ${top} soru · ${d} doğru</div><div class="bar"><i style="width:${Math.round(100*d/top)}%"></i></div></div></a>`});
-  return h
-}
-function bolum(route){
-  const match=/^(\d{3})(?:t([1-9]\d*))?$/.exec(route);
-  const section=match&&DATA.bolumler.find(item=>item.no===Number(match[1]));
-  const test=Number(match?.[2]||0);
-  const rows=section?.sorular.filter(item=>!test||item.test===test);
-  if(!rows?.length)return '<div class="card">Bölüm veya test bulunamadı. <a href="#">Bölümlere dön</a></div>';
-  const links=[...new Set(section.sorular.map(item=>item.test))].map(number=>
-    `<a class="test-link" href="#b${section.no}t${number}" aria-current="${number===test?'page':'false'}">Test ${String(number).padStart(2,'0')}</a>`).join('');
-  const heading=test?`Test ${String(test).padStart(2,'0')} · `:'';
-  return `<div class="card"><div class="mono muted">${esc(section.ders)}</div><h2>${esc(section.baslik)}</h2>
-    <p>${heading}${rows[0].id}–${rows.at(-1).id} · ${rows.length} soru</p>
-    <div class="test-links"><a class="test-link" href="#b${section.no}" aria-current="${test?'false':'page'}">Tümü</a>${links}</div></div>
-    <div class="card">${rows.map(item=>soruHTML(anahtar(section.no,item.id),item,'bolum')).join('')}</div>`
-}
-function tekrar(){
-  const ks=vadeli();
-  const bekleyen=Object.keys(S.tekrar).length-ks.length;
-  if(!ks.length) return `<div class="card empty"><h2>Bugün tekrar yok</h2><p class="muted">${bekleyen?`İleri tarihli ${bekleyen} soru bekliyor.`:'Yanlış yaptığın sorular burada birikir.'}</p><a class="btn p" href="#" style="display:inline-block;text-decoration:none">Bölümlere dön</a></div>`;
-  return `<div class="card"><h2>Bugünkü tekrar · ${ks.length} soru</h2><p class="muted" style="margin:0">Soruyu kitapta bul, yeniden çöz. İlk denemede doğruysa bir sonraki aralığa geçer (1 → 3 → 7 → 21 gün); yanlışsa başa döner.</p></div><div class="card">${ks.map(k=>{const {bo,s}=soruBul(k);return `<div class="mono muted" style="margin-top:8px">${esc(bo.ders)} · ${esc(bo.baslik)} · <span class="stage">aşama ${S.tekrar[k].asama+1}/4</span></div>`+soruHTML(k,s,'tekrar')}).join('')}</div>`
-}
-function yedek(){
-  return `<div class="card"><h2>Yedekle / geri yükle</h2><p class="muted">Telefon değiştirirken ya da ileride TAK uygulamasına geçerken kayıtlarını buradan taşırsın.</p><button class="btn p" id="ind">Yedeği indir</button><label class="btn" style="display:inline-block">Yedek yükle<input type="file" id="yuk" accept=".json" hidden></label><button class="btn" id="sil" style="border-color:var(--red);color:var(--red)">Her şeyi sıfırla</button></div>`
-}
-function goster(){
-  if(!DATA)return;
-  const h=location.hash.slice(1), app=document.getElementById('app');
-  document.getElementById('n-ana').classList.toggle('on',!h||h[0]==='b');
-  document.getElementById('n-tekrar').classList.toggle('on',h==='tekrar');
-  if(h==='tekrar'){app.innerHTML=tekrar();bagla(app,'tekrar')}
-  else if(h==='yedek'){app.innerHTML=yedek();
-    document.getElementById('ind').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...S,kitap:KEY})],{type:'application/json'}));a.download='tak-v9-yedek.json';a.click()};
-    document.getElementById('yuk').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(d.cevap&&d.tekrar&&d.kitap===KEY&&Object.keys({...d.cevap,...d.tekrar}).every(key=>/^b[1-4]\d{2}\.S\d+$/.test(key)&&soruBul(key)?.s)){S=d;save();rozet();alert('Yedek yüklendi.')}else alert('Bu yedek v9 soru bankasına ait değil.')}catch(err){alert('Bu dosya bir TAK yedeği değil.')}})};
-    document.getElementById('sil').onclick=()=>{if(confirm('Bütün cevaplar ve tekrar listesi silinsin mi?')){S={cevap:{},tekrar:{}};save();rozet();location.hash=''}}}
-  else if(h[0]==='b'){app.innerHTML=bolum(h.slice(1));bagla(app,'bolum')}
-  else app.innerHTML=ana();
-  window.scrollTo(0,0)
-}
-fetch('data/kitap1.json').then(r=>r.json()).then(d=>{DATA=d;rozet();goster()}).catch(()=>{document.getElementById('app').innerHTML='<div class="card">Veri yüklenemedi. İnternet bağlantını kontrol et.</div>'});
-addEventListener('hashchange',goster);
-</script>
+<div class="shell">
+  <aside class="rail" aria-label="Ana menü">
+    <a class="brand" href="#kokpit" aria-label="TAK ana sayfa">
+      <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true"><rect x=".5" y=".5" width="31" height="31" rx="8"/><path d="M16 8.98 21.07 7.42 28.29 6.25 24.58 12.29 20.68 10.93 18.24 12.1 17.66 20.29 16 25.75 14.34 20.29 13.76 12.1 11.32 10.93 7.42 12.29 3.71 6.25 10.93 7.42Z"/></svg>
+      <span class="brand-txt"><b>TAK</b><small>Study OS · 2028</small></span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <button class="rail-toggle" id="railToggle" type="button" aria-label="Menüyü daralt">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5"/></svg><span>Daralt</span>
+    </button>
+  </aside>
+  <div class="stage">
+    <header class="topbar">
+      <a class="brand brand-m" href="#kokpit" aria-label="TAK ana sayfa">
+        <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true"><rect x=".5" y=".5" width="31" height="31" rx="8"/><path d="M16 8.98 21.07 7.42 28.29 6.25 24.58 12.29 20.68 10.93 18.24 12.1 17.66 20.29 16 25.75 14.34 20.29 13.76 12.1 11.32 10.93 7.42 12.29 3.71 6.25 10.93 7.42Z"/></svg>
+      </a>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="top-actions">
+        <span class="sync-dot" id="syncDot" title="Yalnız bu cihaz"></span>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Temayı değiştir"></button>
+      </div>
+    </header>
+    <main id="app" tabindex="-1"><div class="boot"><div class="skeleton"></div><div class="skeleton"></div></div></main>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Alt menü"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

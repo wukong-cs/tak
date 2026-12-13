@@ -67,7 +67,7 @@ function paintTheme() {
   const t = document.documentElement.dataset.theme;
   $('#themeBtn').innerHTML = t === 'light' ? I.moon : I.sun;
   $('#themeBtn').setAttribute('aria-label', t === 'light' ? 'Koyu temaya geç' : 'Açık temaya geç');
-  document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#F4F5F7' : '#090B0E';
+  document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#F3F1EC' : '#0A0A0A';
 }
 export function setTheme(t) {
   document.documentElement.dataset.theme = t;

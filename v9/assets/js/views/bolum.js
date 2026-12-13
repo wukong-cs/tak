@@ -16,7 +16,7 @@ export function bolum({ app, crumbs, route }) {
   }
   crumbs.innerHTML = `<a href="#dersler/${ch.ders}">${esc(ch.dersObj.ad)}</a><span class="sep">/</span><b>${esc(ch.sira)} · ${esc(ch.ad)}</b>`;
   app.innerHTML = `
-  <section class="ch-hero" style="--acc:${ch.renk}">
+  <section class="ch-hero" style="--acc:${ch.renk}" data-no="${esc(ch.sira)}">
     <div class="kick"><span class="tag tag-acc">${esc(grupKisa[ch.grup] || ch.dersObj.kisa)} ${esc(ch.sira)}</span><span class="tag">Kitap ${esc(ch.dersObj.kitap)} · ${esc(ch.dersObj.ad)}</span></div>
     <h1>${esc(ch.ad)}</h1>
     <div class="sinif">${esc(ch.sinif || '')}</div>
@@ -169,7 +169,7 @@ function videoTab(el, ch) {
       <section class="card">
         <div class="card-h"><h2>Kamp ilerlemesi</h2><span class="label">${w}/${items.length}</span></div>
         <div class="bar" style="height:8px;margin-bottom:14px"><i style="width:${items.length ? (100 * w) / items.length : 0}%"></i></div>
-        <div class="vlist">${items.map(it => `<div class="vitem${it === cur ? ' cur' : ''}${watched(it) ? ' done' : ''}" data-key="${esc(it.key)}">
+        <div class="vidlist">${items.map(it => `<div class="vitem${it === cur ? ' cur' : ''}${watched(it) ? ' done' : ''}" data-key="${esc(it.key)}">
             <label class="check" title="İzlendi"><input type="checkbox" data-watch="${esc(it.key)}" ${watched(it) ? 'checked' : ''} aria-label="İzlendi"></label>
             ${it.vid ? `<img loading="lazy" src="https://i.ytimg.com/vi/${it.vid}/mqdefault.jpg" alt="">` : '<img alt="">'}
             <div style="min-width:0"><div class="vt">${esc(it.title)}</div><div class="vm">${it.etiket ? `<span class="tag tag-acc" style="height:18px">${esc(it.etiket)}</span> ` : ''}${esc(it.kanal || '')}${it.sure ? ' · ' + esc(it.sure) : ''}${it.yayin ? ' · ' + esc(it.yayin) : ''}${it.src === 'ver' ? ' <span class="tag tag-ok" style="height:18px">✓</span>' : ` <button class="rm" data-rm="${esc(it.id)}" type="button">kaldır</button>`}</div></div></div>`).join('')

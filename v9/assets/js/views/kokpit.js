@@ -21,10 +21,21 @@ export function kokpit({ app, crumbs }) {
   const hour = new Date().getHours();
   const selam = hour < 6 ? 'İyi geceler' : hour < 12 ? 'Günaydın' : hour < 18 ? 'İyi çalışmalar' : 'İyi akşamlar';
 
+  const asis = Store.get('profile', 'asistan');
+  const sinav = asis?.sinav || '2028-06-17';
+  const kalan = Math.max(0, Math.round((new Date(sinav + 'T00:00:00') - today0()) / DAY));
+  const bugunBitti = asis ? Object.keys(asis.bitti || {}).filter(k => k.startsWith(dayKey() + '|')).length : 0;
+  const odak = asis?.odak?.[dayKey()] || 0;
+
   app.innerHTML = `
-  <div class="page-head"><div><div class="kicker">${esc(fmtDate(Date.now(), { weekday: 'long', day: 'numeric', month: 'long' }))}</div><h1>${selam}.</h1>
-    <p>${due.length ? `Bugün <b>${due.length}</b> soru tekrar bekliyor. Önce onları bitir, sonra yeni teste geç.` : 'Bugün tekrar borcun yok. Yeni bir test açmanın tam zamanı.'}</p></div>
-    <div class="row"><a class="btn" href="#denemeler">${I.plus}Deneme ekle</a><a class="btn btn-p" href="${due.length ? '#tekrar' : '#dersler'}">${due.length ? 'Tekrara başla' : 'Derslere git'}${I.arrow}</a></div></div>
+  <header class="mast"><div><div class="kicker">${esc(fmtDate(Date.now(), { weekday: 'long', day: 'numeric', month: 'long' }))}</div><h1>${selam}.</h1>
+    <p>${due.length ? `Bugün <b>${due.length}</b> soru tekrar bekliyor. Önce onları bitir, sonra yeni teste geç.` : 'Bugün tekrar borcun yok. Yeni bir test açmanın tam zamanı.'}</p>
+    <div class="row"><a class="btn btn-p" href="${due.length ? '#tekrar' : '#dersler'}">${due.length ? 'Tekrara başla' : 'Derslere git'}${I.arrow}</a><a class="btn" href="#denemeler">${I.plus}Deneme ekle</a></div></div>
+    <div class="count"><span class="big num">${kalan}</span><span class="label">gün kaldı · YKS 2028</span><small>${esc(fmtDate(sinav + 'T00:00:00', { day: 'numeric', month: 'long', year: 'numeric' }))}${asis?.sinav ? '' : ' · tahmini'}</small></div></header>
+
+  <a class="today-strip" href="#asistan">${I.asistan}<span class="tx">${asis
+    ? `<b>Kamp planın hazır · bugün ${bugunBitti} görev tamamlandı${odak ? ` · ${odak} dk odak` : ''}</b><span>Asistan'da bugünkü görevlerin, geride kalanlar ve odak sayacı seni bekliyor.</span>`
+    : `<b>Asistanla 5 adımda kampını kur</b><span>Eksik konularını bulur, sınava kalan süreye göre gün gün plan çıkarır.</span>`}</span>${I.arrow}</a>
 
   <div class="grid g-kpi">
     <section class="card goal">
@@ -54,7 +65,7 @@ export function kokpit({ app, crumbs }) {
     <div class="stack">
       <section class="card"><div class="card-h"><h2>Kitap ilerlemesi</h2><span class="label">${solved} / ${D.q.size} soru</span></div>${subjects(ans)}</section>
       <section class="card">
-        <div class="card-h"><h2>Çalışma ısı haritası</h2><div class="heat-legend">az <i></i><i style="background:color-mix(in srgb,var(--ok) 32%,var(--heat-0))"></i><i style="background:color-mix(in srgb,var(--ok) 55%,var(--heat-0))"></i><i style="background:color-mix(in srgb,var(--ok) 78%,var(--heat-0))"></i><i style="background:var(--ok)"></i> çok</div></div>
+        <div class="card-h"><h2>Çalışma ısı haritası</h2><div class="heat-legend">az <i></i><i style="background:color-mix(in srgb,var(--text) 22%,var(--heat-0))"></i><i style="background:color-mix(in srgb,var(--text) 45%,var(--heat-0))"></i><i style="background:color-mix(in srgb,var(--text) 70%,var(--heat-0))"></i><i style="background:var(--text)"></i> çok</div></div>
         ${heatmap(act)}
       </section>
     </div>

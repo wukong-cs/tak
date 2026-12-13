@@ -13,6 +13,28 @@ const ARALIK = [1, 3, 7, 21];
 const DERS11 = ['mat', 'fiz', 'kim', 'bio', 'tde', 'tar', 'cog', 'fel'];
 const GK11 = { mat: 'MAT', fiz: 'FİZ', kim: 'KİM', bio: 'BİY', tde: 'EDB', tar: 'TAR', cog: 'COĞ', fel: 'FEL' };
 
+// Odak sayacı: görünümden bağımsız sürer (sekme değişse de); bitince dakika profile/asistan.odak[gün] alanına yazılır.
+const TITLE = 'TAK · YKS Study OS';
+const TIMER = { dk: 25, left: 25 * 60, run: false, end: 0, iv: 0, ne: null, onDone: null };
+const clock = () => { const s = Math.max(0, Math.ceil(TIMER.left)); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+function paintClock() { const c = document.getElementById('clk'); if (c) { c.textContent = clock(); c.classList.toggle('run', TIMER.run); } if (TIMER.run) document.title = `${clock()} · odak`; }
+function tick() {
+  if (!TIMER.run) return;
+  TIMER.left = (TIMER.end - Date.now()) / 1000;
+  if (TIMER.left > 0) return paintClock();
+  timerAct('reset');
+  const p = get();
+  if (p) { p.odak ||= {}; p.odak[dayKey()] = (p.odak[dayKey()] || 0) + TIMER.dk; save(p); Store.bump(); }
+  toast(`${TIMER.dk} dakikalık odak tamam. 5 dakika mola ver.`);
+  TIMER.onDone?.();
+}
+function timerAct(a) {
+  clearInterval(TIMER.iv);
+  if (a === 'start') { TIMER.end = Date.now() + TIMER.left * 1000; TIMER.run = true; TIMER.iv = setInterval(tick, 500); }
+  else { if (TIMER.run) TIMER.left = Math.max(0, (TIMER.end - Date.now()) / 1000); TIMER.run = false; document.title = TITLE; if (a === 'reset') TIMER.left = TIMER.dk * 60; }
+  paintClock();
+}
+
 const sinifOf = (ch) => +(/(\d+)\.\s*Sınıf/.exec(ch.sinif || '')?.[1] || 9);
 const get = () => Store.get('profile', DOC);
 const save = (p) => Store.put('profile', DOC, { ...p, t: Date.now() });
@@ -195,37 +217,58 @@ export function asistan({ app, crumbs, route }) {
     const ans = Store.map('answers'), us = units(k11);
     const tes = teshis(p, us, ans), { days, kalanIs } = planla(p, tes, ans);
     const bitti = p.bitti || {};
-    const tk = dayKey(), ti = Math.max(0, days.findIndex(d => d.key === tk));
+    const tk = dayKey(), t0 = today0(), ti = Math.max(0, days.findIndex(d => d.key === tk));
     hafta ??= Math.floor(ti / 7);
     const haftalar = Math.ceil(days.length / 7), wk = days.slice(hafta * 7, hafta * 7 + 7);
     const bugun = days.find(d => d.key === tk);
     const tumIs = days.flatMap(d => d.is), yapilan = tumIs.filter(t => bitti[t.id]).length;
     const eks = tes.filter(u => u.skor >= 20);
+    const geride = days.filter(d => d.ts < t0).flatMap(d => d.is.filter(t => !bitti[t.id] && t.tur !== 'tekrar').map(t => ({ ...t, gun: Math.round((t0 - d.ts) / DAY) })));
     const sinif = [9, 10, 11].filter(s => p.siniflar.includes(s)).map(s => { const x = tes.filter(u => u.sinif === s); return { s, n: x.length, b: x.filter(u => u.durum === 'bitti').length, y: x.filter(u => u.durum === 'yarim').length }; });
+    const bDk = bugun ? bugun.is.reduce((s, t) => s + t.dk, 0) : 0, bYap = bugun ? bugun.is.filter(t => bitti[t.id]).reduce((s, t) => s + t.dk, 0) : 0;
+    const sinavGun = Math.max(0, Math.round((new Date(p.sinav + 'T00:00:00') - t0) / DAY));
+    const odakBugun = p.odak?.[tk] || 0, odakHafta = Object.entries(p.odak || {}).filter(([k]) => new Date(k + 'T00:00:00') > t0 - 7 * DAY).reduce((s, [, v]) => s + v, 0);
+    TIMER.ne = bugun?.is.find(t => !bitti[t.id]) || null;
     const task = (t) => `<label class="task${bitti[t.id] ? ' done' : ''}" style="--acc:${t.u?.renk || 'var(--dim)'}"><input type="checkbox" data-task="${esc(t.id)}" ${bitti[t.id] ? 'checked' : ''}>
-      <span class="tt"><b>${t.u ? `<span class="mono">${esc(t.u.kisa)}</span> ${esc(t.u.ad)}` : esc(t.ad)}</b>${t.u ? `<small>${esc(t.ad)}</small>` : ''}</span>
+      <span class="tt"><b>${t.u ? `<span class="mono">${esc(t.u.kisa)}</span> ${esc(t.u.ad)}` : esc(t.ad)}</b>${t.u ? `<small>${esc(t.ad)}</small>` : ''}${t.gun ? `<span class="late">${t.gun} gün geride</span>` : ''}</span>
       <span class="mono muted">${t.dk} dk</span>${t.href ? `<a class="go" href="${t.href}" aria-label="Aç">${I.arrow}</a>` : ''}</label>`;
     app.innerHTML = `<div class="page-head"><div><div class="kicker">Asistan · ${p.kampHafta} haftalık kamp · ${fmtDate(days[0].ts)} – ${fmtDate(days.at(-1).ts)}</div>
         <h1>${eks.length} eksik konu, ${tumIs.length} görev.</h1>
         <p>Sıralama: eksik puanı × YKS ağırlığı. Konu çalıştığın gün 1–3–7–21. günlere hızlı tekrar eklenir; her gün tekrar kuyruğuyla başlar.${kalanIs ? ` <b>${kalanIs} görev</b> kamp süresine sığmadı. Süreyi uzatabilir veya günlük dakikayı artırabilirsin.` : ''}</p></div>
-        <div class="row"><a class="btn" href="#asistan/sihirbaz">Sihirbazı düzenle</a><span class="tag">%${pct(yapilan, tumIs.length)} tamam</span></div></div>
-      <div class="grid g-21" style="align-items:start">
-        <div class="stack">
-          <section class="card"><div class="card-h"><h2>Bugün${bugun ? ' · ' + fmtDate(bugun.ts, { weekday: 'long', day: 'numeric', month: 'long' }) : ''}</h2><span class="label">${bugun ? `${bugun.is.filter(t => bitti[t.id]).length}/${bugun.is.length} · ${bugun.is.reduce((s, t) => s + t.dk, 0)} dk` : ''}</span></div>
-            ${bugun ? `<div class="tasks">${bugun.is.map(task).join('')}</div>` : `<p class="muted">${today0() < days[0].ts ? `Kamp ${fmtDate(days[0].ts, { day: 'numeric', month: 'long' })} günü başlıyor.` : 'Kamp bitti. Sihirbazdan yeni dönem planı kurabilirsin.'}</p>`}</section>
+        <div class="row"><a class="btn" href="#asistan/sihirbaz">Sihirbazı düzenle</a></div></div>
+      <div class="camp-bar"><span class="label">Kamp</span><span class="bar"><i style="width:${pct(yapilan, tumIs.length)}%"></i></span><span class="mono muted" style="font-size:12px">${yapilan}/${tumIs.length} görev · %${pct(yapilan, tumIs.length)}</span></div>
+
+      <section class="card focus">
+        <div class="f-main">
+          <div class="f-head"><span class="ring" style="--p:${pct(bYap, bDk)};--sz:58px"><b>%${pct(bYap, bDk)}</b></span>
+            <div><h2>Bugün</h2><div class="sub">${bugun ? `${esc(fmtDate(bugun.ts, { weekday: 'long', day: 'numeric', month: 'long' }))} · ${bugun.is.filter(t => bitti[t.id]).length}/${bugun.is.length} görev · ${bDk} dk` : ''}</div></div></div>
+          ${bugun ? `<div class="tasks">${bugun.is.map(task).join('')}</div>` : `<p class="muted">${t0 < days[0].ts ? `Kamp ${fmtDate(days[0].ts, { day: 'numeric', month: 'long' })} günü başlıyor.` : 'Kamp bitti. Sihirbazdan yeni dönem planı kurabilirsin.'}</p>`}
+          ${geride.length ? `<div class="card-h" style="margin:22px 0 10px"><h2>Geride kalanlar</h2><span class="tag tag-warn">${geride.length}</span></div>
+            <div class="tasks">${geride.slice(-6).reverse().map(task).join('')}</div>${geride.length > 6 ? `<p class="src" style="margin-top:8px">+${geride.length - 6} görev daha. Haftalık görünümden işaretleyebilir ya da sihirbazda kampı yeniden kurabilirsin.</p>` : ''}` : ''}
         </div>
-        <div class="stack">
-          <section class="card"><div class="card-h"><h2>Eksik konu radarı</h2><span class="label">0–100</span></div><div class="gap-list">${tes.slice(0, 12).map(gapRow).join('')}</div>
-            <p class="src" style="margin-top:10px">Puan: başlama durumu + işaretsiz kazanımlar + bölüm hata oranı + “Bilgi” etiketli yanlışlar + son 3 TYT denemesindeki ders neti. İzlenen videolar puanı düşürür.</p></section>
-          <section class="card"><div class="card-h"><h2>Sınıf dağılımı</h2></div>${sinif.map(s => `<div class="subj" style="--acc:var(--text)"><span class="nm"><span>${s.s}. sınıf</span></span>
-            <span class="bar" style="height:8px"><i class="ok" style="width:${pct(s.b, s.n)}%"></i><i style="width:${pct(s.y, s.n)}%;background:var(--warn)"></i></span><span class="st">${s.b} bitti · ${s.y} yarım · ${s.n - s.b - s.y} yok</span></div>`).join('')}
-            ${p.siniflar.includes(11) ? `<p class="src" style="margin-top:10px">11. sınıf temaları: MEB Türkiye Yüzyılı Maarif Modeli öğretim programları (${esc(k11?.surum || '')}).</p>` : ''}</section>
-        </div>
+        <aside class="f-side">
+          <div class="timer"><span class="label">Odak sayacı</span>
+            <div class="seg" role="group" aria-label="Süre">${[25, 50].map(m => `<button type="button" data-tmm="${m}" aria-pressed="${TIMER.dk === m}">${m} dk</button>`).join('')}</div>
+            <div class="clock${TIMER.run ? ' run' : ''}" id="clk">${clock()}</div>
+            <div class="what">${TIMER.ne ? `Sıradaki: ${esc(TIMER.ne.u ? TIMER.ne.u.kisa + ' · ' + TIMER.ne.ad : TIMER.ne.ad)}` : 'Bugünün görevleri tamam. İstersen serbest çalış.'}</div>
+            <div class="row"><button class="btn btn-p" type="button" data-tm="${TIMER.run ? 'pause' : 'start'}">${TIMER.run ? 'Duraklat' : 'Başlat'}</button><button class="btn" type="button" data-tm="reset">Sıfırla</button></div></div>
+          <div class="f-stats"><div><b>${odakBugun}</b><span>bugün dk</span></div><div><b>${odakHafta}</b><span>7 gün dk</span></div><div><b>${sinavGun}</b><span>sınava gün</span></div><div><b>${eks.length}</b><span>eksik konu</span></div></div>
+          <p class="src">Sayaç bitince süre bugünün odak dakikasına yazılır. Telefonu başka odaya bırak.</p>
+        </aside>
+      </section>
+
+      <div class="grid g-21" style="align-items:start;margin-top:16px">
+        <section class="card"><div class="card-h"><h2>Eksik konu radarı</h2><span class="label">0–100</span></div><div class="gap-list">${tes.slice(0, 12).map(gapRow).join('')}</div>
+          <p class="src" style="margin-top:12px">Puan: başlama durumu + işaretsiz kazanımlar + bölüm hata oranı + “Bilgi” etiketli yanlışlar + son 3 TYT denemesindeki ders neti. İzlenen videolar puanı düşürür.</p></section>
+        <section class="card"><div class="card-h"><h2>Sınıf dağılımı</h2></div>${sinif.map(s => `<div class="subj" style="--acc:var(--text)"><span class="nm"><span>${s.s}. sınıf</span></span>
+          <span class="bar" style="height:8px"><i class="ok" style="width:${pct(s.b, s.n)}%"></i><i style="width:${pct(s.y, s.n)}%;background:var(--warn)"></i></span><span class="st">${s.b} bitti · ${s.y} yarım · ${s.n - s.b - s.y} yok</span></div>`).join('')}
+          ${p.siniflar.includes(11) ? `<p class="src" style="margin-top:12px">11. sınıf temaları: MEB Türkiye Yüzyılı Maarif Modeli öğretim programları (${esc(k11?.surum || '')}).</p>` : ''}</section>
       </div>
-      <section class="card" style="margin-top:14px"><div class="card-h"><h2>Hafta ${hafta + 1} / ${haftalar}</h2>
+      <section class="card" style="margin-top:16px"><div class="card-h"><h2>Hafta ${hafta + 1} / ${haftalar}</h2>
               <div class="seg">${hafta ? '<button type="button" data-wk="-1" aria-label="Önceki hafta">‹</button>' : ''}${hafta < haftalar - 1 ? '<button type="button" data-wk="1" aria-label="Sonraki hafta">›</button>' : ''}</div></div>
-            <div class="week">${wk.map(d => `<div class="wd${d.key === tk ? ' today' : ''}"><div class="wd-h"><b>${fmtDate(d.ts, { weekday: 'short' })}</b><span class="mono muted">${fmtDate(d.ts)}</span><span class="mono muted" style="margin-left:auto">${d.is.filter(t => bitti[t.id]).length}/${d.is.length}</span></div>
-              ${d.is.map(t => `<div class="wt${bitti[t.id] ? ' done' : ''}" style="--acc:${t.u?.renk || 'var(--dim)'}"><i></i><span>${t.u ? esc(t.u.kisa) + ' · ' : ''}${esc(t.u ? (t.tur === 'test' ? 'Test ' + t.n : t.tur === 'hizli' ? 'tekrar' : t.tur === 'konu' ? 'konu' : 'alıştırma') : t.ad.split(' (')[0])}</span><span class="mono">${t.dk}</span></div>`).join('')}</div>`).join('')}</div></section>`;
+            <div class="week">${wk.map(d => { const y = d.is.filter(t => bitti[t.id]).length; return `<div class="wd${d.key === tk ? ' today' : d.ts < t0 ? ' past' : ''}"><div class="wd-h"><b>${fmtDate(d.ts, { weekday: 'short' })}</b><span class="mono muted">${fmtDate(d.ts)}</span><span class="mono muted" style="margin-left:auto">${y}/${d.is.length}</span></div>
+              <div class="wd-bar"><i style="width:${pct(y, d.is.length)}%"></i></div>
+              ${d.is.map(t => `<div class="wt${bitti[t.id] ? ' done' : ''}" style="--acc:${t.u?.renk || 'var(--dim)'}"><i></i><span>${t.u ? esc(t.u.kisa) + ' · ' : ''}${esc(t.u ? (t.tur === 'test' ? 'Test ' + t.n : t.tur === 'hizli' ? 'tekrar' : t.tur === 'konu' ? 'konu' : 'alıştırma') : t.ad.split(' (')[0])}</span><span class="mono">${t.dk}</span></div>`).join('')}</div>`; }).join('')}</div></section>`;
   }
 
   const onClick = (e) => {
@@ -242,7 +285,10 @@ export function asistan({ app, crumbs, route }) {
     const all = e.target.closest('[data-hepsi]');
     if (all) { for (const b of app.querySelectorAll(`.st3 [data-v="${all.dataset.hepsi}"]`)) { draft.durum[b.dataset.u] = b.dataset.v; for (const x of b.parentElement.children) x.setAttribute('aria-pressed', x === b); } return; }
     const wk = e.target.closest('[data-wk]'); if (wk) { hafta += +wk.dataset.wk; plan(get()); return; }
+    const tm = e.target.closest('[data-tm]'); if (tm) { timerAct(tm.dataset.tm); plan(get()); return; }
+    const tmm = e.target.closest('[data-tmm]'); if (tmm) { if (!TIMER.run) { TIMER.dk = +tmm.dataset.tmm; TIMER.left = TIMER.dk * 60; } plan(get()); return; }
   };
+  TIMER.onDone = () => { if (alive && get() && route.sub !== 'sihirbaz') plan(get()); };
   const onChange = (e) => {
     const cb = e.target.closest('[data-task]');
     if (cb) { const p = get(); p.bitti ||= {}; if (cb.checked) p.bitti[cb.dataset.task] = Date.now(); else delete p.bitti[cb.dataset.task]; save(p); if (cb.checked) Store.bump(); plan(get()); return; }
@@ -250,5 +296,5 @@ export function asistan({ app, crumbs, route }) {
     if (o) for (const l of app.querySelectorAll('.wz-opt')) l.classList.toggle('on', l.querySelector('input').checked);
   };
   app.addEventListener('click', onClick); app.addEventListener('change', onChange);
-  return () => { alive = false; app.removeEventListener('click', onClick); app.removeEventListener('change', onChange); };
+  return () => { alive = false; TIMER.onDone = null; app.removeEventListener('click', onClick); app.removeEventListener('change', onChange); };
 }

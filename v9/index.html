@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#090B0E">
+<meta name="theme-color" content="#0A0A0A">
 <title>TAK · YKS Study OS</title>
 <meta name="description" content="TAK 2028 TYT soru bankası: QR testleri, 1–3–7–21 tekrar, video kampı, denemeler ve net takibi.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="preload" href="assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/app.css">
 <script>try{var t=localStorage.getItem('tak.os.theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('tak.os.rail')==='1')document.documentElement.classList.add('rail-collapsed')}catch(e){}</script>
 </head>
@@ -22,9 +24,12 @@
       <span class="brand-txt"><b>TAK</b><small>Study OS · 2028</small></span>
     </a>
     <nav class="nav" id="nav"></nav>
-    <button class="rail-toggle" id="railToggle" type="button" aria-label="Menüyü daralt">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5"/></svg><span>Daralt</span>
-    </button>
+    <div class="rail-foot">
+      <p class="rail-quote">Her gün bir sayfa, her sayfada bir adım.<small>TAK · YKS 2028</small></p>
+      <button class="rail-toggle" id="railToggle" type="button" aria-label="Menüyü daralt">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5"/></svg><span>Daralt</span>
+      </button>
+    </div>
   </aside>
   <div class="stage">
     <header class="topbar">

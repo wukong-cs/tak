@@ -1,12 +1,11 @@
 {
- "surum": 1,
+ "surum": 2,
  "sema": {
-  "bolum": "\"101\" gibi bölüm no → { baslik, kazanim[], kartlar[], meb_ornek[], gorseller[] }",
-  "kart.tip": "kavram | formul | tuzak | ornek | ipucu",
-  "kart.govde": "Markdown; satır içi $...$, blok $$...$$ (KaTeX)",
-  "kart.kazanim": "Kartın bağlı olduğu resmî öğrenme çıktısı kodları",
-  "meb_ornek": "Faz 2: { kaynak, yil, gorsel (data/gorsel/...png), soru_md, cevap, cozum_md }",
-  "gorseller": "Faz 2: { src, alt, kaynak } — resimli özet şeritleri"
+  "bolum": "no → v2: { baslik, kazanim[], kaynaklar[], gorseller[], ornekler[], formul[], tuzak[] }  (v1: kartlar[])",
+  "gorseller": "{ src, w, h, baslik, kaynak, kazanim[] } — MEB ders kitabı kesiti, değiştirilmeden",
+  "ornekler": "{ soru, cozum?, secenek?, cevap?, not?, kaynak, kaynak_cozum } — seçenekli olanlar tıklanır",
+  "formul": "{ baslik, tex } — kısa KaTeX satırı",
+  "tuzak": "Markdown madde (2–3)"
  },
  "bolumler": {
   "101": {
@@ -16,66 +15,120 @@
     "MAT.9.1.3",
     "MAT.9.1.4"
    ],
-   "kartlar": [
+   "kaynaklar": [
     {
-     "tip": "kavram",
-     "baslik": "Sayı kümelerinin zinciri",
-     "kazanim": [
-      "MAT.9.1.3"
-     ],
-     "govde": "$$\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}, \\qquad \\mathbb{Q}\\cup\\mathbb{Q}^{\\prime} = \\mathbb{R},\\quad \\mathbb{Q}\\cap\\mathbb{Q}^{\\prime} = \\varnothing$$\n\n- Doğal sayılar $\\mathbb{N}=\\{0,1,2,\\dots\\}$, sayma sayıları $\\mathbb{N}^{+}=\\{1,2,3,\\dots\\}$\n- Rasyonel: $\\mathbb{Q}=\\left\\{\\frac{a}{b} : a,b\\in\\mathbb{Z},\\ b\\neq 0\\right\\}$ — devirli ondalıklar da rasyoneldir: $0,\\overline{3}=\\frac{1}{3}$\n- İrrasyonel ($\\mathbb{Q}^{\\prime}$): kesir olarak yazılamaz; $\\sqrt{2},\\ \\sqrt[3]{5},\\ \\pi,\\ e$"
-    },
-    {
-     "tip": "formul",
-     "baslik": "Aralık gösterimi",
-     "kazanim": [
-      "MAT.9.1.2"
-     ],
-     "govde": "| Gösterim | Küme | Uçlar |\n|---|---|---|\n| $[a,b]$ | $\\{x\\in\\mathbb{R}: a\\le x\\le b\\}$ | kapalı |\n| $(a,b)$ | $\\{x\\in\\mathbb{R}: a< x< b\\}$ | açık |\n| $[a,b)$ | $\\{x\\in\\mathbb{R}: a\\le x< b\\}$ | yarı açık |\n| $(-\\infty,a]$ | $\\{x\\in\\mathbb{R}: x\\le a\\}$ | sınırsız |\n\nAralıklar kümedir: kesişim $\\cap$, birleşim $\\cup$, fark $\\setminus$ ve tümleme sayı doğrusunda yapılır."
-    },
-    {
-     "tip": "formul",
-     "baslik": "İşlem özellikleri",
-     "kazanim": [
-      "MAT.9.1.4"
-     ],
-     "govde": "- Değişme: $a+b=b+a,\\ \\ ab=ba$\n- Birleşme: $(a+b)+c=a+(b+c)$\n- Dağılma: $a(b+c)=ab+ac$\n- Etkisiz eleman: toplamada $0$, çarpmada $1$\n- Ters eleman: $a$ için toplamaya göre $-a$, çarpmaya göre $\\frac{1}{a}\\ (a\\neq 0)$"
-    },
-    {
-     "tip": "tuzak",
-     "baslik": "Sınav tuzağı · “irrasyonel + irrasyonel”",
-     "kazanim": [
-      "MAT.9.1.3"
-     ],
-     "govde": "İki irrasyonelin toplamı ya da çarpımı **rasyonel olabilir**: $\\sqrt{2}+(-\\sqrt{2})=0$, $\\ \\sqrt{2}\\cdot\\sqrt{8}=4$.\n\nAma rasyonel $\\neq 0$ ile irrasyonelin toplamı/çarpımı **her zaman irrasyoneldir**: $3+\\sqrt{2}\\notin\\mathbb{Q}$."
-    },
-    {
-     "tip": "tuzak",
-     "baslik": "Sınav tuzağı · köşeli parantez",
-     "kazanim": [
-      "MAT.9.1.2"
-     ],
-     "govde": "$\\infty$ bir sayı değildir; ucuna **asla** köşeli parantez yazılmaz: $[2,\\infty)$ doğru, $[2,\\infty]$ yanlış.\n\n$[-2,3)$ aralığındaki tam sayılar $-2,-1,0,1,2$ → **5 tane**; $3$ dahil değil."
-    },
-    {
-     "tip": "tuzak",
-     "baslik": "Sınav tuzağı · görünüşe aldanma",
-     "kazanim": [
-      "MAT.9.1.3"
-     ],
-     "govde": "- $\\sqrt{9}=3$, $\\sqrt{0{,}25}=0{,}5$ → rasyonel; kök işareti irrasyonel demek değildir.\n- $\\pi$ irrasyoneldir ama $\\frac{22}{7}$ ve $3{,}14$ rasyoneldir (yalnızca yaklaşık değer).\n- $0$ doğal sayıdır; $0$’ın çarpmaya göre tersi yoktur."
-    },
-    {
-     "tip": "ipucu",
-     "baslik": "İlk hamle",
-     "kazanim": [
-      "MAT.9.1.2"
-     ],
-     "govde": "Aralık sorusunda önce **sayı doğrusunu çiz**, açık uca boş, kapalı uca dolu nokta koy; kesişim/birleşimi şekilden oku."
+     "kitap": "MEB Matematik 9 (1. Kitap)",
+     "url": "https://tymm.meb.gov.tr/kitap/41"
     }
    ],
-   "meb_ornek": [],
-   "gorseller": []
+   "gorseller": [
+    {
+     "src": "assets/ozet/101_g1.webp",
+     "w": 898,
+     "h": 690,
+     "baslik": "Gerçek sayı aralıkları: dört gösterim",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 54",
+     "kazanim": [
+      "MAT.9.1.2"
+     ]
+    },
+    {
+     "src": "assets/ozet/101_g2.webp",
+     "w": 898,
+     "h": 430,
+     "baslik": "Aralık ↔ mutlak değerli eşitsizlik",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 54",
+     "kazanim": [
+      "MAT.9.1.2"
+     ]
+    },
+    {
+     "src": "assets/ozet/101_g3.webp",
+     "w": 896,
+     "h": 314,
+     "baslik": "Sayı kümelerinde sıralama ve arada olma",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 63",
+     "kazanim": [
+      "MAT.9.1.3"
+     ]
+    },
+    {
+     "src": "assets/ozet/101_g4.webp",
+     "w": 897,
+     "h": 363,
+     "baslik": "Dört işleme göre kapalılık haritası",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 65",
+     "kazanim": [
+      "MAT.9.1.3",
+      "MAT.9.1.4"
+     ]
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/101_o1s.webp",
+     "w": 897,
+     "h": 322,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 51",
+     "cozum": "assets/ozet/101_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (1. Kitap) s. 51"
+    },
+    {
+     "soru": "assets/ozet/101_o2s.webp",
+     "w": 897,
+     "h": 124,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 51",
+     "cozum": "assets/ozet/101_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (1. Kitap) s. 51"
+    },
+    {
+     "soru": "assets/ozet/101_o3s.webp",
+     "w": 697,
+     "h": 728,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 86",
+     "secenek": "ABCDE",
+     "cevap": "C",
+     "kaynak_cozum": "Cevap: TAK çözümü (kitabın anahtarı EBA girişli)",
+     "not": "Yayın ulaşır ⇔ uzaklık $\\le 1{,}213\\cdot10^5$ m. Ayla $6{,}84\\cdot10^4$ ✓ · Burak $1{,}3\\cdot10^5$ ✗ · Ceren $0{,}11\\cdot10^6=1{,}1\\cdot10^5$ ✓ → **Ayla ve Ceren**."
+    },
+    {
+     "soru": "assets/ozet/101_o4s.webp",
+     "w": 503,
+     "h": 1143,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 86",
+     "secenek": "ABCDE",
+     "cevap": "A",
+     "kaynak_cozum": "Cevap: TAK çözümü (kitabın anahtarı EBA girişli)",
+     "not": "1. adımda gösterilmesi gereken $x-t<y-t$ idi: $a\\le b\\Rightarrow a+c\\le b+c$ özelliği $c=-t$ ile uygulanmalıydı; $x+t<y+t$ elde edilmiş → ilk hata **1. adım**."
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Aralık",
+     "tex": "[a,b)=\\{x\\in\\mathbb{R}\\mid a\\le x<b\\}"
+    },
+    {
+     "baslik": "Mutlak değer → aralık",
+     "tex": "|x-a|<b\\iff x\\in(a-b,\\;a+b)"
+    },
+    {
+     "baslik": "Dış bölge",
+     "tex": "|x-a|\\ge b\\iff x\\in(-\\infty,\\,a-b]\\cup[a+b,\\,\\infty)"
+    },
+    {
+     "baslik": "Aralıktan mutlak değere",
+     "tex": "(a,b):\\;|x-c|<d,\\quad c=\\tfrac{a+b}{2},\\; d=\\tfrac{b-a}{2}"
+    },
+    {
+     "baslik": "Kümeler",
+     "tex": "\\mathbb{N}\\subset\\mathbb{Z}\\subset\\mathbb{Q}\\subset\\mathbb{R},\\quad \\mathbb{Q}\\cup\\mathbb{Q}^{\\prime}=\\mathbb{R}"
+    }
+   ],
+   "tuzak": [
+    "Köşeli parantez ucu **içerir**, normal parantez içermez; $\\pm\\infty$ tarafı her zaman açıktır.",
+    "$\\sqrt3\\cdot\\sqrt{12}=6$: iki irrasyonelin çarpımı rasyonel olabilir → $\\mathbb{Q}^{\\prime}$ çarpmaya göre **kapalı değil**.",
+    "$\\mathbb{N}$ ve $\\mathbb{Z}$'de “arada olma” yok; $\\mathbb{Q}$ ve $\\mathbb{R}$'de iki sayı arasında sonsuz sayı var."
+   ]
   },
   "301": {
    "baslik": "Fizik Bilimi ve Kariyer Keşfi",
@@ -85,58 +138,2957 @@
     "FİZ.9.1.3",
     "FİZ.9.1.4"
    ],
-   "kartlar": [
+   "kaynaklar": [
     {
-     "tip": "kavram",
-     "baslik": "Fizik nedir?",
-     "kazanim": [
-      "FİZ.9.1.1"
-     ],
-     "govde": "Madde ve enerjiyi, bunların birbiriyle etkileşimini inceleyen; gözlem ve deneyle evrendeki olayları açıklamaya çalışan bilim. Matematiği **dil** olarak kullanır; kimya, biyoloji, astronomi, müzik gibi alanlarla iç içedir."
-    },
-    {
-     "tip": "kavram",
-     "baslik": "Programdaki 8 alt dal (sınır bu kadar)",
-     "kazanim": [
-      "FİZ.9.1.2"
-     ],
-     "govde": "| Alt dal | İlgi alanı | Örnek |\n|---|---|---|\n| Mekanik | kuvvet, hareket, denge | asansör, köprü, roket |\n| Elektromanyetizma | elektrik yükü, akım, manyetizma | elektrik motoru, pusula |\n| Termodinamik | ısı, sıcaklık, enerji dönüşümü | buzdolabı, motor verimi |\n| Optik | ışık, görme | gözlük, gökkuşağı, fiber optik |\n| Katı hâl fiziği | katıların yapısı, iletkenlik | yarı iletken, transistör, LED |\n| Atom fiziği | elektron–çekirdek sistemi, enerji düzeyleri | lazer, spektrum |\n| Nükleer fizik | çekirdek, radyoaktivite | nükleer santral, MR/PET |\n| Yüksek enerji ve plazma | temel parçacıklar; iyonlaşmış gaz | CERN; şimşek, kutup ışıkları |"
-    },
-    {
-     "tip": "formul",
-     "baslik": "Bilime yön verenler",
-     "kazanim": [
-      "FİZ.9.1.3"
-     ],
-     "govde": "- **İbnülheysem** — optiğin kurucularından; ışığın gözden çıkmadığını, cisimden göze geldiğini savundu.\n- **Hazini** — terazi ve özkütle ölçümleri: $d=\\dfrac{m}{V}$\n- **Isaac Newton** — hareket yasaları ve kütle çekimi: $F_{\\text{net}}=m\\cdot a$\n- **Albert Einstein** — görelilik; kütle–enerji eşdeğerliği: $E=mc^{2}$"
-    },
-    {
-     "tip": "tuzak",
-     "baslik": "Sınav tuzağı · atom mu nükleer mi?",
-     "kazanim": [
-      "FİZ.9.1.2"
-     ],
-     "govde": "Elektronların enerji düzeyleri, lazer, spektrum → **atom fiziği**. Çekirdeğin yapısı, fisyon/füzyon, radyoaktif bozunma → **nükleer fizik**. “Atom bombası” adına aldanma: çekirdek tepkimesidir, nükleer fiziktir."
-    },
-    {
-     "tip": "tuzak",
-     "baslik": "Sınav tuzağı · aynı cihaz, farklı dal",
-     "kazanim": [
-      "FİZ.9.1.2"
-     ],
-     "govde": "Soru hangi **olguyu** soruyor, ona bak: güneş panelinde ışığın soğurulması optik/katı hâl, üretilen akımın taşınması elektromanyetizma, panelin ısınması termodinamik. Cihaz adı değil, olgu belirleyicidir."
-    },
-    {
-     "tip": "ipucu",
-     "baslik": "Kariyer keşfi",
-     "kazanim": [
-      "FİZ.9.1.4"
-     ],
-     "govde": "Fizikle çalışan kurumlar: TÜBİTAK, TENMAK (nükleer enerji ve maden), TUSAŞ, ASELSAN, Türkiye Uzay Ajansı, CERN. Meslekler: fizikçi, mühendis (elektrik-elektronik, nükleer, malzeme), medikal fizikçi, astrofizikçi."
+     "kitap": "MEB Fizik 9",
+     "url": "https://tymm.meb.gov.tr/kitap/38"
     }
    ],
-   "meb_ornek": [],
-   "gorseller": []
+   "gorseller": [
+    {
+     "src": "assets/ozet/301_g1.webp",
+     "w": 899,
+     "h": 428,
+     "baslik": "Fizik Bilimi ve Kariyer Keşfi",
+     "kaynak": "MEB Fizik 9 s. 25",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/301_g2.webp",
+     "w": 716,
+     "h": 1010,
+     "baslik": "Fizik Bilimi ve Kariyer Keşfi",
+     "kaynak": "MEB Fizik 9 s. 26",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/301_g3.webp",
+     "w": 716,
+     "h": 1010,
+     "baslik": "Fizik Bilimi ve Kariyer Keşfi",
+     "kaynak": "MEB Fizik 9 s. 27",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/301_o1s.webp",
+     "w": 900,
+     "h": 413,
+     "kaynak": "MEB Fizik 9 s. 20",
+     "cozum": "assets/ozet/301_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 9 s. 20"
+    },
+    {
+     "soru": "assets/ozet/301_o2s.webp",
+     "w": 900,
+     "h": 171,
+     "kaynak": "MEB Fizik 9 s. 28",
+     "cozum": "assets/ozet/301_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 9 s. 28"
+    },
+    {
+     "soru": "assets/ozet/301_o3s.webp",
+     "w": 900,
+     "h": 380,
+     "kaynak": "MEB Fizik 9 s. 34",
+     "cozum": "assets/ozet/301_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 9 s. 34"
+    }
+   ],
+   "formul": [],
+   "tuzak": [
+    "Fizik madde, enerji ve aralarındaki etkileşimi inceler; alt dalını **incelenen olgu** belirler (ör. ısı → termodinamik).",
+    "Bilimsel model gerçeğin basitleştirilmiş temsilidir; yeni kanıtla değişebilir.",
+    "Gözlem ile çıkarımı karıştırma: gözlem duyu/ölçümle elde edilir, çıkarım yorumdur."
+   ]
+  },
+  "201": {
+   "baslik": "Üçgende Açı ve Kenar",
+   "kazanim": [
+    "MAT.9.3.1"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 9 (1. Kitap)",
+     "url": "https://tymm.meb.gov.tr/kitap/41"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/201_g1.webp",
+     "w": 900,
+     "h": 235,
+     "baslik": "Üçgende iç ve dış açı teoremleri",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 184",
+     "kazanim": [
+      "MAT.9.3.1"
+     ]
+    },
+    {
+     "src": "assets/ozet/201_g2.webp",
+     "w": 900,
+     "h": 285,
+     "baslik": "Açı–kenar sıralaması ve üçgen eşitsizliği",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 190",
+     "kazanim": [
+      "MAT.9.3.1"
+     ]
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/201_o1s.webp",
+     "w": 897,
+     "h": 433,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 179",
+     "cozum": "assets/ozet/201_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (1. Kitap) s. 179"
+    },
+    {
+     "soru": "assets/ozet/201_o2s.webp",
+     "w": 895,
+     "h": 304,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 188",
+     "cozum": "assets/ozet/201_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (1. Kitap) s. 188"
+    },
+    {
+     "soru": "assets/ozet/201_o3s.webp",
+     "w": 701,
+     "h": 692,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 199",
+     "secenek": "ABCDE",
+     "cevap": "C",
+     "kaynak_cozum": "Cevap: TAK çözümü (kitabın anahtarı EBA girişli)",
+     "not": "Katlama çizgisi $[AD]$ açıortaydır: $m(\\widehat{BAD})=m(\\widehat{DAC})=\\alpha$, $|AB|=|AB^{\\prime}|=|AD|$ ⇒ $m(\\hat B)=m(\\widehat{ADB})=\\alpha+48^\\circ$ (dış açı). $2\\alpha+(\\alpha+48^\\circ)+48^\\circ=180^\\circ$ ⇒ $\\alpha=28^\\circ$, $m(\\hat B)=$ **76°**."
+    },
+    {
+     "soru": "assets/ozet/201_o4s.webp",
+     "w": 701,
+     "h": 722,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 199",
+     "secenek": "ABCDE",
+     "cevap": "D",
+     "kaynak_cozum": "Cevap: TAK çözümü (kitabın anahtarı EBA girişli)",
+     "not": "I ✓ ($180^\\circ$) · II ✓ (iki kenar + aradaki açı: tek üçgen) · III ✓ ($30^\\circ,60^\\circ,90^\\circ$ → dış açılar $150^\\circ,120^\\circ,90^\\circ$) · IV ✗ tepe açısının dış açıortayı tabana **paraleldir** → **I, II, III**."
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "İç açılar",
+     "tex": "m(\\hat A)+m(\\hat B)+m(\\hat C)=180^\\circ"
+    },
+    {
+     "baslik": "Dış açı",
+     "tex": "m(\\widehat{ACD})=m(\\hat A)+m(\\hat B)"
+    },
+    {
+     "baslik": "Dış açılar",
+     "tex": "m(\\hat A^{\\prime})+m(\\hat B^{\\prime})+m(\\hat C^{\\prime})=360^\\circ"
+    },
+    {
+     "baslik": "Açı–kenar",
+     "tex": "a>b>c\\iff m(\\hat A)>m(\\hat B)>m(\\hat C)"
+    },
+    {
+     "baslik": "Üçgen eşitsizliği",
+     "tex": "|b-c|<a<b+c"
+    }
+   ],
+   "tuzak": [
+    "Üçgen eşitsizliği **kesin**: $a=b+c$ olursa üçgen oluşmaz.",
+    "Ortak kenarlı iki üçgende (11. Örnek) her üçgenden gelen aralığın **kesişimini** al.",
+    "En büyük açı en uzun kenarın **karşısındadır**, yanında değil."
+   ]
+  },
+  "302": {
+   "baslik": "Kuvvet ve Hareket",
+   "kazanim": [
+    "FİZ.9.2.1",
+    "FİZ.9.2.4"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Fizik 9",
+     "url": "https://tymm.meb.gov.tr/kitap/38"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/302_g1.webp",
+     "w": 898,
+     "h": 630,
+     "baslik": "Türetilmiş nicelikler ve SI birimleri",
+     "kaynak": "MEB Fizik 9 s. 57",
+     "kazanim": [
+      "FİZ.9.2.1"
+     ]
+    },
+    {
+     "src": "assets/ozet/302_g2.webp",
+     "w": 896,
+     "h": 713,
+     "baslik": "Paralelkenar yöntemi: dört adım",
+     "kaynak": "MEB Fizik 9 s. 77",
+     "kazanim": [
+      "FİZ.9.2.4"
+     ]
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/302_o1s.webp",
+     "w": 897,
+     "h": 184,
+     "kaynak": "MEB Fizik 9 s. 76",
+     "cozum": "assets/ozet/302_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 9 s. 76"
+    },
+    {
+     "soru": "assets/ozet/302_o2s.webp",
+     "w": 897,
+     "h": 217,
+     "kaynak": "MEB Fizik 9 s. 77",
+     "cozum": "assets/ozet/302_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 9 s. 77"
+    },
+    {
+     "soru": "assets/ozet/302_o3s.webp",
+     "w": 897,
+     "h": 399,
+     "kaynak": "MEB Fizik 9 s. 108",
+     "cozum": "assets/ozet/302_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 9 s. 109"
+    },
+    {
+     "soru": "assets/ozet/302_o4s.webp",
+     "w": 899,
+     "h": 293,
+     "kaynak": "MEB Fizik 9 s. 118",
+     "secenek": "ABCDE",
+     "cevap": "C",
+     "kaynak_cozum": "Cevap: TAK çözümü (kitabın anahtarı EBA girişli)",
+     "not": "Hacim m³ ≠ uzunluk m · kütle kg ≠ sıcaklık K · **kuvvet ve ağırlık: N** · hız m/s ≠ yol m · enerji J ≠ yoğunluk kg/m³."
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Yer değiştirme",
+     "tex": "\\Delta\\vec{x}=\\vec{x}_{son}-\\vec{x}_{ilk}"
+    },
+    {
+     "baslik": "Sürat · hız",
+     "tex": "\\bar{s}=\\frac{\\text{alınan yol}}{\\Delta t},\\qquad \\vec{v}_{ort}=\\frac{\\Delta\\vec{x}}{\\Delta t}"
+    },
+    {
+     "baslik": "Bileşke",
+     "tex": "\\vec R=\\vec A+\\vec B=\\vec B+\\vec A,\\qquad \\big||\\vec A|-|\\vec B|\\big|\\le R\\le|\\vec A|+|\\vec B|"
+    },
+    {
+     "baslik": "Kuvvet birimi",
+     "tex": "1\\,\\text{N}=1\\,\\text{kg}\\cdot\\text{m/s}^2"
+    }
+   ],
+   "tuzak": [
+    "Yol skaler, yer değiştirme vektörel: başladığın yere dönersen $\\Delta x=0$ ama yol $\\neq0$.",
+    "Ortalama sürat ≥ ortalama hızın büyüklüğü; eşitlik yalnız yön değiştirmeyen doğrusal harekette.",
+    "Ağırlık bir **kuvvettir** (N); kütle (kg) ile karıştırma."
+   ]
+  },
+  "309": {
+   "baslik": "Etkileşim · 9. Sınıf",
+   "kazanim": [
+    "KİM.9.1.4",
+    "KİM.9.1.5",
+    "KİM.9.1.6"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Kimya 9",
+     "url": "https://tymm.meb.gov.tr/kitap/39"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/309_g1.webp",
+     "w": 897,
+     "h": 697,
+     "baslik": "Orbitallerin doluş sırası (Görsel 1.18)",
+     "kaynak": "MEB Kimya 9 s. 58",
+     "kazanim": [
+      "KİM.9.1.4",
+      "KİM.9.1.5"
+     ]
+    },
+    {
+     "src": "assets/ozet/309_g2.webp",
+     "w": 900,
+     "h": 189,
+     "baslik": "Yarı dolu ve tam dolu orbitaller",
+     "kaynak": "MEB Kimya 9 s. 64",
+     "kazanim": [
+      "KİM.9.1.5"
+     ]
+    },
+    {
+     "src": "assets/ozet/309_g3.webp",
+     "w": 897,
+     "h": 467,
+     "baslik": "Periyodik tabloda yer bulma · A grubu",
+     "kaynak": "MEB Kimya 9 s. 69",
+     "kazanim": [
+      "KİM.9.1.6"
+     ]
+    },
+    {
+     "src": "assets/ozet/309_g4.webp",
+     "w": 897,
+     "h": 683,
+     "baslik": "Periyodik tabloda yer bulma · B grubu",
+     "kaynak": "MEB Kimya 9 s. 69",
+     "kazanim": [
+      "KİM.9.1.6"
+     ]
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/309_o1s.webp",
+     "w": 898,
+     "h": 742,
+     "kaynak": "MEB Kimya 9 s. 91",
+     "secenek": "ABCDE",
+     "cevap": "D",
+     "kaynak_cozum": "Cevap: TAK çözümü (kitabın anahtarı EBA girişli)",
+     "not": "Diyagram tek bir atomdaki orbitallerin **bağıl enerjisini** gösterir: A, B, C, E doğrudan okunur. Aynı periyottaki farklı atomların karşılaştırması diyagramda yok → **D**."
+    },
+    {
+     "soru": "assets/ozet/309_o2s.webp",
+     "w": 899,
+     "h": 543,
+     "kaynak": "MEB Kimya 9 s. 87",
+     "kaynak_cozum": "Kısa çözüm: TAK",
+     "not": "$Z$: $p$ orbitallerinde 7 e⁻ ⇒ $2p^6\\,3p^1$ ⇒ $_{13}$Al; ardışık ⇒ $Y={}_{12}$Mg, $X={}_{11}$Na (alkali ✓). a) EN: Na < Mg < Al · b) değerlik e⁻: 1, 2, 3 · c) yarıçap: Na > Mg > Al · ç) Na⁺, Mg²⁺, Al³⁺ → son orbital $2p^6$."
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Doluş sırası",
+     "tex": "1s<2s<2p<3s<3p<4s<3d<4p<5s<4d<5p"
+    },
+    {
+     "baslik": "Kapasite",
+     "tex": "s^{2}\\quad p^{6}\\quad d^{10}\\quad f^{14}"
+    },
+    {
+     "baslik": "Küresel simetri",
+     "tex": "s^{1},\\,s^{2},\\;p^{3},\\,p^{6},\\;d^{5},\\,d^{10}"
+    },
+    {
+     "baslik": "Yer bulma",
+     "tex": "\\text{periyot}=n_{\\max},\\qquad \\text{A grubu}=n_{\\max}\\text{ katmanındaki } s+p\\ e^{-}"
+    }
+   ],
+   "tuzak": [
+    "$4s$, $3d$'den önce dolar; dizilim yazarken $n$ değil **enerji sırası** esas alınır.",
+    "$_{24}$Cr: $4s^{1}3d^{5}$ — yarı dolu $d^{5}$ daha kararlıdır (kitap s. 64–65).",
+    "Hund: eş enerjili orbitallere önce **tek tek, aynı spinle**; Pauli: bir orbitalde en çok 2 zıt spinli e⁻."
+   ]
+  },
+  "102": {
+   "baslik": "Üslü ve Köklü İfadeler",
+   "kazanim": [
+    "MAT.9.1.1",
+    "MAT.9.1.4"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 9 (1. Kitap)",
+     "url": "https://tymm.meb.gov.tr/kitap/41"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/102_g1.webp",
+     "w": 897,
+     "h": 412,
+     "baslik": "Kontrol noktası · Üslü ve Köklü İfadeler",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 35",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/102_g2.webp",
+     "w": 897,
+     "h": 239,
+     "baslik": "Kontrol noktası · Üslü ve Köklü İfadeler",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 24",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/102_g3.webp",
+     "w": 894,
+     "h": 277,
+     "baslik": "Konu kutusu · Üslü ve Köklü İfadeler",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 14",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/102_o1s.webp",
+     "w": 898,
+     "h": 135,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 18",
+     "cozum": "assets/ozet/102_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (1. Kitap) s. 18"
+    },
+    {
+     "soru": "assets/ozet/102_o2s.webp",
+     "w": 898,
+     "h": 192,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 23",
+     "cozum": "assets/ozet/102_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (1. Kitap) s. 23"
+    },
+    {
+     "soru": "assets/ozet/102_o3s.webp",
+     "w": 898,
+     "h": 96,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 31",
+     "cozum": "assets/ozet/102_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (1. Kitap) s. 31"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Üs kuralları",
+     "tex": "a^m\\cdot a^n=a^{m+n}\\quad (a^m)^n=a^{mn}\\quad a^{-n}=\\tfrac{1}{a^n}"
+    },
+    {
+     "baslik": "Kök ↔ üs",
+     "tex": "\\sqrt[n]{a^m}=a^{m/n}\\qquad \\sqrt{a^2}=|a|"
+    },
+    {
+     "baslik": "Paydayı rasyonel yapma",
+     "tex": "\\frac{1}{\\sqrt a-\\sqrt b}=\\frac{\\sqrt a+\\sqrt b}{a-b}"
+    }
+   ],
+   "tuzak": [
+    "$(-2)^4=16$ ama $-2^4=-16$: parantez üssün tabanını değiştirir.",
+    "$\\sqrt{a^2}=|a|$: $a<0$ iken sonuç $-a$ olur, işaret kaybolmaz.",
+    "Kökler toplanmaz: $\\sqrt{9+16}=5\\neq\\sqrt9+\\sqrt{16}$; yalnız **aynı kök içi** toplanır."
+   ]
+  },
+  "104": {
+   "baslik": "Mutlak Değer, Denklem ve Eşitsizlikler",
+   "kazanim": [
+    "MAT.9.2.2",
+    "MAT.9.2.3"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 9 (1. Kitap)",
+     "url": "https://tymm.meb.gov.tr/kitap/41"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/104_g1.webp",
+     "w": 802,
+     "h": 1149,
+     "baslik": "Kontrol noktası · Mutlak Değer, Denklem ve Eşitsizlikler",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 134",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/104_g2.webp",
+     "w": 897,
+     "h": 297,
+     "baslik": "Kontrol noktası · Mutlak Değer, Denklem ve Eşitsizlikler",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 123",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/104_g3.webp",
+     "w": 744,
+     "h": 497,
+     "baslik": "Mutlak Değer, Denklem ve Eşitsizlikler",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 120",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/104_o1s.webp",
+     "w": 899,
+     "h": 290,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 157",
+     "cozum": "assets/ozet/104_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (1. Kitap) s. 157"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Mutlak değer",
+     "tex": "|x|=a\\ (a\\ge 0)\\Rightarrow x=\\pm a\\qquad |x|<a \\iff -a<x<a"
+    },
+    {
+     "baslik": "Eşitsizlik",
+     "tex": "a<b,\\ c<0\\ \\Rightarrow\\ ac>bc"
+    },
+    {
+     "baslik": "Uzaklık",
+     "tex": "|x-a|\\ =\\ x\\text{ ile }a\\text{ arasındaki uzaklık}"
+    }
+   ],
+   "tuzak": [
+    "Negatif sayıyla çarpıp bölerken eşitsizlik **yön değiştirir**.",
+    "$|x-3|=-2$ çözümsüzdür; mutlak değer negatif olamaz.",
+    "$|x|>a$ iki ayrı aralık verir: $x<-a$ **veya** $x>a$."
+   ]
+  },
+  "105": {
+   "baslik": "Doğrusal ve Karesel Fonksiyonlar",
+   "kazanim": [
+    "MAT.9.2.1",
+    "MAT.10.4.1",
+    "MAT.10.4.2"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 9 (1. Kitap)",
+     "url": "https://tymm.meb.gov.tr/kitap/41"
+    },
+    {
+     "kitap": "MEB Matematik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/76"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/105_g1.webp",
+     "w": 789,
+     "h": 988,
+     "baslik": "Kontrol noktası · Doğrusal ve Karesel Fonksiyonlar",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 115",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/105_g2.webp",
+     "w": 897,
+     "h": 397,
+     "baslik": "Kontrol noktası · Doğrusal ve Karesel Fonksiyonlar",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 97",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/105_g3.webp",
+     "w": 896,
+     "h": 379,
+     "baslik": "Doğrusal ve Karesel Fonksiyonlar",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 112",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/105_o1s.webp",
+     "w": 898,
+     "h": 352,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 101",
+     "cozum": "assets/ozet/105_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (1. Kitap) s. 101"
+    },
+    {
+     "soru": "assets/ozet/105_o2s.webp",
+     "w": 895,
+     "h": 146,
+     "kaynak": "MEB Matematik 10 s. 184",
+     "cozum": "assets/ozet/105_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 184"
+    },
+    {
+     "soru": "assets/ozet/105_o3s.webp",
+     "w": 897,
+     "h": 277,
+     "kaynak": "MEB Matematik 10 s. 215",
+     "cozum": "assets/ozet/105_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 215"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Doğrusal fonksiyon",
+     "tex": "f(x)=ax+b,\\quad a=\\frac{\\Delta y}{\\Delta x}"
+    },
+    {
+     "baslik": "Tepe noktası",
+     "tex": "f(x)=ax^2+bx+c:\\ r=-\\frac{b}{2a},\\ k=f(r)"
+    },
+    {
+     "baslik": "Kök sayısı",
+     "tex": "\\Delta=b^2-4ac\\ \\ (>0:\\,2,\\ =0:\\,1,\\ <0:\\,\\text{yok})"
+    }
+   ],
+   "tuzak": [
+    "$a>0$ ise kollar yukarı ve tepe noktası **minimumdur**; $a<0$ ise maksimum.",
+    "Eğim = $y$ değişimi / $x$ değişimi; sıra karışırsa işaret ters çıkar.",
+    "Tanım kümesi kısıtlıysa en büyük/küçük değer uç noktalarda olabilir, tepeye bakmak yetmez."
+   ]
+  },
+  "106": {
+   "baslik": "Karekök, Rasyonel ve Ters Fonksiyonlar",
+   "kazanim": [
+    "MAT.10.4.3",
+    "MAT.10.4.4",
+    "MAT.10.4.5",
+    "MAT.10.4.6"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/76"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/106_g1.webp",
+     "w": 897,
+     "h": 219,
+     "baslik": "Kontrol noktası · Karekök, Rasyonel ve Ters Fonksiyonlar",
+     "kaynak": "MEB Matematik 10 s. 304",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/106_g2.webp",
+     "w": 900,
+     "h": 532,
+     "baslik": "f ve g fonksiyon grafiklerinin kesim noktasının apsis değerinin problem bağlamındaki an­ l",
+     "kaynak": "MEB Matematik 10 s. 301",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/106_g3.webp",
+     "w": 899,
+     "h": 751,
+     "baslik": "Konu kutusu · Karekök, Rasyonel ve Ters Fonksiyonlar",
+     "kaynak": "MEB Matematik 10 s. 231",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/106_o1s.webp",
+     "w": 896,
+     "h": 264,
+     "kaynak": "MEB Matematik 10 s. 247",
+     "cozum": "assets/ozet/106_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 247"
+    },
+    {
+     "soru": "assets/ozet/106_o2s.webp",
+     "w": 898,
+     "h": 114,
+     "kaynak": "MEB Matematik 10 s. 260",
+     "cozum": "assets/ozet/106_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 260"
+    },
+    {
+     "soru": "assets/ozet/106_o3s.webp",
+     "w": 895,
+     "h": 99,
+     "kaynak": "MEB Matematik 10 s. 282",
+     "cozum": "assets/ozet/106_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 282"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Karekök fonksiyonu",
+     "tex": "f(x)=\\sqrt{x-a}+b:\\ \\ x\\ge a,\\ f(x)\\ge b"
+    },
+    {
+     "baslik": "Rasyonel fonksiyon",
+     "tex": "f(x)=\\frac{k}{x-a}+b:\\ \\ x\\ne a,\\ y\\ne b"
+    },
+    {
+     "baslik": "Ters fonksiyon",
+     "tex": "y=f(x)\\iff x=f^{-1}(y),\\quad f(f^{-1}(x))=x"
+    }
+   ],
+   "tuzak": [
+    "Tersinin olması için fonksiyon **bire bir ve örten** olmalı; gerekirse tanım kümesi daraltılır.",
+    "$f^{-1}(x)\\neq\\frac{1}{f(x)}$: ters fonksiyon çarpmaya göre ters değildir.",
+    "Grafik ve tersi $y=x$ doğrusuna göre simetriktir."
+   ]
+  },
+  "107": {
+   "baslik": "Algoritma ve Bilişim",
+   "kazanim": [
+    "MAT.9.5.1",
+    "MAT.9.5.2",
+    "MAT.9.5.3"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 9 (2. Kitap)",
+     "url": "https://tymm.meb.gov.tr/kitap/42"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/107_g1.webp",
+     "w": 897,
+     "h": 587,
+     "baslik": "Kontrol noktası · Algoritma ve Bilişim",
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 133",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/107_g2.webp",
+     "w": 732,
+     "h": 737,
+     "baslik": "Algoritma ve Bilişim",
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 103",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/107_g3.webp",
+     "w": 548,
+     "h": 1062,
+     "baslik": "Algoritma ve Bilişim",
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 105",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [
+    {
+     "baslik": "Bağlaçlar",
+     "tex": "p\\wedge q:\\ \\text{ikisi de doğru}\\quad p\\vee q:\\ \\text{en az biri doğru}"
+    },
+    {
+     "baslik": "Koşullu",
+     "tex": "p\\Rightarrow q\\ \\text{yalnız}\\ 1\\Rightarrow 0\\ \\text{durumunda yanlış}"
+    },
+    {
+     "baslik": "De Morgan",
+     "tex": "(p\\wedge q)'\\equiv p'\\vee q'"
+    }
+   ],
+   "tuzak": [
+    "“Her” ifadesinin değili “**en az bir … değil**”dir, “hiçbiri” değil.",
+    "Akış şemasında döngü koşulunu kontrol etmeden sayacı artırma; sıra önemlidir.",
+    "Bir algoritmada değişkenin son değerini adım adım tabloyla izle."
+   ]
+  },
+  "108": {
+   "baslik": "İstatistiksel Araştırma Süreci",
+   "kazanim": [
+    "MAT.9.6.1",
+    "MAT.9.6.2",
+    "MAT.10.2.1",
+    "MAT.10.2.2"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 9 (2. Kitap)",
+     "url": "https://tymm.meb.gov.tr/kitap/42"
+    },
+    {
+     "kitap": "MEB Matematik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/76"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/108_g1.webp",
+     "w": 694,
+     "h": 404,
+     "baslik": "Kontrol noktası · İstatistiksel Araştırma Süreci",
+     "kaynak": "MEB Matematik 10 s. 131",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/108_g2.webp",
+     "w": 899,
+     "h": 321,
+     "baslik": "İstatistiksel Araştırma Süreci",
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 154",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/108_g3.webp",
+     "w": 897,
+     "h": 631,
+     "baslik": "Amaç açık mıdır?",
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 162",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/108_o1s.webp",
+     "w": 898,
+     "h": 242,
+     "kaynak": "MEB Matematik 10 s. 99",
+     "cozum": "assets/ozet/108_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 99"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Aritmetik ortalama",
+     "tex": "\\bar x=\\frac{\\sum x_i}{n}"
+    },
+    {
+     "baslik": "Çeyrekler açıklığı",
+     "tex": "\\text{ÇA}=Q_3-Q_1"
+    },
+    {
+     "baslik": "Ortanca",
+     "tex": "n\\ \\text{tek}:\\ x_{(n+1)/2},\\quad n\\ \\text{çift}:\\ \\tfrac{x_{n/2}+x_{n/2+1}}{2}"
+    }
+   ],
+   "tuzak": [
+    "Ortancayı bulmadan önce verileri **sırala**.",
+    "Uç değer ortalamayı çeker, ortancayı neredeyse değiştirmez.",
+    "İki kategorik değişkende yüzdeleri hangi toplama göre aldığına dikkat et (satır mı sütun mu)."
+   ]
+  },
+  "109": {
+   "baslik": "Sayma Stratejileri ve Olasılık",
+   "kazanim": [
+    "MAT.9.7.1",
+    "MAT.9.7.2",
+    "MAT.10.5.1",
+    "MAT.10.5.2",
+    "MAT.10.7.1",
+    "MAT.10.7.2"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 9 (2. Kitap)",
+     "url": "https://tymm.meb.gov.tr/kitap/42"
+    },
+    {
+     "kitap": "MEB Matematik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/76"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/109_g1.webp",
+     "w": 894,
+     "h": 224,
+     "baslik": "A ile B ayrık olmayan olaylar ve E olası tüm çıktıların kümesi olmak üzere",
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 221",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/109_g2.webp",
+     "w": 897,
+     "h": 362,
+     "baslik": "Konu kutusu · Sayma Stratejileri ve Olasılık",
+     "kaynak": "MEB Matematik 10 s. 337",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/109_g3.webp",
+     "w": 899,
+     "h": 638,
+     "baslik": "Derslerin dönem sonu ağırlıklı not ortalaması 85'ten",
+     "kaynak": "MEB Matematik 10 s. 340",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/109_o1s.webp",
+     "w": 899,
+     "h": 250,
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 216",
+     "cozum": "assets/ozet/109_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (2. Kitap) s. 216"
+    },
+    {
+     "soru": "assets/ozet/109_o2s.webp",
+     "w": 899,
+     "h": 418,
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 224",
+     "cozum": "assets/ozet/109_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (2. Kitap) s. 224"
+    },
+    {
+     "soru": "assets/ozet/109_o3s.webp",
+     "w": 900,
+     "h": 294,
+     "kaynak": "MEB Matematik 10 s. 395",
+     "cozum": "assets/ozet/109_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 395"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Permütasyon · Kombinasyon",
+     "tex": "P(n,r)=\\frac{n!}{(n-r)!}\\qquad C(n,r)=\\frac{n!}{r!\\,(n-r)!}"
+    },
+    {
+     "baslik": "Olasılık",
+     "tex": "P(A)=\\frac{s(A)}{s(E)},\\quad P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"
+    },
+    {
+     "baslik": "Koşullu olasılık",
+     "tex": "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}"
+    }
+   ],
+   "tuzak": [
+    "Sıra önemliyse permütasyon, önemli değilse kombinasyon.",
+    "Ayrık olmayan olaylarda kesişimi çıkarmayı unutma.",
+    "“En az bir” sorularında $1-P(\\text{hiç})$ daha kısadır."
+   ]
+  },
+  "110": {
+   "baslik": "Güncel Yaşam ve TYT Problemleri",
+   "kazanim": [
+    "MAT.9.2.3",
+    "MAT.10.4.1",
+    "MAT.10.4.2",
+    "MAT.10.4.3"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 9 (1. Kitap)",
+     "url": "https://tymm.meb.gov.tr/kitap/41"
+    },
+    {
+     "kitap": "MEB Matematik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/76"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/110_g1.webp",
+     "w": 897,
+     "h": 864,
+     "baslik": "Kontrol noktası · Güncel Yaşam ve TYT Problemleri",
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 139",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/110_g2.webp",
+     "w": 897,
+     "h": 219,
+     "baslik": "Kontrol noktası · Güncel Yaşam ve TYT Problemleri",
+     "kaynak": "MEB Matematik 10 s. 304",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/110_o1s.webp",
+     "w": 899,
+     "h": 285,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 140",
+     "cozum": "assets/ozet/110_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (1. Kitap) s. 140"
+    },
+    {
+     "soru": "assets/ozet/110_o2s.webp",
+     "w": 899,
+     "h": 246,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 140",
+     "cozum": "assets/ozet/110_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (1. Kitap) s. 140"
+    },
+    {
+     "soru": "assets/ozet/110_o3s.webp",
+     "w": 899,
+     "h": 297,
+     "kaynak": "MEB Matematik 9 (1. Kitap) s. 150",
+     "cozum": "assets/ozet/110_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (1. Kitap) s. 150"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Doğrusal model",
+     "tex": "y=mx+n:\\ m=\\text{birim başına değişim},\\ n=\\text{başlangıç}"
+    },
+    {
+     "baslik": "Kâr",
+     "tex": "\\text{Kâr}=\\text{Gelir}-\\text{Maliyet}"
+    },
+    {
+     "baslik": "Karesel model",
+     "tex": "\\max/\\min\\ \\text{değer: }x=-\\tfrac{b}{2a}"
+    }
+   ],
+   "tuzak": [
+    "Birimleri eşitle (dk–saat, TL–kuruş) sonra denklem kur.",
+    "Tanım aralığı sorudaki gerçek duruma göre sınırlıdır (adet negatif olmaz, tam sayıdır).",
+    "Yüzde artış ardışık uygulanırsa çarpılır, toplanmaz."
+   ]
+  },
+  "202": {
+   "baslik": "Dönüşümler, Eşlik ve Benzerlik",
+   "kazanim": [
+    "MAT.9.4.1",
+    "MAT.9.4.2",
+    "MAT.9.4.3",
+    "MAT.9.4.4",
+    "MAT.9.4.5"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 9 (2. Kitap)",
+     "url": "https://tymm.meb.gov.tr/kitap/42"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/202_g1.webp",
+     "w": 897,
+     "h": 254,
+     "baslik": "Kontrol noktası · Dönüşümler, Eşlik ve Benzerlik",
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 27",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/202_g2.webp",
+     "w": 897,
+     "h": 397,
+     "baslik": "Kontrol noktası · Dönüşümler, Eşlik ve Benzerlik",
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 58",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/202_g3.webp",
+     "w": 897,
+     "h": 222,
+     "baslik": "Kontrol noktası · Dönüşümler, Eşlik ve Benzerlik",
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 22",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/202_o1s.webp",
+     "w": 898,
+     "h": 137,
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 39",
+     "cozum": "assets/ozet/202_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (2. Kitap) s. 39"
+    },
+    {
+     "soru": "assets/ozet/202_o2s.webp",
+     "w": 898,
+     "h": 322,
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 41",
+     "cozum": "assets/ozet/202_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (2. Kitap) s. 41"
+    },
+    {
+     "soru": "assets/ozet/202_o3s.webp",
+     "w": 899,
+     "h": 279,
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 48",
+     "cozum": "assets/ozet/202_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (2. Kitap) s. 48"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Benzerlik oranı",
+     "tex": "\\frac{a}{a'}=\\frac{b}{b'}=k\\ \\Rightarrow\\ \\frac{\\text{Alan}}{\\text{Alan}'}=k^2"
+    },
+    {
+     "baslik": "Temel orantı",
+     "tex": "DE\\parallel BC:\\ \\frac{AD}{AB}=\\frac{AE}{AC}=\\frac{DE}{BC}"
+    },
+    {
+     "baslik": "Eşlik",
+     "tex": "\\text{KAK, AKA, KKK}\\ \\Rightarrow\\ \\cong"
+    }
+   ],
+   "tuzak": [
+    "Alanlar oranı benzerlik oranının **karesi**dir, kendisi değil.",
+    "Benzer üçgenlerde eşleşen köşeleri sırasıyla yaz; yanlış eşleme yanlış oran verir.",
+    "AAA benzerlik verir, eşlik vermez."
+   ]
+  },
+  "203": {
+   "baslik": "Dik Üçgen, Pisagor, Öklid ve Trigonometrik Oranlar",
+   "kazanim": [
+    "MAT.9.4.4",
+    "MAT.10.1.1"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 9 (2. Kitap)",
+     "url": "https://tymm.meb.gov.tr/kitap/42"
+    },
+    {
+     "kitap": "MEB Matematik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/76"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/203_g1.webp",
+     "w": 899,
+     "h": 591,
+     "baslik": "’deki konuma getirildiğinde GH olmaktadır. Yatakların Şekil 1 ve Şekil 2’deki döndürülme a",
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 93",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/203_g2.webp",
+     "w": 897,
+     "h": 434,
+     "baslik": "•\t ÖKLİD TEOREMİ",
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 73",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/203_g3.webp",
+     "w": 897,
+     "h": 221,
+     "baslik": "Kontrol noktası · Dik Üçgen, Pisagor, Öklid ve Trigonometrik Oranlar",
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 84",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/203_o1s.webp",
+     "w": 899,
+     "h": 356,
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 63",
+     "cozum": "assets/ozet/203_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (2. Kitap) s. 63"
+    },
+    {
+     "soru": "assets/ozet/203_o2s.webp",
+     "w": 899,
+     "h": 290,
+     "kaynak": "MEB Matematik 9 (2. Kitap) s. 71",
+     "cozum": "assets/ozet/203_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 9 (2. Kitap) s. 71"
+    },
+    {
+     "soru": "assets/ozet/203_o3s.webp",
+     "w": 896,
+     "h": 352,
+     "kaynak": "MEB Matematik 10 s. 18",
+     "cozum": "assets/ozet/203_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 18"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Pisagor",
+     "tex": "a^2+b^2=c^2"
+    },
+    {
+     "baslik": "Öklid",
+     "tex": "h^2=p\\cdot k,\\quad b^2=k\\cdot c"
+    },
+    {
+     "baslik": "Trigonometrik oranlar",
+     "tex": "\\sin\\alpha=\\frac{\\text{karşı}}{\\text{hipotenüs}},\\ \\cos\\alpha=\\frac{\\text{komşu}}{\\text{hipotenüs}},\\ \\tan\\alpha=\\frac{\\text{karşı}}{\\text{komşu}}"
+    }
+   ],
+   "tuzak": [
+    "Hipotenüs her zaman **dik açının karşısındaki** kenardır.",
+    "Özel üçgenler: 3-4-5, 5-12-13, 30-60-90 ($1:\\sqrt3:2$), 45-45-90 ($1:1:\\sqrt2$).",
+    "$\\sin\\alpha=\\cos(90^\\circ-\\alpha)$; tümler açılarda oranlar yer değiştirir."
+   ]
+  },
+  "204": {
+   "baslik": "Üçgende Yardımcı Elemanlar ve Merkezler",
+   "kazanim": [
+    "MAT.10.1.2"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/76"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/204_g1.webp",
+     "w": 808,
+     "h": 1146,
+     "baslik": "•\t Bir açının açıortayı üzerindeki herhangi bir nokta, açının kolla­",
+     "kaynak": "MEB Matematik 10 s. 56",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/204_g2.webp",
+     "w": 711,
+     "h": 1008,
+     "baslik": "•\t Bir dik üçgende hipotenüse ait kenarortayın uzunluğu hi­",
+     "kaynak": "MEB Matematik 10 s. 57",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/204_o1s.webp",
+     "w": 897,
+     "h": 281,
+     "kaynak": "MEB Matematik 10 s. 37",
+     "cozum": "assets/ozet/204_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 37"
+    },
+    {
+     "soru": "assets/ozet/204_o2s.webp",
+     "w": 897,
+     "h": 412,
+     "kaynak": "MEB Matematik 10 s. 39",
+     "cozum": "assets/ozet/204_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 39"
+    },
+    {
+     "soru": "assets/ozet/204_o3s.webp",
+     "w": 897,
+     "h": 403,
+     "kaynak": "MEB Matematik 10 s. 44",
+     "cozum": "assets/ozet/204_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 44"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Açıortay teoremi",
+     "tex": "\\frac{AB}{AC}=\\frac{BD}{DC}"
+    },
+    {
+     "baslik": "Kenarortay",
+     "tex": "G\\ \\text{ağırlık merkezi}:\\ AG=2\\,GD"
+    },
+    {
+     "baslik": "Dik üçgen",
+     "tex": "\\text{hipotenüse ait kenarortay}=\\frac{c}{2}"
+    }
+   ],
+   "tuzak": [
+    "Ağırlık merkezi kenarortayı köşeden itibaren **2:1** böler.",
+    "İç açıortayların kesişimi iç teğet çemberin merkezi, kenar orta dikmelerinki çevrel çemberin merkezidir.",
+    "Açıortay karşı kenarı **komşu kenarlar oranında** böler, eşit değil."
+   ]
+  },
+  "205": {
+   "baslik": "Üçgende Alan, Sinüs ve Kosinüs Teoremleri",
+   "kazanim": [
+    "MAT.10.1.3",
+    "MAT.10.1.4"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/76"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/205_g1.webp",
+     "w": 900,
+     "h": 679,
+     "baslik": "Üçgende Alan, Sinüs ve Kosinüs Teoremleri",
+     "kaynak": "MEB Matematik 10 s. 84",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/205_o1s.webp",
+     "w": 896,
+     "h": 226,
+     "kaynak": "MEB Matematik 10 s. 64",
+     "cozum": "assets/ozet/205_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 64"
+    },
+    {
+     "soru": "assets/ozet/205_o2s.webp",
+     "w": 896,
+     "h": 352,
+     "kaynak": "MEB Matematik 10 s. 68",
+     "cozum": "assets/ozet/205_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 68"
+    },
+    {
+     "soru": "assets/ozet/205_o3s.webp",
+     "w": 897,
+     "h": 361,
+     "kaynak": "MEB Matematik 10 s. 83",
+     "cozum": "assets/ozet/205_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 83"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Alan",
+     "tex": "A=\\frac{1}{2}\\,a\\,b\\,\\sin C"
+    },
+    {
+     "baslik": "Sinüs teoremi",
+     "tex": "\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R"
+    },
+    {
+     "baslik": "Kosinüs teoremi",
+     "tex": "a^2=b^2+c^2-2bc\\cos A"
+    }
+   ],
+   "tuzak": [
+    "İki kenar + aradaki açı → alan formülü veya kosinüs; karşılıklı kenar-açı → sinüs teoremi.",
+    "$\\cos 120^\\circ=-\\tfrac12$: geniş açıda $-2bc\\cos A$ terimi **artıya** döner.",
+    "Yükseklikleri eşit üçgenlerde alanlar oranı = tabanlar oranı."
+   ]
+  },
+  "206": {
+   "baslik": "Nokta ve Doğrunun Analitik İncelenmesi",
+   "kazanim": [
+    "MAT.10.6.1",
+    "MAT.10.6.2"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/76"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/206_g1.webp",
+     "w": 897,
+     "h": 460,
+     "baslik": "Nokta ve Doğrunun Analitik İncelenmesi",
+     "kaynak": "MEB Matematik 10 s. 363",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/206_g2.webp",
+     "w": 896,
+     "h": 416,
+     "baslik": "Nokta ve Doğrunun Analitik İncelenmesi",
+     "kaynak": "MEB Matematik 10 s. 369",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/206_o1s.webp",
+     "w": 895,
+     "h": 445,
+     "kaynak": "MEB Matematik 10 s. 362",
+     "cozum": "assets/ozet/206_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 362"
+    },
+    {
+     "soru": "assets/ozet/206_o2s.webp",
+     "w": 895,
+     "h": 392,
+     "kaynak": "MEB Matematik 10 s. 368",
+     "cozum": "assets/ozet/206_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 368"
+    },
+    {
+     "soru": "assets/ozet/206_o3s.webp",
+     "w": 897,
+     "h": 255,
+     "kaynak": "MEB Matematik 10 s. 375",
+     "cozum": "assets/ozet/206_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 375"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "İki nokta arası",
+     "tex": "|AB|=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}"
+    },
+    {
+     "baslik": "Eğim",
+     "tex": "m=\\frac{y_2-y_1}{x_2-x_1}=\\tan\\alpha"
+    },
+    {
+     "baslik": "Doğru denklemi",
+     "tex": "y-y_1=m(x-x_1);\\quad d_1\\parallel d_2\\iff m_1=m_2,\\ d_1\\perp d_2\\iff m_1m_2=-1"
+    }
+   ],
+   "tuzak": [
+    "Dikey doğrunun eğimi tanımsız, yatay doğrununki 0’dır.",
+    "Orta nokta koordinatları **ortalama**dır: $\\left(\\tfrac{x_1+x_2}{2},\\tfrac{y_1+y_2}{2}\\right)$.",
+    "Noktanın doğruya uzaklığı: $\\dfrac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}$; mutlak değeri unutma."
+   ]
+  },
+  "303": {
+   "baslik": "Akışkanlar",
+   "kazanim": [
+    "FİZ.9.3.1",
+    "FİZ.9.3.2",
+    "FİZ.9.3.3",
+    "FİZ.9.3.4",
+    "FİZ.9.3.5",
+    "FİZ.9.3.6",
+    "FİZ.9.3.7"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Fizik 9",
+     "url": "https://tymm.meb.gov.tr/kitap/38"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/303_g1.webp",
+     "w": 901,
+     "h": 551,
+     "baslik": "Denizde yüzmekte olan bir tekneye etkiyen kaldırma kuvveti ile ilgili değişkenler Örnek",
+     "kaynak": "MEB Fizik 9 s. 173",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/303_g2.webp",
+     "w": 898,
+     "h": 431,
+     "baslik": "Venturi tüpünde borunun kesit alanının azalması sonucu sıvının sürati artar, basınç azalır",
+     "kaynak": "MEB Fizik 9 s. 190",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/303_o1s.webp",
+     "w": 899,
+     "h": 480,
+     "kaynak": "MEB Fizik 9 s. 140",
+     "cozum": "assets/ozet/303_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 9 s. 140"
+    },
+    {
+     "soru": "assets/ozet/303_o2s.webp",
+     "w": 899,
+     "h": 361,
+     "kaynak": "MEB Fizik 9 s. 158",
+     "cozum": "assets/ozet/303_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 9 s. 158"
+    },
+    {
+     "soru": "assets/ozet/303_o3s.webp",
+     "w": 898,
+     "h": 407,
+     "kaynak": "MEB Fizik 9 s. 173",
+     "cozum": "assets/ozet/303_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 9 s. 173"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Basınç",
+     "tex": "P=\\frac{F}{A}\\qquad P_{\\text{sıvı}}=h\\,d\\,g"
+    },
+    {
+     "baslik": "Kaldırma kuvveti",
+     "tex": "F_k=V_{\\text{batan}}\\,d_{\\text{sıvı}}\\,g"
+    },
+    {
+     "baslik": "Yüzme koşulu",
+     "tex": "d_{\\text{cisim}}<d_{\\text{sıvı}}:\\ \\text{yüzer}\\quad =:\\ \\text{askıda}\\quad >:\\ \\text{batar}"
+    }
+   ],
+   "tuzak": [
+    "Sıvı basıncı kabın şekline değil **derinliğe** ve yoğunluğa bağlıdır.",
+    "Kaldırma kuvvetinde cismin değil **sıvının** yoğunluğu kullanılır.",
+    "Yüzen cisimde $F_k=G$; batan cisimde $F_k<G$."
+   ]
+  },
+  "304": {
+   "baslik": "Enerji · 9. Sınıf",
+   "kazanim": [
+    "FİZ.9.4.1",
+    "FİZ.9.4.2",
+    "FİZ.9.4.3",
+    "FİZ.9.4.4",
+    "FİZ.9.4.5",
+    "FİZ.9.4.6"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Fizik 9",
+     "url": "https://tymm.meb.gov.tr/kitap/38"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/304_g1.webp",
+     "w": 739,
+     "h": 553,
+     "baslik": "Kediden yayılan kızılötesi ışınların termal kamerayla alınan görüntüsü",
+     "kaynak": "MEB Fizik 9 s. 215",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/304_o1s.webp",
+     "w": 900,
+     "h": 222,
+     "kaynak": "MEB Fizik 9 s. 213",
+     "cozum": "assets/ozet/304_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 9 s. 213"
+    },
+    {
+     "soru": "assets/ozet/304_o2s.webp",
+     "w": 900,
+     "h": 98,
+     "kaynak": "MEB Fizik 9 s. 234",
+     "cozum": "assets/ozet/304_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 9 s. 234"
+    },
+    {
+     "soru": "assets/ozet/304_o3s.webp",
+     "w": 899,
+     "h": 278,
+     "kaynak": "MEB Fizik 9 s. 240",
+     "cozum": "assets/ozet/304_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 9 s. 240"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Isı",
+     "tex": "Q=m\\,c\\,\\Delta T\\qquad Q_{\\text{hal}}=m\\,L"
+    },
+    {
+     "baslik": "Isıl denge",
+     "tex": "Q_{\\text{alınan}}=Q_{\\text{verilen}}"
+    },
+    {
+     "baslik": "Genleşme",
+     "tex": "\\Delta L=L_0\\,\\lambda\\,\\Delta T"
+    }
+   ],
+   "tuzak": [
+    "Hal değişimi sırasında sıcaklık **sabit** kalır; verilen ısı hal değişimine gider.",
+    "Isı enerjidir (J), sıcaklık ortalama kinetik enerjinin ölçüsüdür (°C, K).",
+    "Öz ısı maddeye özgüdür; ısı sığası ($mc$) kütleye bağlıdır."
+   ]
+  },
+  "305": {
+   "baslik": "Kuvvet ve Hareket · 10. Sınıf",
+   "kazanim": [
+    "FİZ.10.1.1",
+    "FİZ.10.1.2",
+    "FİZ.10.1.3"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Fizik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/74"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/305_g1.webp",
+     "w": 700,
+     "h": 1005,
+     "baslik": "Hareket",
+     "kaynak": "MEB Fizik 10 s. 59",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/305_g2.webp",
+     "w": 898,
+     "h": 248,
+     "baslik": "Kuvvet ve Hareket · 10. Sınıf",
+     "kaynak": "MEB Fizik 10 s. 25",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/305_o1s.webp",
+     "w": 896,
+     "h": 174,
+     "kaynak": "MEB Fizik 10 s. 23",
+     "cozum": "assets/ozet/305_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 10 s. 23"
+    },
+    {
+     "soru": "assets/ozet/305_o2s.webp",
+     "w": 895,
+     "h": 427,
+     "kaynak": "MEB Fizik 10 s. 36",
+     "cozum": "assets/ozet/305_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 10 s. 36"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Sabit ivmeli hareket",
+     "tex": "v=v_0+at,\\quad x=v_0t+\\tfrac12at^2,\\quad v^2=v_0^2+2ax"
+    },
+    {
+     "baslik": "Serbest düşme",
+     "tex": "h=\\tfrac12gt^2,\\quad v=gt"
+    },
+    {
+     "baslik": "Grafik",
+     "tex": "x\\text{–}t\\ \\text{eğimi}=v,\\quad v\\text{–}t\\ \\text{alanı}=\\Delta x,\\ \\text{eğimi}=a"
+    }
+   ],
+   "tuzak": [
+    "$v$–$t$ grafiğinde eksenin altındaki alan **negatif yer değiştirme**dir.",
+    "Yukarı atışta tepe noktasında $v=0$ ama $a=g$’dir.",
+    "Yatay atışta yatay hız sabit, düşey hareket serbest düşmedir."
+   ]
+  },
+  "306": {
+   "baslik": "Enerji · 10. Sınıf",
+   "kazanim": [
+    "FİZ.10.2.1",
+    "FİZ.10.2.2",
+    "FİZ.10.2.3",
+    "FİZ.10.2.4",
+    "FİZ.10.2.5"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Fizik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/74"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/306_g1.webp",
+     "w": 897,
+     "h": 864,
+     "baslik": "Kontrol noktası · Enerji · 10. Sınıf",
+     "kaynak": "MEB Fizik 10 s. 92",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/306_g2.webp",
+     "w": 897,
+     "h": 717,
+     "baslik": "Aşağıdaki tabloda iş, enerji ve güç kavramlarına ait bilgiler verilmiştir",
+     "kaynak": "MEB Fizik 10 s. 108",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/306_g3.webp",
+     "w": 680,
+     "h": 811,
+     "baslik": "Enerji biçimleri",
+     "kaynak": "MEB Fizik 10 s. 114",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/306_o1s.webp",
+     "w": 899,
+     "h": 366,
+     "kaynak": "MEB Fizik 10 s. 130",
+     "cozum": "assets/ozet/306_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 10 s. 130"
+    },
+    {
+     "soru": "assets/ozet/306_o2s.webp",
+     "w": 900,
+     "h": 477,
+     "kaynak": "MEB Fizik 10 s. 144",
+     "cozum": "assets/ozet/306_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 10 s. 144"
+    },
+    {
+     "soru": "assets/ozet/306_o3s.webp",
+     "w": 901,
+     "h": 306,
+     "kaynak": "MEB Fizik 10 s. 149",
+     "cozum": "assets/ozet/306_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 10 s. 149"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "İş · güç",
+     "tex": "W=F\\,x\\cos\\theta,\\qquad P=\\frac{W}{t}"
+    },
+    {
+     "baslik": "Enerji",
+     "tex": "E_k=\\tfrac12mv^2,\\qquad E_p=mgh"
+    },
+    {
+     "baslik": "Korunum",
+     "tex": "E_{k1}+E_{p1}=E_{k2}+E_{p2}+W_{\\text{sürtünme}}"
+    }
+   ],
+   "tuzak": [
+    "Harekete dik kuvvet iş yapmaz ($\\cos 90^\\circ=0$).",
+    "Hız 2 katına çıkarsa kinetik enerji **4 katına** çıkar.",
+    "Sürtünme varsa mekanik enerji korunmaz; kayıp ısıya dönüşür."
+   ]
+  },
+  "307": {
+   "baslik": "Elektrik",
+   "kazanim": [
+    "FİZ.10.3.1",
+    "FİZ.10.3.2",
+    "FİZ.10.3.3",
+    "FİZ.10.3.4",
+    "FİZ.10.3.5",
+    "FİZ.10.3.6",
+    "FİZ.10.3.7"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Fizik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/74"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/307_g1.webp",
+     "w": 795,
+     "h": 1144,
+     "baslik": "Direnç: Bir iletkenin elektrik akımı­",
+     "kaynak": "MEB Fizik 10 s. 174",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/307_g2.webp",
+     "w": 789,
+     "h": 726,
+     "baslik": "Kontrol noktası · Elektrik",
+     "kaynak": "MEB Fizik 10 s. 180",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/307_g3.webp",
+     "w": 897,
+     "h": 650,
+     "baslik": "Kontrol noktası · Elektrik",
+     "kaynak": "MEB Fizik 10 s. 207",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/307_o1s.webp",
+     "w": 901,
+     "h": 533,
+     "kaynak": "MEB Fizik 10 s. 170",
+     "cozum": "assets/ozet/307_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 10 s. 170"
+    },
+    {
+     "soru": "assets/ozet/307_o2s.webp",
+     "w": 897,
+     "h": 200,
+     "kaynak": "MEB Fizik 10 s. 179",
+     "cozum": "assets/ozet/307_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 10 s. 179"
+    },
+    {
+     "soru": "assets/ozet/307_o3s.webp",
+     "w": 901,
+     "h": 300,
+     "kaynak": "MEB Fizik 10 s. 213",
+     "cozum": "assets/ozet/307_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 10 s. 213"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Akım · Ohm",
+     "tex": "I=\\frac{q}{t},\\qquad V=I\\,R"
+    },
+    {
+     "baslik": "Direnç",
+     "tex": "R=\\rho\\frac{L}{A}"
+    },
+    {
+     "baslik": "Bağlama",
+     "tex": "R_{\\text{seri}}=R_1+R_2,\\qquad \\frac{1}{R_{\\text{paralel}}}=\\frac{1}{R_1}+\\frac{1}{R_2}"
+    },
+    {
+     "baslik": "Güç",
+     "tex": "P=VI=I^2R=\\frac{V^2}{R}"
+    }
+   ],
+   "tuzak": [
+    "Seri bağlıda akım, paralel bağlıda **gerilim** ortaktır.",
+    "Paralel eşdeğer direnç en küçük dirençten de küçüktür.",
+    "Kısa devre edilen direnç devreden çıkar; üzerinden akım geçmez."
+   ]
+  },
+  "308": {
+   "baslik": "Dalgalar",
+   "kazanim": [
+    "FİZ.10.4.1",
+    "FİZ.10.4.2",
+    "FİZ.10.4.3",
+    "FİZ.10.4.4",
+    "FİZ.10.4.5",
+    "FİZ.10.4.6",
+    "FİZ.10.4.7"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Fizik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/74"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/308_g1.webp",
+     "w": 700,
+     "h": 1011,
+     "baslik": "Su Dalgalarının Yansıması",
+     "kaynak": "MEB Fizik 10 s. 289",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/308_g2.webp",
+     "w": 897,
+     "h": 744,
+     "baslik": "Basit Sarkaç",
+     "kaynak": "MEB Fizik 10 s. 248",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/308_o1s.webp",
+     "w": 900,
+     "h": 390,
+     "kaynak": "MEB Fizik 10 s. 254",
+     "cozum": "assets/ozet/308_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 10 s. 254"
+    },
+    {
+     "soru": "assets/ozet/308_o2s.webp",
+     "w": 896,
+     "h": 281,
+     "kaynak": "MEB Fizik 10 s. 271",
+     "cozum": "assets/ozet/308_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 10 s. 271"
+    },
+    {
+     "soru": "assets/ozet/308_o3s.webp",
+     "w": 901,
+     "h": 364,
+     "kaynak": "MEB Fizik 10 s. 295",
+     "cozum": "assets/ozet/308_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Fizik 10 s. 295"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Dalga denklemi",
+     "tex": "v=\\lambda\\,f,\\qquad f=\\frac{1}{T}"
+    },
+    {
+     "baslik": "Yay dalgası",
+     "tex": "v=\\sqrt{\\frac{F}{\\mu}}"
+    },
+    {
+     "baslik": "Su dalgası",
+     "tex": "\\text{derin}\\to\\text{sığ}:\\ v\\downarrow,\\ \\lambda\\downarrow,\\ f\\ \\text{sabit}"
+    }
+   ],
+   "tuzak": [
+    "Frekansı **kaynak** belirler; ortam değişince frekans değişmez.",
+    "Sabit uçtan yansıyan atma ters döner, serbest uçtan dönmez.",
+    "Hız ortama bağlıdır; aynı ortamda frekans artarsa dalga boyu kısalır."
+   ]
+  },
+  "103": {
+   "baslik": "Asal Çarpanlar, EBOB-EKOK ve Bölünebilme",
+   "kazanim": [
+    "MAT.10.3.1",
+    "MAT.10.3.2",
+    "MAT.10.3.3"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Matematik 10",
+     "url": "https://tymm.meb.gov.tr/kitap/76"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/103_g1.webp",
+     "w": 897,
+     "h": 228,
+     "baslik": "A ve n birer pozitif tam sayı; p",
+     "kaynak": "MEB Matematik 10 s. 147",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/103_g2.webp",
+     "w": 897,
+     "h": 279,
+     "baslik": "Konu kutusu · Asal Çarpanlar, EBOB-EKOK ve Bölünebilme",
+     "kaynak": "MEB Matematik 10 s. 159",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/103_g3.webp",
+     "w": 897,
+     "h": 348,
+     "baslik": "Konu kutusu · Asal Çarpanlar, EBOB-EKOK ve Bölünebilme",
+     "kaynak": "MEB Matematik 10 s. 172",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [
+    {
+     "soru": "assets/ozet/103_o1s.webp",
+     "w": 898,
+     "h": 225,
+     "kaynak": "MEB Matematik 10 s. 164",
+     "cozum": "assets/ozet/103_o1c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 164"
+    },
+    {
+     "soru": "assets/ozet/103_o2s.webp",
+     "w": 897,
+     "h": 370,
+     "kaynak": "MEB Matematik 10 s. 167",
+     "cozum": "assets/ozet/103_o2c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 167"
+    },
+    {
+     "soru": "assets/ozet/103_o3s.webp",
+     "w": 897,
+     "h": 111,
+     "kaynak": "MEB Matematik 10 s. 170",
+     "cozum": "assets/ozet/103_o3c.webp",
+     "kaynak_cozum": "Kitaptaki çözüm · MEB Matematik 10 s. 170"
+    }
+   ],
+   "formul": [
+    {
+     "baslik": "Bölen sayısı",
+     "tex": "A=p_1^{a}\\,p_2^{b}\\cdots\\;\\Rightarrow\\; (a+1)(b+1)\\cdots\\ \\text{pozitif bölen}"
+    },
+    {
+     "baslik": "EBOB · EKOK",
+     "tex": "\\mathrm{EBOB}(A,B)\\cdot\\mathrm{EKOK}(A,B)=A\\cdot B"
+    },
+    {
+     "baslik": "Bölünebilme",
+     "tex": "3,9:\\ \\text{rakamlar toplamı}\\quad 4:\\ \\text{son iki basamak}\\quad 11:\\ \\text{(+ − +) toplamı}"
+    }
+   ],
+   "tuzak": [
+    "Tam sayı bölen sayısı = pozitif bölen sayısının **2 katı**.",
+    "“En az kaç parça / en büyük ölçü” → EBOB; “en az kaç gün sonra yine birlikte” → EKOK.",
+    "1 asal değildir; 2 tek çift asaldır."
+   ]
+  },
+  "311": {
+   "baslik": "Sürdürülebilirlik · 9. Sınıf",
+   "kazanim": [
+    "KİM.9.3.1",
+    "KİM.9.3.2"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Kimya 9",
+     "url": "https://tymm.meb.gov.tr/kitap/39"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/311_g1.webp",
+     "w": 896,
+     "h": 430,
+     "baslik": "Nanoparça­ cık içeren antibakteriyel ürünler ve nanoparçacık­ larla dokunan kumaşlar",
+     "kaynak": "MEB Kimya 9 s. 238",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/311_g2.webp",
+     "w": 772,
+     "h": 548,
+     "baslik": "İlaçların sentetik nanoçip organlarda denenmesi",
+     "kaynak": "MEB Kimya 9 s. 240",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [],
+   "tuzak": [
+    "Nanoparçacıkta özellik **boyuta** bağlı değişir; aynı metal farklı renk ve tepkinlik gösterebilir.",
+    "Alaşım bir karışımdır (bileşik değil); bileşenleri kendi özelliklerini kısmen korur.",
+    "Metal atıkların ekosisteme etkisi biriken miktara bağlıdır; “az miktar zararsız” genellemesi yanlıştır."
+   ]
+  },
+  "312": {
+   "baslik": "Etkileşim · 10. Sınıf",
+   "kazanim": [
+    "KİM.10.1.1",
+    "KİM.10.1.2",
+    "KİM.10.1.3",
+    "KİM.10.1.4",
+    "KİM.10.1.5",
+    "KİM.10.1.6",
+    "KİM.10.1.7",
+    "KİM.10.1.8",
+    "KİM.10.1.9",
+    "KİM.10.1.10",
+    "KİM.10.1.11"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Kimya 10",
+     "url": "https://tymm.meb.gov.tr/kitap/75"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/312_g1.webp",
+     "w": 898,
+     "h": 212,
+     "baslik": "Etkileşim · 10. Sınıf",
+     "kaynak": "MEB Kimya 10 s. 51",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/312_g2.webp",
+     "w": 536,
+     "h": 573,
+     "baslik": "Etkileşim · 10. Sınıf",
+     "kaynak": "MEB Kimya 10 s. 34",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/312_g3.webp",
+     "w": 896,
+     "h": 828,
+     "baslik": "4. Basamak",
+     "kaynak": "MEB Kimya 10 s. 64",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/312_g4.webp",
+     "w": 896,
+     "h": 673,
+     "baslik": "Konu kutusu · Etkileşim · 10. Sınıf",
+     "kaynak": "MEB Kimya 10 s. 66",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [
+    {
+     "baslik": "Mol",
+     "tex": "n=\\frac{m}{M_A}=\\frac{N}{N_A}=\\frac{V_{\\text{NŞ}}}{22{,}4}"
+    },
+    {
+     "baslik": "İdeal gaz",
+     "tex": "PV=nRT\\quad (T=t+273)"
+    },
+    {
+     "baslik": "Verim",
+     "tex": "\\%\\ \\text{verim}=\\frac{\\text{gerçek}}{\\text{teorik}}\\cdot 100"
+    }
+   ],
+   "tuzak": [
+    "22,4 L yalnız **normal şartlarda gaz** için geçerlidir.",
+    "Sınırlayıcı bileşen önce biter; ürün miktarı ona göre hesaplanır.",
+    "Katsayılar mol oranıdır, kütle oranı değildir."
+   ]
+  },
+  "313": {
+   "baslik": "Çeşitlilik · 10. Sınıf",
+   "kazanim": [
+    "KİM.10.2.1",
+    "KİM.10.2.2",
+    "KİM.10.2.3",
+    "KİM.10.2.4",
+    "KİM.10.2.5",
+    "KİM.10.2.6",
+    "KİM.10.2.7",
+    "KİM.10.2.8"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Kimya 10",
+     "url": "https://tymm.meb.gov.tr/kitap/75"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/313_g1.webp",
+     "w": 805,
+     "h": 1151,
+     "baslik": "Çeşitlilik · 10. Sınıf",
+     "kaynak": "MEB Kimya 10 s. 92",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/313_g2.webp",
+     "w": 771,
+     "h": 1151,
+     "baslik": "Çeşitlilik · 10. Sınıf",
+     "kaynak": "MEB Kimya 10 s. 110",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/313_g3.webp",
+     "w": 692,
+     "h": 1012,
+     "baslik": "Çeşitlilik · 10. Sınıf",
+     "kaynak": "MEB Kimya 10 s. 111",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/313_g4.webp",
+     "w": 899,
+     "h": 283,
+     "baslik": "Çeşitlilik · 10. Sınıf",
+     "kaynak": "MEB Kimya 10 s. 156",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/313_g5.webp",
+     "w": 769,
+     "h": 1151,
+     "baslik": "Çeşitlilik · 10. Sınıf",
+     "kaynak": "MEB Kimya 10 s. 206",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [
+    {
+     "baslik": "Molarite",
+     "tex": "M=\\frac{n}{V\\,(\\mathrm{L})}"
+    },
+    {
+     "baslik": "Seyreltme",
+     "tex": "M_1V_1=M_2V_2"
+    },
+    {
+     "baslik": "Kaynama/donma",
+     "tex": "\\text{tanecik derişimi}\\uparrow\\ \\Rightarrow\\ T_k\\uparrow,\\ T_d\\downarrow"
+    }
+   ],
+   "tuzak": [
+    "Benzer benzeri çözer: polar–polar, apolar–apolar.",
+    "Gazların sudaki çözünürlüğü sıcaklık artınca **azalır**, basınç artınca artar.",
+    "NaCl suda 2, C₆H₁₂O₆ 1 tanecik verir; kaynama noktası artışı tanecik sayısıyla orantılıdır."
+   ]
+  },
+  "314": {
+   "baslik": "Sürdürülebilirlik · 10. Sınıf",
+   "kazanim": [
+    "KİM.10.3.1",
+    "KİM.10.3.2"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Kimya 10",
+     "url": "https://tymm.meb.gov.tr/kitap/75"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/314_g1.webp",
+     "w": 774,
+     "h": 1151,
+     "baslik": "Sürdürülebilirlik · 10. Sınıf",
+     "kaynak": "MEB Kimya 10 s. 251",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/314_g2.webp",
+     "w": 900,
+     "h": 543,
+     "baslik": "GAZETE",
+     "kaynak": "MEB Kimya 10 s. 243",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [],
+   "tuzak": [
+    "Mikro ölçekli deney az kimyasal ve az atıkla aynı gözlemi sağlar; sonuç güvenilirliği azalmaz.",
+    "CO₂ sera etkisini, SO₂ ve NOₓ asit yağmurunu artırır; ikisini karıştırma.",
+    "Ozon tabakası incelmesi (CFC) ile küresel ısınma (sera gazı) ayrı olgulardır."
+   ]
+  },
+  "315": {
+   "baslik": "Yaşam",
+   "kazanim": [
+    "BİY.9.1.1",
+    "BİY.9.1.2",
+    "BİY.9.1.3",
+    "BİY.9.1.4",
+    "BİY.9.1.5",
+    "BİY.9.1.6",
+    "BİY.9.1.7"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Biyoloji 9",
+     "url": "https://tymm.meb.gov.tr/kitap/36"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/315_g1.webp",
+     "w": 899,
+     "h": 704,
+     "baslik": "Proteinlerin denatürasyonu ve renatürasyonu",
+     "kaynak": "MEB Biyoloji 9 s. 64",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/315_g2.webp",
+     "w": 537,
+     "h": 654,
+     "baslik": "Bilginin aktarımından sorumlu nükleik asitler, metabolizmanın devamlılığını sağ­",
+     "kaynak": "MEB Biyoloji 9 s. 45",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/315_g3.webp",
+     "w": 519,
+     "h": 689,
+     "baslik": "Ekmeğin hamurunun ne­",
+     "kaynak": "MEB Biyoloji 9 s. 79",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/315_g4.webp",
+     "w": 897,
+     "h": 498,
+     "baslik": "Enzimlerin kofaktör ve koenzimlerle ilişkisi",
+     "kaynak": "MEB Biyoloji 9 s. 65",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/315_g5.webp",
+     "w": 898,
+     "h": 812,
+     "baslik": "D Görsel 1.53 Zincirleme enzim reaksiyonları ve geri bildirim baskılaması",
+     "kaynak": "MEB Biyoloji 9 s. 66",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [],
+   "tuzak": [
+    "Virüsler hücresel yapıda değildir; canlı özelliklerini yalnız konak hücrede gösterir.",
+    "Enzimler protein yapılıdır ve tepkimeden **değişmeden** çıkar; sıcaklık ve pH etkiler.",
+    "Karbonhidrat, yağ, protein enerji verir; vitamin ve mineraller enerji vermez."
+   ]
+  },
+  "316": {
+   "baslik": "Organizasyon",
+   "kazanim": [
+    "BİY.9.2.1",
+    "BİY.9.2.2",
+    "BİY.9.2.3",
+    "BİY.9.2.4",
+    "BİY.9.2.5",
+    "BİY.9.2.6"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Biyoloji 9",
+     "url": "https://tymm.meb.gov.tr/kitap/36"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/316_g1.webp",
+     "w": 901,
+     "h": 533,
+     "baslik": "Panthera tigrisin biyolojik sınıflandırılması ve taksonomik kategorileri",
+     "kaynak": "MEB Biyoloji 9 s. 126",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/316_g2.webp",
+     "w": 900,
+     "h": 744,
+     "baslik": "Hayvan hücre zarının çift katmanlı yapısı ve kimyasal içeriği",
+     "kaynak": "MEB Biyoloji 9 s. 102",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/316_g3.webp",
+     "w": 901,
+     "h": 522,
+     "baslik": "Golgi aygıtı ve hücre içindeki zarlı yapılar arasındaki ilişkiler",
+     "kaynak": "MEB Biyoloji 9 s. 105",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/316_g4.webp",
+     "w": 901,
+     "h": 611,
+     "baslik": "Besinlerin hücreye alımı ve sindirimi sürecinde besin kofulu oluşumu ve kofulun",
+     "kaynak": "MEB Biyoloji 9 s. 106",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/316_g5.webp",
+     "w": 896,
+     "h": 390,
+     "baslik": "Türkiye çeşitli fitocoğrafik alanların kesişim noktasında yer alır",
+     "kaynak": "MEB Biyoloji 9 s. 148",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [],
+   "tuzak": [
+    "Prokaryot hücrede zarlı organel yoktur ama **ribozom vardır**.",
+    "Difüzyon ve osmoz enerji harcamaz; aktif taşıma ATP harcar ve derişime karşı olur.",
+    "Bilimsel adlandırmada cins adı büyük, tür adı küçük harfle ve italik yazılır."
+   ]
+  },
+  "317": {
+   "baslik": "Enerji",
+   "kazanim": [
+    "BİY.10.1.1",
+    "BİY.10.1.2",
+    "BİY.10.1.3",
+    "BİY.10.1.4",
+    "BİY.10.1.5",
+    "BİY.10.1.6",
+    "BİY.10.1.7",
+    "BİY.10.1.8",
+    "BİY.10.1.9",
+    "BİY.10.1.10"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Biyoloji 10",
+     "url": "https://tymm.meb.gov.tr/kitap/71"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/317_g1.webp",
+     "w": 853,
+     "h": 486,
+     "baslik": "Enerji",
+     "kaynak": "MEB Biyoloji 10 s. 46",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/317_g2.webp",
+     "w": 640,
+     "h": 738,
+     "baslik": "Enerji",
+     "kaynak": "MEB Biyoloji 10 s. 78",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/317_g3.webp",
+     "w": 889,
+     "h": 1150,
+     "baslik": "Enerji",
+     "kaynak": "MEB Biyoloji 10 s. 56",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/317_g4.webp",
+     "w": 895,
+     "h": 648,
+     "baslik": "Aşağıda verilen bilgi özetini okuyarak öğrendiklerinizi kontrol ediniz",
+     "kaynak": "MEB Biyoloji 10 s. 20",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/317_g5.webp",
+     "w": 896,
+     "h": 392,
+     "baslik": "Jan Baptist van Helmont (Yan Baptist ven Helmınt), 17. yüz-",
+     "kaynak": "MEB Biyoloji 10 s. 33",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [],
+   "tuzak": [
+    "Fotosentezde ışığa bağlı tepkimeler tilakoitte, ışıktan bağımsız tepkimeler stromada gerçekleşir.",
+    "Oksijenli solunumda son elektron alıcısı O₂’dir; fermantasyonda O₂ kullanılmaz.",
+    "Kemosentez ışık değil **inorganik madde oksidasyonundan** enerji alır."
+   ]
+  },
+  "318": {
+   "baslik": "Ekoloji",
+   "kazanim": [
+    "BİY.10.2.1",
+    "BİY.10.2.2",
+    "BİY.10.2.3",
+    "BİY.10.2.4",
+    "BİY.10.2.5",
+    "BİY.10.2.6",
+    "BİY.10.2.7",
+    "BİY.10.2.8",
+    "BİY.10.2.9"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Biyoloji 10",
+     "url": "https://tymm.meb.gov.tr/kitap/71"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/318_g1.webp",
+     "w": 899,
+     "h": 707,
+     "baslik": "Ekoloji",
+     "kaynak": "MEB Biyoloji 10 s. 134",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/318_g2.webp",
+     "w": 896,
+     "h": 504,
+     "baslik": "Ekoloji",
+     "kaynak": "MEB Biyoloji 10 s. 175",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/318_g3.webp",
+     "w": 896,
+     "h": 317,
+     "baslik": "Türkiye’nin Sulak Alanları: Yumurtalık Lagünü Millî Parkı",
+     "kaynak": "MEB Biyoloji 10 s. 107",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/318_g4.webp",
+     "w": 788,
+     "h": 374,
+     "baslik": "Minamata Hastalığı",
+     "kaynak": "MEB Biyoloji 10 s. 125",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/318_g5.webp",
+     "w": 801,
+     "h": 1146,
+     "baslik": "Konu kutusu · Ekoloji",
+     "kaynak": "MEB Biyoloji 10 s. 137",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [],
+   "tuzak": [
+    "Besin zincirinde enerji her basamakta azalır (~%10 aktarılır); madde döngüseldir.",
+    "Popülasyon tek tür, komünite birden çok türdür; ekosistem cansız etmenleri de içerir.",
+    "Ayrıştırıcılar madde döngüsünü tamamlar; enerji döngüsü yoktur."
+   ]
+  },
+  "413": {
+   "baslik": "Coğrafyanın Doğası",
+   "kazanim": [
+    "COĞ.9.1.1",
+    "COĞ.9.1.2",
+    "COĞ.9.1.3",
+    "COĞ.10.1.1"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Coğrafya 9",
+     "url": "https://tymm.meb.gov.tr/kitap/37"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/413_g1.webp",
+     "w": 896,
+     "h": 596,
+     "baslik": "Coğrafyanın Doğası",
+     "kaynak": "MEB Coğrafya 9 s. 14",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/413_g2.webp",
+     "w": 790,
+     "h": 447,
+     "baslik": "Coğrafyanın Doğası",
+     "kaynak": "MEB Coğrafya 9 s. 30",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/413_g3.webp",
+     "w": 895,
+     "h": 568,
+     "baslik": "Doğada etkileşim hâlindeki temel ortamlar",
+     "kaynak": "MEB Coğrafya 9 s. 16",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [],
+   "tuzak": [
+    "Coğrafya hem doğal hem beşerî ortamı **mekân** ilişkisiyle inceler.",
+    "Mutlak konum koordinatla, göreceli konum çevreye göre tanımlanır.",
+    "Türkiye’nin göreceli konumu: Asya–Avrupa arası köprü, üç tarafı denizlerle çevrili."
+   ]
+  },
+  "414": {
+   "baslik": "Mekânsal Bilgi Teknolojileri",
+   "kazanim": [
+    "COĞ.9.2.1",
+    "COĞ.9.2.2",
+    "COĞ.9.2.3",
+    "COĞ.10.2.1",
+    "COĞ.10.2.2"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Coğrafya 9",
+     "url": "https://tymm.meb.gov.tr/kitap/37"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/414_g1.webp",
+     "w": 707,
+     "h": 790,
+     "baslik": "Enlem ve boylamın şekil üzerinde gösterimi",
+     "kaynak": "MEB Coğrafya 9 s. 37",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/414_g2.webp",
+     "w": 715,
+     "h": 559,
+     "baslik": "Tarih değiştirme çizgisi",
+     "kaynak": "MEB Coğrafya 9 s. 39",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/414_g3.webp",
+     "w": 901,
+     "h": 442,
+     "baslik": "Mekânsal Bilgi Teknolojileri",
+     "kaynak": "MEB Coğrafya 9 s. 34",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/414_g4.webp",
+     "w": 897,
+     "h": 630,
+     "baslik": "Mekânsal Bilgi Teknolojileri",
+     "kaynak": "MEB Coğrafya 9 s. 38",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/414_g5.webp",
+     "w": 898,
+     "h": 402,
+     "baslik": "Mekânsal Bilgi Teknolojileri",
+     "kaynak": "MEB Coğrafya 9 s. 43",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [
+    {
+     "baslik": "Ölçek",
+     "tex": "\\text{Gerçek uzunluk}=\\text{Harita uzunluğu}\\times\\text{Payda}"
+    },
+    {
+     "baslik": "Eğim",
+     "tex": "\\%\\,\\text{eğim}=\\frac{\\text{yükselti farkı}}{\\text{yatay uzaklık}}\\cdot100"
+    }
+   ],
+   "tuzak": [
+    "Paydası küçük ölçek = **büyük ölçek** = ayrıntı fazla.",
+    "Eş yükselti eğrileri sıklaştıkça eğim artar.",
+    "Her paralel 111 km aralıklıdır; meridyenler arası uzaklık ekvatordan kutba azalır."
+   ]
+  },
+  "415": {
+   "baslik": "Doğal Sistemler ve Süreçler",
+   "kazanim": [
+    "COĞ.9.3.1",
+    "COĞ.9.3.2",
+    "COĞ.9.3.3",
+    "COĞ.9.3.4",
+    "COĞ.10.3.1",
+    "COĞ.10.3.2",
+    "COĞ.10.3.3",
+    "COĞ.10.3.4",
+    "COĞ.10.3.5"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Coğrafya 9",
+     "url": "https://tymm.meb.gov.tr/kitap/37"
+    },
+    {
+     "kitap": "MEB Coğrafya 10",
+     "url": "https://tymm.meb.gov.tr/kitap/72"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/415_g1.webp",
+     "w": 899,
+     "h": 606,
+     "baslik": "İzlanda Dinamik Alçak Basınç Merkezi: Kış aylarında İzlanda ve çevresin- de oluşur. Bu bas",
+     "kaynak": "MEB Coğrafya 9 s. 109",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/415_g2.webp",
+     "w": 898,
+     "h": 531,
+     "baslik": "Isının sera gazlarının etkisiyle atmosferde tutulmasına sera etkisi adı",
+     "kaynak": "MEB Coğrafya 9 s. 122",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/415_g3.webp",
+     "w": 897,
+     "h": 294,
+     "baslik": "Rift vadisinin oluşması ve",
+     "kaynak": "MEB Coğrafya 10 s. 51",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/415_g4.webp",
+     "w": 897,
+     "h": 574,
+     "baslik": "Levhaların ters yönde kayması",
+     "kaynak": "MEB Coğrafya 10 s. 52",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/415_g5.webp",
+     "w": 897,
+     "h": 485,
+     "baslik": "Dağ kuşakları ve kalkanların dağılışı",
+     "kaynak": "MEB Coğrafya 10 s. 57",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [],
+   "tuzak": [
+    "Güneş ışınlarının geliş açısı büyüdükçe sıcaklık artar; enlem en önemli etkendir.",
+    "Yükselti arttıkça sıcaklık her 200 m’de yaklaşık 1 °C azalır.",
+    "İç kuvvetler yer şekillerini oluşturur, dış kuvvetler aşındırıp biriktirerek düzleştirir."
+   ]
+  },
+  "416": {
+   "baslik": "Beşerî Sistemler ve Süreçler",
+   "kazanim": [
+    "COĞ.9.4.1",
+    "COĞ.9.4.2",
+    "COĞ.9.4.3",
+    "COĞ.9.4.4",
+    "COĞ.10.4.1",
+    "COĞ.10.4.2"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Coğrafya 9",
+     "url": "https://tymm.meb.gov.tr/kitap/37"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/416_g1.webp",
+     "w": 900,
+     "h": 545,
+     "baslik": "Beşerî Sistemler ve Süreçler",
+     "kaynak": "MEB Coğrafya 9 s. 147",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/416_g2.webp",
+     "w": 696,
+     "h": 368,
+     "baslik": "Beşerî Sistemler ve Süreçler",
+     "kaynak": "MEB Coğrafya 9 s. 148",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/416_g3.webp",
+     "w": 899,
+     "h": 435,
+     "baslik": "Beşerî Sistemler ve Süreçler",
+     "kaynak": "MEB Coğrafya 9 s. 154",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [],
+   "tuzak": [
+    "Nüfus yoğunluğu: aritmetik = nüfus/alan; tarım yoğunluğu = tarımla geçinen/tarım alanı.",
+    "Göçte itici (ülkeden) ve çekici (varılan yerden) etkenleri karıştırma.",
+    "Nüfus piramidinde geniş taban yüksek doğurganlığı, dar taban yaşlanan nüfusu gösterir."
+   ]
+  },
+  "417": {
+   "baslik": "Ekonomik Faaliyetler ve Etkileri",
+   "kazanim": [
+    "COĞ.9.5.1",
+    "COĞ.10.5.1",
+    "COĞ.10.5.2",
+    "COĞ.10.5.3"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Coğrafya 9",
+     "url": "https://tymm.meb.gov.tr/kitap/37"
+    },
+    {
+     "kitap": "MEB Coğrafya 10",
+     "url": "https://tymm.meb.gov.tr/kitap/72"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/417_g1.webp",
+     "w": 895,
+     "h": 616,
+     "baslik": "Ekonomik Faaliyetler ve Etkileri",
+     "kaynak": "MEB Coğrafya 9 s. 173",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/417_g2.webp",
+     "w": 896,
+     "h": 426,
+     "baslik": "Ekonomik Faaliyetler ve Etkileri",
+     "kaynak": "MEB Coğrafya 9 s. 176",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/417_g3.webp",
+     "w": 836,
+     "h": 307,
+     "baslik": "Bilgi Notu",
+     "kaynak": "MEB Coğrafya 10 s. 153",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [],
+   "tuzak": [
+    "Birincil faaliyet doğadan doğrudan yararlanır (tarım, madencilik); sanayi ikincil, hizmet üçüncül.",
+    "Sanayinin kuruluş yerinde ham madde, enerji, ulaşım ve pazar birlikte değerlendirilir.",
+    "Gelişmiş ülkelerde hizmet sektörünün payı en yüksektir."
+   ]
+  },
+  "418": {
+   "baslik": "Afetler ve Sürdürülebilir Çevre",
+   "kazanim": [
+    "COĞ.9.6.1",
+    "COĞ.9.6.2",
+    "COĞ.9.6.3",
+    "COĞ.10.6.1",
+    "COĞ.10.6.2",
+    "COĞ.10.6.3",
+    "COĞ.10.6.4"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Coğrafya 9",
+     "url": "https://tymm.meb.gov.tr/kitap/37"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/418_g1.webp",
+     "w": 898,
+     "h": 502,
+     "baslik": "Türkiye deprem tehlike haritası (AFAD)",
+     "kaynak": "MEB Coğrafya 9 s. 190",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/418_g2.webp",
+     "w": 896,
+     "h": 453,
+     "baslik": "Afetler ve Sürdürülebilir Çevre",
+     "kaynak": "MEB Coğrafya 9 s. 192",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/418_g3.webp",
+     "w": 838,
+     "h": 802,
+     "baslik": "Afetler ve Sürdürülebilir Çevre",
+     "kaynak": "MEB Coğrafya 9 s. 193",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/418_g4.webp",
+     "w": 694,
+     "h": 467,
+     "baslik": "Afet ve acil durumlar, toplum hayatında na-",
+     "kaynak": "MEB Coğrafya 9 s. 212",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [],
+   "tuzak": [
+    "Afet, tehlikenin **toplumu** etkilemesidir; insan yoksa deprem bir doğa olayıdır.",
+    "Risk = tehlike × zarar görebilirlik; hazırlıkla risk azaltılabilir.",
+    "Türkiye’de can kaybı en fazla depremde, en sık görülen afetler sel ve heyelandır."
+   ]
+  },
+  "419": {
+   "baslik": "Bölgeler, Ülkeler ve Küresel Bağlantılar",
+   "kazanim": [
+    "COĞ.9.7.1",
+    "COĞ.10.7.1"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Coğrafya 9",
+     "url": "https://tymm.meb.gov.tr/kitap/37"
+    },
+    {
+     "kitap": "MEB Coğrafya 10",
+     "url": "https://tymm.meb.gov.tr/kitap/72"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/419_g1.webp",
+     "w": 900,
+     "h": 385,
+     "baslik": "Bilgi Notu",
+     "kaynak": "MEB Coğrafya 10 s. 209",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/419_g2.webp",
+     "w": 899,
+     "h": 647,
+     "baslik": "Bilgi Notu",
+     "kaynak": "MEB Coğrafya 10 s. 216",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/419_g3.webp",
+     "w": 900,
+     "h": 633,
+     "baslik": "Bölgeler, Ülkeler ve Küresel Bağlantılar",
+     "kaynak": "MEB Coğrafya 9 s. 220",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/419_g4.webp",
+     "w": 897,
+     "h": 474,
+     "baslik": "Bölgeler, Ülkeler ve Küresel Bağlantılar",
+     "kaynak": "MEB Coğrafya 9 s. 227",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/419_g5.webp",
+     "w": 898,
+     "h": 463,
+     "baslik": "Bölgeler, Ülkeler ve Küresel Bağlantılar",
+     "kaynak": "MEB Coğrafya 10 s. 222",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [],
+   "tuzak": [
+    "Bölge belirlemede kullanılan kritere göre sınırlar değişir (iklim, tarım, sanayi).",
+    "Formal bölge ortak özelliğe, fonksiyonel bölge bir merkeze bağlılığa göre çizilir.",
+    "Küresel bağlantılar ulaşım ve iletişimle artar; mesafe tek başına belirleyici değildir."
+   ]
+  },
+  "310": {
+   "baslik": "Çeşitlilik · 9. Sınıf",
+   "kazanim": [
+    "KİM.9.2.1",
+    "KİM.9.2.2",
+    "KİM.9.2.3",
+    "KİM.9.2.4",
+    "KİM.9.2.5",
+    "KİM.9.2.6",
+    "KİM.9.2.7",
+    "KİM.9.2.8",
+    "KİM.9.2.9",
+    "KİM.9.2.10",
+    "KİM.9.2.11",
+    "KİM.9.2.12",
+    "KİM.9.2.13"
+   ],
+   "kaynaklar": [
+    {
+     "kitap": "MEB Kimya 9",
+     "url": "https://tymm.meb.gov.tr/kitap/39"
+    }
+   ],
+   "gorseller": [
+    {
+     "src": "assets/ozet/310_g1.webp",
+     "w": 734,
+     "h": 642,
+     "baslik": "Moleküllerin Lewis nokta yapısı ve uzay-dolgu modeli",
+     "kaynak": "MEB Kimya 9 s. 134",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/310_g2.webp",
+     "w": 733,
+     "h": 1150,
+     "baslik": "NaCl oluşumu: elektron aktarımı ve iyonik bağ",
+     "kaynak": "MEB Kimya 9 s. 120",
+     "kazanim": []
+    },
+    {
+     "src": "assets/ozet/310_g3.webp",
+     "w": 538,
+     "h": 563,
+     "baslik": "Hidrojen bağı ve moleküller arası etkileşim türleri (Tablo 2.5)",
+     "kaynak": "MEB Kimya 9 s. 154",
+     "kazanim": []
+    }
+   ],
+   "ornekler": [],
+   "formul": [
+    {
+     "baslik": "Bağ türleri",
+     "tex": "\\text{metal–metal: metalik}\\quad \\text{metal–ametal: iyonik}\\quad \\text{ametal–ametal: kovalent}"
+    },
+    {
+     "baslik": "Polarlık",
+     "tex": "\\text{simetrik dağılım}\\Rightarrow\\text{apolar},\\quad \\text{asimetrik}\\Rightarrow\\text{polar}"
+    },
+    {
+     "baslik": "Kaynama noktası",
+     "tex": "\\text{London}<\\text{dipol–dipol}<\\text{hidrojen bağı}"
+    }
+   ],
+   "tuzak": [
+    "Polar bağ içeren molekül **apolar** olabilir (CO₂, CH₄): molekülün geometrisine bak.",
+    "Hidrojen bağı yalnız H, F/O/N’ye bağlıyken oluşur; CH₄’te yoktur.",
+    "Buhar basıncı arttıkça kaynama noktası **düşer**; moleküller arası etkileşim arttıkça buhar basıncı azalır."
+   ]
   }
  }
 }

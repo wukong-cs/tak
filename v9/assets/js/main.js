@@ -10,9 +10,10 @@ import { bolum } from './views/bolum.js';
 import { tekrar } from './views/tekrar.js';
 import { denemeler } from './views/denemeler.js';
 import { ayarlar } from './views/ayarlar.js';
+import { asistan } from './views/asistan.js';
 
 const NAV = [
-  ['kokpit', 'Kokpit'], ['dersler', 'Dersler'], ['tekrar', 'Tekrar'], ['denemeler', 'Denemeler'], ['ayarlar', 'Ayarlar'],
+  ['kokpit', 'Kokpit'], ['asistan', 'Asistan'], ['dersler', 'Dersler'], ['tekrar', 'Tekrar'], ['denemeler', 'Denemeler'], ['ayarlar', 'Ayarlar'],
 ];
 
 export function parseRoute(hash = location.hash) {
@@ -23,6 +24,7 @@ export function parseRoute(hash = location.hash) {
   const [a, b] = h.split('/');
   if (!a || a === 'kokpit') return { view: 'kokpit', nav: 'kokpit' };
   if (a === 'dersler') return { view: 'dersler', ders: b, nav: 'dersler' };
+  if (a === 'asistan') return { view: 'asistan', sub: b, nav: 'asistan' };
   if (a === 'tekrar') return { view: 'tekrar', nav: 'tekrar' };
   if (a === 'denemeler') return { view: 'denemeler', nav: 'denemeler' };
   if (a === 'ayarlar' || a === 'yedek') return { view: 'ayarlar', nav: 'ayarlar' };
@@ -48,6 +50,7 @@ export function render() {
     if (r.view === 'kokpit') cleanup = kokpit(ctx);
     else if (r.view === 'dersler') cleanup = dersler(ctx);
     else if (r.view === 'bolum' && D.ch.has(r.no)) cleanup = bolum(ctx);
+    else if (r.view === 'asistan') cleanup = asistan(ctx);
     else if (r.view === 'tekrar') cleanup = tekrar(ctx);
     else if (r.view === 'denemeler') cleanup = denemeler(ctx);
     else if (r.view === 'ayarlar') cleanup = ayarlar(ctx);

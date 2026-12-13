@@ -15,7 +15,8 @@ export async function loadCore() {
     for (const s of b.sorular) D.q.set(qKey(b.no, s.id), { ch, s });
   }
 }
-let vp, op;
+let vp, op, kp;
+export function loadK11() { return kp ||= j('data/konu_11.json').catch(() => ({ dersler: {} })); }
 export function loadVideos() { return vp ||= j('data/videos.json').then(v => (D.videos = v)).catch(() => (D.videos = { bolumler: {} })); }
 export function loadOzet() { return op ||= j('data/konu_ozet.json').then(v => (D.ozet = v)).catch(() => (D.ozet = { bolumler: {} })); }
 

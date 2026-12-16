@@ -4277,7 +4277,7 @@
           "test": 8,
           "cevap": "B",
           "kural": "5.0★",
-          "cozum": "Orijinal TYT Matematik Soru Bankası · Pembe · s.167 · #9"
+          "cozum": "Orijinal TYT Matematik Soru Bankası · Fonksiyonlar · s.164 · #3"
         }
       ]
     },
@@ -4437,7 +4437,7 @@
           "test": 2,
           "cevap": "B",
           "kural": "3.5★",
-          "cozum": "Apotemi Fonksiyonlar Fasikülü · Adım Pekiştirme / Konu · s.115 · #10"
+          "cozum": "Apotemi Fonksiyonlar Fasikülü · Adım Pekiştirme / Konu · s.108 · #4"
         },
         {
           "id": "S550",
@@ -6269,7 +6269,7 @@
           "test": 3,
           "cevap": "E",
           "kural": "5.0★",
-          "cozum": "Orijinal TYT Matematik Soru Bankası · Mavi · s.350 · #4"
+          "cozum": "Orijinal TYT Matematik Soru Bankası · İstatistik · s.350 · #2"
         },
         {
           "id": "S777",
@@ -16373,7 +16373,7 @@
           "test": 2,
           "cevap": "B",
           "kural": "4.5★",
-          "cozum": "Bilgi Sarmal İlk Aşama Fizik Soru Bankası · Ünite Testi · s.230 · #2"
+          "cozum": "3D TYT Fizik Soru Bankası · Test 09 · s.201 · #2"
         },
         {
           "id": "S242",
@@ -22597,7 +22597,7 @@
           "test": 1,
           "cevap": "C",
           "kural": "4.5★",
-          "cozum": "Bilgi Sarmal TYT Dil Bilgisi 45'li Branş Denemesi · Öngörü 3 · s.105 · #5"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 1 · s.15 · #10"
         },
         {
           "id": "S14",
@@ -22605,7 +22605,7 @@
           "test": 1,
           "cevap": "D",
           "kural": "5.0★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Tema Değerlendirme · s.79 · #8"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 1 · s.14 · #2"
         },
         {
           "id": "S15",
@@ -22613,7 +22613,7 @@
           "test": 1,
           "cevap": "A",
           "kural": "5.0★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Sarmal Tema · s.159 · #5"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 3 · s.18 · #1"
         },
         {
           "id": "S16",
@@ -22669,7 +22669,7 @@
           "test": 2,
           "cevap": "D",
           "kural": "3.5★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Tema Değerlendirme · s.78 · #2"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 3 · s.19 · #7"
         },
         {
           "id": "S23",
@@ -22693,7 +22693,7 @@
           "test": 2,
           "cevap": "C",
           "kural": "4.0★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Beceri Odaklı · s.179 · #6"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 2 · s.16 · #3"
         },
         {
           "id": "S26",
@@ -22701,7 +22701,7 @@
           "test": 2,
           "cevap": "E",
           "kural": "4.5★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Tema Değerlendirme · s.183 · #7"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 1 · s.14 · #3"
         },
         {
           "id": "S27",
@@ -22725,7 +22725,7 @@
           "test": 2,
           "cevap": "E",
           "kural": "5.0★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Tema Değerlendirme · s.51 · #5"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 3 · s.18 · #5"
         },
         {
           "id": "S30",
@@ -22733,7 +22733,7 @@
           "test": 2,
           "cevap": "D",
           "kural": "5.0★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Sarmal Tema · s.211 · #7"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 3 · s.19 · #10"
         },
         {
           "id": "S31",
@@ -22789,7 +22789,7 @@
           "test": 3,
           "cevap": "E",
           "kural": "3.5★",
-          "cozum": "Bilgi Sarmal TYT Dil Bilgisi 45'li Branş Denemesi · Eğilim Kontrol 7 · s.23 · #8"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 4 · s.20 · #2"
         },
         {
           "id": "S38",
@@ -22845,7 +22845,7 @@
           "test": 3,
           "cevap": "C",
           "kural": "5.0★",
-          "cozum": "Bilgi Sarmal TYT Dil Bilgisi 45'li Branş Denemesi · Eğilim Kontrol 8 · s.25 · #6"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 3 · s.18 · #4"
         },
         {
           "id": "S45",
@@ -22957,7 +22957,7 @@
           "test": 4,
           "cevap": "D",
           "kural": "4.5★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Tema Değerlendirme · s.157 · #13"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 4 · s.21 · #8"
         },
         {
           "id": "S59",
@@ -22965,7 +22965,7 @@
           "test": 4,
           "cevap": "C",
           "kural": "5.0★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Sarmal Tema · s.212 · #12"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 3 · s.19 · #11"
         }
       ]
     },
@@ -24173,7 +24173,7 @@
           "test": 2,
           "cevap": "C",
           "kural": "4.5★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Beceri Odaklı · s.23 · #5"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 1 · s.74 · #4"
         },
         {
           "id": "S208",
@@ -24293,7 +24293,7 @@
           "test": 3,
           "cevap": "B",
           "kural": "4.5★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Tema Değerlendirme · s.81 · #17"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 1 · s.74 · #1"
         },
         {
           "id": "S223",
@@ -24901,7 +24901,7 @@
           "test": 1,
           "cevap": "A",
           "kural": "4.5★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Beceri Odaklı · s.181 · #14"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 1 · s.166 · #5"
         },
         {
           "id": "S297",
@@ -25485,7 +25485,7 @@
           "test": 3,
           "cevap": "C",
           "kural": "4.5★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Sarmal Tema · s.159 · #7"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 1 · s.194 · #1"
         },
         {
           "id": "S369",
@@ -25501,7 +25501,7 @@
           "test": 3,
           "cevap": "B",
           "kural": "5.0★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Tema Değerlendirme · s.52 · #11"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 1 · s.194 · #3"
         },
         {
           "id": "S371",
@@ -25509,7 +25509,7 @@
           "test": 4,
           "cevap": "C",
           "kural": "3.5★",
-          "cozum": "Bilgi Sarmal İlk Aşama Türkçe Soru Bankası · Sarmal Tema · s.212 · #9"
+          "cozum": "3D TYT Dil Bilgisi Soru Bankası · Test 2 · s.196 · #2"
         },
         {
           "id": "S372",
@@ -27941,7 +27941,7 @@
           "test": 2,
           "cevap": "B",
           "kural": "4.5★",
-          "cozum": "Bilgi Sarmal İlk Aşama Coğrafya Soru Bankası · Sarmal Test · Sarmal T 6 · s.250 · #5"
+          "cozum": "Bilgi Sarmal İlk Aşama Coğrafya Soru Bankası · Tema Testi 1 · s.247 · #8"
         },
         {
           "id": "S664",
@@ -27949,7 +27949,7 @@
           "test": 2,
           "cevap": "C",
           "kural": "5.0★",
-          "cozum": "Çap Coğrafya Tematik Soru Bankası · Bağlam Temelli · T 131 · s.255 · #2"
+          "cozum": "Çap Coğrafya Tematik Soru Bankası · uyarlama · T 131 · s.255 · #2"
         },
         {
           "id": "S665",

@@ -125,3 +125,8 @@
 .on-vbit{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff}
 .on-vbit b{font:400 24px var(--serif)}
 .on-vbit .btn{min-width:150px}
+
+.on-vl button b{display:block;color:var(--text);font-size:13.5px}
+.on-hoca .on-vl{margin-top:8px}
+.on-hoca .on-vl button{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:10px 4px}
+.on-hoca[open] .on-vl{max-height:460px;overflow-y:auto}

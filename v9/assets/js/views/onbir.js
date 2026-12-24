@@ -134,8 +134,12 @@ function kazanimChange(e) {
 
 // ── Video ──────────────────────────────────────────────────────────────
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const HK = 'tak.os.hoca11';
+const hocaOku = () => { try { return JSON.parse(localStorage.getItem(HK)) || {}; } catch { return {}; } };
+const hocaYaz = (ders, kanal) => { try { localStorage.setItem(HK, JSON.stringify({ ...hocaOku(), [ders]: kanal })); } catch { /* tercih kaydı zorunlu değil */ } };
 function videoBox(el, k, { tek = null } = {}) {
-  const L = tek ? [tek] : k.video;
+  const sev = hocaOku()[k.ders];
+  const L = tek ? [tek, ...k.video.filter(v => v.id !== tek.id)] : [...k.video].sort((a, b) => (b.kanal === sev) - (a.kanal === sev));
   if (!L.length) { el.innerHTML = `<p class="muted" style="font-size:13.5px">Bu konu için doğrulanmış video henüz eklenmedi. Uydurma bağlantı koymuyoruz.</p>`; return; }
   let cur = L[0], play = false, t = cur.bas || 0;
   // Video bitince YouTube'un öneri ekranı görünmeden oynatıcıyı kaldır
@@ -162,21 +166,21 @@ function videoBox(el, k, { tek = null } = {}) {
     el.innerHTML = `<div class="player">${play ? `<iframe src="${embedUrl({ vid: cur.id })}&start=${t}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" sandbox="allow-scripts allow-same-origin allow-presentation" title="${esc(cur.baslik)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
       : `<button class="facade" type="button" data-vp style="background-image:url('https://i.ytimg.com/vi/${cur.id}/hqdefault.jpg')" aria-label="Oynat: ${esc(cur.baslik)}"><span></span><em>${esc(cur.baslik)}</em></button>`}</div>
       <div class="on-vm"><b>${esc(cur.kanal)}</b><span class="src">${cur.tur === 'c' ? 'soru çözümü' : 'konu anlatımı'} · ${mmss(cur.sn)}${t ? ` · ${mmss(t)}'den başlar` : ''}</span></div>
-      ${cur.bolum?.length && !tek ? `<details class="on-bol"><summary>${cur.bolum.length} bölüm başlığı</summary>${cur.bolum.map(([s, b]) => `<button type="button" data-vt="${s}"><span class="mono">${mmss(s)}</span>${esc(b)}</button>`).join('')}</details>` : ''}
-      ${L.length > 1 ? `<div class="on-vl">${L.map((v, n) => `<button type="button" data-vn="${n}" aria-pressed="${v === cur}"><span class="tag ${v.tur === 'c' ? 'tag-acc' : ''}">${v.tur === 'c' ? 'Çözüm' : 'Konu'}</span><span>${esc(v.baslik)}</span><span class="mono dim">${mmss(v.sn)}</span></button>`).join('')}</div>` : ''}`;
+      ${cur.bolum?.length && cur !== tek ? `<details class="on-bol"><summary>${cur.bolum.length} bölüm başlığı</summary>${cur.bolum.map(([s, b]) => `<button type="button" data-vt="${s}"><span class="mono">${mmss(s)}</span>${esc(b)}</button>`).join('')}</details>` : ''}
+      ${L.length > 1 ? `<details class="on-bol on-hoca"${tek ? '' : ' open'}><summary>${tek ? 'Başka hocadan dinle' : 'Hocanı seç'} · ${new Set(L.map(v => v.kanal)).size} hoca, ${L.length} video</summary><div class="on-vl">${L.map((v, n) => `<button type="button" data-vn="${n}" aria-pressed="${v === cur}"><span class="tag ${v.tur === 'c' ? 'tag-acc' : ''}">${v.tur === 'c' ? 'Çözüm' : 'Konu'}</span><span><b>${esc(v.kanal)}</b>${esc(v.baslik)}</span><span class="mono dim">${mmss(v.sn)}</span></button>`).join('')}</div></details>` : ''}`;
     dinle();
   };
   el.onclick = (e) => {
     if (e.target.closest('[data-vd]')) { play = false; paint(); (el.closest('.on-q') || document.getElementById('sorular') || el).scrollIntoView({ behavior: 'smooth' }); return; }
     if (e.target.closest('[data-vp]')) { play = true; paint(); return; }
     const vt = e.target.closest('[data-vt]'); if (vt) { t = +vt.dataset.vt; play = true; paint(); return; }
-    const vn = e.target.closest('[data-vn]'); if (vn) { cur = L[+vn.dataset.vn]; t = 0; play = true; paint(); }
+    const vn = e.target.closest('[data-vn]'); if (vn) { cur = L[+vn.dataset.vn]; t = cur.bas || 0; hocaYaz(k.ders, cur.kanal); play = true; paint(); }
   };
   paint();
 }
 function soruVideosu(q, k) {
   if (q.v) { const v = k.video.find(x => x.id === q.v[0]); if (v) return { ...v, bas: q.v[1] }; }
-  const c = k.video.filter(v => v.tur === 'c').sort((a, b) => a.sn - b.sn)[0] || k.video[0];
+  const sev = hocaOku()[k.ders], c = k.video.filter(v => v.tur === 'c').sort((a, b) => (b.kanal === sev) - (a.kanal === sev) || a.sn - b.sn)[0] || k.video[0];
   return c || null;
 }
 

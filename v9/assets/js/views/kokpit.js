@@ -33,6 +33,7 @@ export function kokpit({ app, crumbs }) {
     <div class="row"><a class="btn btn-p" href="${due.length ? '#tekrar' : '#dersler'}">${due.length ? 'Tekrara başla' : 'Derslere git'}${I.arrow}</a><a class="btn" href="#denemeler">${I.plus}Deneme ekle</a></div></div>
     <div class="count"><span class="big num">${kalan}</span><span class="label">gün kaldı · YKS 2028</span><small>${esc(fmtDate(sinav + 'T00:00:00', { day: 'numeric', month: 'long', year: 'numeric' }))}${asis?.sinav ? '' : ' · tahmini'}</small></div></header>
 
+  <a class="today-strip" href="#11">${I.onbir}<span class="tx"><b>11. sınıf: konular, Tak tak çöz, deneme gecesi</b><span>Yıllık plana göre konular; yapamadığın soruda gerçek hoca videosu açılır.</span></span>${I.arrow}</a>
   <a class="today-strip" href="#asistan">${I.asistan}<span class="tx">${asis
     ? `<b>Kamp planın hazır · bugün ${bugunBitti} görev tamamlandı${odak ? ` · ${odak} dk odak` : ''}</b><span>Asistan'da bugünkü görevlerin, geride kalanlar ve odak sayacı seni bekliyor.</span>`
     : `<b>Asistanla 5 adımda kampını kur</b><span>Eksik konularını bulur, sınava kalan süreye göre gün gün plan çıkarır.</span>`}</span>${I.arrow}</a>

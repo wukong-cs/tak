@@ -11,9 +11,10 @@ import { tekrar } from './views/tekrar.js';
 import { denemeler } from './views/denemeler.js';
 import { ayarlar } from './views/ayarlar.js';
 import { asistan } from './views/asistan.js';
+import { onbir } from './views/onbir.js';
 
 const NAV = [
-  ['kokpit', 'Kokpit'], ['asistan', 'Asistan'], ['dersler', 'Dersler'], ['tekrar', 'Tekrar'], ['denemeler', 'Denemeler'], ['ayarlar', 'Ayarlar'],
+  ['kokpit', 'Kokpit'], ['onbir', '11. Sınıf'], ['asistan', 'Asistan'], ['dersler', '9–10 Kitap'], ['tekrar', 'Tekrar'], ['denemeler', 'Denemeler'], ['ayarlar', 'Ayarlar'],
 ];
 
 export function parseRoute(hash = location.hash) {
@@ -23,6 +24,7 @@ export function parseRoute(hash = location.hash) {
   if (m) return { view: 'bolum', no: +m[1], test: +(m[2] || 0), tab: m[3] || 'test', nav: 'dersler' };
   const [a, b] = h.split('/');
   if (!a || a === 'kokpit') return { view: 'kokpit', nav: 'kokpit' };
+  if (a === '11' || a === 'onbir') return { view: 'onbir', sub: b, arg: h.split('/')[2], nav: 'onbir' };
   if (a === 'dersler') return { view: 'dersler', ders: b, nav: 'dersler' };
   if (a === 'asistan') return { view: 'asistan', sub: b, nav: 'asistan' };
   if (a === 'tekrar') return { view: 'tekrar', nav: 'tekrar' };
@@ -48,6 +50,7 @@ export function render() {
   const sameChapter = lastRoute?.view === 'bolum' && r.view === 'bolum' && lastRoute.no === r.no;
   try {
     if (r.view === 'kokpit') cleanup = kokpit(ctx);
+    else if (r.view === 'onbir') cleanup = onbir(ctx);
     else if (r.view === 'dersler') cleanup = dersler(ctx);
     else if (r.view === 'bolum' && D.ch.has(r.no)) cleanup = bolum(ctx);
     else if (r.view === 'asistan') cleanup = asistan(ctx);

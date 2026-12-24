@@ -116,8 +116,8 @@ export function planla(p, tes, ans) {
       const td = testDurum(u.ch, ans).filter(t => !t.done);
       for (const t of (u.durum === 'bitti' ? td.slice(0, 2) : td.slice(0, 4))) out.push({ tur: 'test', n: t.t, dk: Math.max(20, Math.round(t.n * 1.6)), ad: `Test ${t.t} (${t.n} soru)`, href: `#b${u.id}t${t.t}` });
     } else {
-      if (u.durum !== 'bitti') out.push({ tur: 'konu', dk: 50, ad: '11. sınıf: konu (ders kitabı / okul)', href: null });
-      out.push({ tur: 'alistirma', dk: 40, ad: '11. sınıf: alıştırma ve soru', href: null });
+      if (u.durum !== 'bitti') out.push({ tur: 'konu', dk: 50, ad: '11. sınıf: konu özeti ve hoca videosu', href: '#11' });
+      out.push({ tur: 'alistirma', dk: 40, ad: '11. sınıf: Tak tak çöz', href: ['mat', 'fiz', 'kim', 'bio'].includes(u.ders) ? '#11/coz/' + u.ders : '#11/coz' });
     }
     return out.map(x => ({ ...x, birim: u.id, u }));
   };

@@ -3,6 +3,7 @@
 import { $, $$, esc, I, fmtNet, pct, fmtDate, mdReady, mdToHtml, embedUrl, toast, today0, addDays, DAY } from '../util.js';
 import { Store, Local, ARAL } from '../store.js';
 import { loadS11, loadK11 } from '../data.js';
+import { uret } from '../uretec.js';
 
 const DERS = { mat: ['Matematik', 'var(--mat)', 'MAT'], fiz: ['Fizik', 'var(--fen)', 'FİZ'], kim: ['Kimya', 'var(--geo)', 'KİM'], bio: ['Biyoloji', 'var(--ts)', 'BİY'],
   tar: ['Tarih', 'var(--ts)', 'TAR'], cog: ['Coğrafya', 'var(--geo)', 'COĞ'], fel: ['Felsefe', 'var(--fen)', 'FEL'], tde: ['Edebiyat', 'var(--mat)', 'EDB'] };
@@ -85,7 +86,7 @@ function hub(app) {
 // ── Konu sayfası ───────────────────────────────────────────────────────
 function konu(app, k) {
   const h = haftaNo(), [ad, renk, kis] = DERS[k.ders];
-  const st = () => { const s = kStat(k); return `<div><b>${s.done}/${s.n}</b><span>çözülen</span></div><div><b>${s.done ? '%' + pct(s.D, s.done) : '—'}</b><span>isabet</span></div><div><b>${k.kart.length}</b><span>kart</span></div><div><b>${esc(k.sayfa)}</b><span>MEB sayfa</span></div>`; };
+  const st = () => { const s = kStat(k); return `<div><b>${s.done}/${s.n}</b><span>çözülen</span></div><div><b>${s.done ? '%' + pct(s.D, s.done) : '—'}</b><span>isabet</span></div><div><b>${k.kart.length}</b><span>kart</span></div>${k.sayfa === '-' ? '' : `<div><b>${esc(k.sayfa)}</b><span>MEB sayfa</span></div>`}`; };
   const same = S.konular.filter(x => x.ders === k.ders), i = same.indexOf(k);
   app.innerHTML = `
   <section class="ch-hero" style="--acc:${renk}" data-no="${kis}"><div class="kick"><span class="tag tag-acc">${ad} 11</span><span class="tag">${k.hafta.join('–')}. hafta · ${ZAD[zaman(k, h)]}</span></div>
@@ -137,14 +138,36 @@ function videoBox(el, k, { tek = null } = {}) {
   const L = tek ? [tek] : k.video;
   if (!L.length) { el.innerHTML = `<p class="muted" style="font-size:13.5px">Bu konu için doğrulanmış video henüz eklenmedi. Uydurma bağlantı koymuyoruz.</p>`; return; }
   let cur = L[0], play = false, t = cur.bas || 0;
+  // Video bitince YouTube'un öneri ekranı görünmeden oynatıcıyı kaldır
+  const msg = (e) => {
+    if (!el.isConnected) { removeEventListener('message', msg); return; }
+    const fr = $('iframe', el); if (!fr || e.source !== fr.contentWindow || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+    let d; try { d = JSON.parse(e.data); } catch { return; }
+    duydu = true; const n = d.info || {}; if (n.duration) sure = n.duration;
+    if ((d.event === 'onStateChange' && d.info === 0) || n.playerState === 0 || (sure > 5 && n.currentTime > sure - 0.8))
+      $('.player', el).innerHTML = '<div class="on-vbit"><b>Video bitti.</b><button class="btn btn-p" type="button" data-vd>Soruya dön</button><button class="btn" type="button" data-vp>Baştan izle</button></div>';
+  };
+  let duydu = false, sure = 0, iv = null;
+  addEventListener('message', msg);
+  const dinle = () => {
+    duydu = false; sure = 0; let n = 0; clearInterval(iv);
+    iv = setInterval(() => {
+      const fr = $('iframe', el); if (!fr || !el.isConnected || duydu) { clearInterval(iv); return; }
+      if (++n % 16 === 0 && n < 80) { fr.src = fr.src; return; } // 8 sn yanıt yoksa kendiliğinden yeniden bağlan
+      if (n > 80) { clearInterval(iv); $('.player', el).innerHTML = '<div class="on-vbit"><b>Video yüklenemedi.</b><span>Bağlantı koptu ya da çok yavaş.</span><button class="btn btn-p" type="button" data-vp>Tekrar dene</button></div>'; return; }
+      fr.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
+    }, 500);
+  };
   const paint = () => {
-    el.innerHTML = `<div class="player">${play ? `<iframe src="${embedUrl({ vid: cur.id })}&start=${t}" title="${esc(cur.baslik)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+    el.innerHTML = `<div class="player">${play ? `<iframe src="${embedUrl({ vid: cur.id })}&start=${t}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" sandbox="allow-scripts allow-same-origin allow-presentation" title="${esc(cur.baslik)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
       : `<button class="facade" type="button" data-vp style="background-image:url('https://i.ytimg.com/vi/${cur.id}/hqdefault.jpg')" aria-label="Oynat: ${esc(cur.baslik)}"><span></span><em>${esc(cur.baslik)}</em></button>`}</div>
-      <div class="on-vm"><b>${esc(cur.kanal)}</b><span class="src">${cur.tur === 'c' ? 'soru çözümü' : 'konu anlatımı'} · ${mmss(cur.sn)}${t ? ` · ${mmss(t)}'den başlar` : ''}</span><a class="src" href="https://www.youtube.com/watch?v=${cur.id}${t ? `&t=${t}s` : ''}" target="_blank" rel="noopener">YouTube'da aç</a></div>
+      <div class="on-vm"><b>${esc(cur.kanal)}</b><span class="src">${cur.tur === 'c' ? 'soru çözümü' : 'konu anlatımı'} · ${mmss(cur.sn)}${t ? ` · ${mmss(t)}'den başlar` : ''}</span></div>
       ${cur.bolum?.length && !tek ? `<details class="on-bol"><summary>${cur.bolum.length} bölüm başlığı</summary>${cur.bolum.map(([s, b]) => `<button type="button" data-vt="${s}"><span class="mono">${mmss(s)}</span>${esc(b)}</button>`).join('')}</details>` : ''}
       ${L.length > 1 ? `<div class="on-vl">${L.map((v, n) => `<button type="button" data-vn="${n}" aria-pressed="${v === cur}"><span class="tag ${v.tur === 'c' ? 'tag-acc' : ''}">${v.tur === 'c' ? 'Çözüm' : 'Konu'}</span><span>${esc(v.baslik)}</span><span class="mono dim">${mmss(v.sn)}</span></button>`).join('')}</div>` : ''}`;
+    dinle();
   };
   el.onclick = (e) => {
+    if (e.target.closest('[data-vd]')) { play = false; paint(); (el.closest('.on-q') || document.getElementById('sorular') || el).scrollIntoView({ behavior: 'smooth' }); return; }
     if (e.target.closest('[data-vp]')) { play = true; paint(); return; }
     const vt = e.target.closest('[data-vt]'); if (vt) { t = +vt.dataset.vt; play = true; paint(); return; }
     const vn = e.target.closest('[data-vn]'); if (vn) { cur = L[+vn.dataset.vn]; t = 0; play = true; paint(); }
@@ -160,7 +183,10 @@ function soruVideosu(q, k) {
 // ── Soru oynatıcı (seri mod ve süreli mod) ─────────────────────────────
 function seri(box, ids, opt = {}) {
   let i = 0; const cev = {}; let iv = null, kalan = opt.dk ? opt.dk * 60 : 0; const t0 = Date.now(); let bitti = false;
+  const yeniU = () => { const u = uret(opt.gen); QM.set(u.q.id, { q: u.q, k: S.konular.find(x => x.id === u.k) }); return u.q.id; };
+  if (opt.gen) ids = [yeniU()];
   const kaydet = (id, r, s) => {
+    if (QM.get(id).q.uret) { Store.bump(); return; }
     const p = get('q:' + id) || {}; let a = p.a ?? -1, v = p.v || 0;
     if (r === 'Y') { a = 0; v = addDays(ARAL[0]); }
     else if (v) { a++; v = a >= ARAL.length ? 0 : addDays(ARAL[a]); }
@@ -171,13 +197,13 @@ function seri(box, ids, opt = {}) {
     if (bitti) return son();
     const id = ids[i], { q, k } = QM.get(id), c = cev[id], sure = !!opt.dk, acik = c && !sure;
     box.innerHTML = `<div class="on-q" style="--acc:${DERS[k.ders][1]}">
-      <div class="on-qt"><span class="mono">${i + 1} / ${ids.length}</span><div class="bar"><i style="width:${(100 * Object.keys(cev).length) / ids.length}%"></i></div>${sure ? `<span class="mono on-sr">${mmss(kalan)}</span>` : `<span class="mono"><span style="color:var(--ok)">${Object.values(cev).filter(x => x.r === 'D').length}</span> · <span style="color:var(--bad)">${Object.values(cev).filter(x => x.r === 'Y').length}</span></span>`}</div>
+      <div class="on-qt"><span class="mono">${i + 1}${opt.gen ? '. soru' : ' / ' + ids.length}</span><div class="bar"><i style="width:${(100 * Object.keys(cev).length) / ids.length}%"></i></div>${sure ? `<span class="mono on-sr">${mmss(kalan)}</span>` : `<span class="mono"><span style="color:var(--ok)">${Object.values(cev).filter(x => x.r === 'D').length}</span> · <span style="color:var(--bad)">${Object.values(cev).filter(x => x.r === 'Y').length}</span></span>`}</div>
       ${opt.tekKonu ? '' : `<a class="on-k" href="#11/${k.id}"><i></i>${DERS[k.ders][0]} · ${esc(k.ad)}</a>`}
       <div class="md on-s">${md(q.s)}</div>
       <div class="on-o" role="group" aria-label="Şıklar">${q.o.map((o, n) => { const L = HARF[n]; const cls = acik ? (L === q.c ? 'ok' : L === c.s ? 'no' : 'sol') : c?.s === L ? 'sec' : ''; return `<button type="button" data-o="${L}" class="${cls}" ${acik ? 'disabled' : ''}><b>${L}</b><span class="md">${mdi(o)}</span></button>`; }).join('')}</div>
       <div class="on-f" aria-live="polite">${acik ? `<div class="on-son ${c.r === 'D' ? 'ok' : c.s ? 'no' : ''}">${c.r === 'D' ? 'Doğru.' : c.s ? 'Yanlış.' : 'Sorun değil, çözümü aşağıda.'}${c.r === 'Y' ? '<span>Yarın tekrar karşına çıkacak.</span>' : ''}</div>${cozumHtml(q)}<div class="on-hv" id="hv"></div>` : ''}</div>
       <div class="row on-b">${i ? '<button class="btn" type="button" data-git="-1">Geri</button>' : ''}${!acik && !sure ? '<button class="btn" type="button" data-bil>Yapamadım, göster</button>' : ''}<span class="spacer"></span>
-        ${acik && c.r === 'D' ? `<button class="btn" type="button" data-hv>Hocadan dinle</button>` : ''}${i < ids.length - 1 ? `<button class="btn ${acik || sure ? 'btn-p' : ''}" type="button" data-git="1">${acik || sure ? 'Sonraki' : 'Atla'}</button>` : `<button class="btn btn-p" type="button" data-bitir>Bitir</button>`}</div></div>`;
+        ${acik && c.r === 'D' ? `<button class="btn" type="button" data-hv>Hocadan dinle</button>` : ''}${opt.gen ? '<button class="btn" type="button" data-bitir>Bitir</button>' : ''}${opt.gen || i < ids.length - 1 ? `<button class="btn ${acik || sure ? 'btn-p' : ''}" type="button" data-git="1">${acik || sure ? 'Sonraki' : 'Atla'}</button>` : `<button class="btn btn-p" type="button" data-bitir>Bitir</button>`}</div></div>`;
     if (acik && c.r === 'Y') video(q, k);
   }
   function video(q, k) {
@@ -194,6 +220,7 @@ function seri(box, ids, opt = {}) {
   }
   function bitir() {
     if (opt.dk && !bitti) for (const id of ids) if (cev[id]) kaydet(id, cev[id].r, cev[id].s);
+    if (opt.gen && ids.length > 1 && !cev[ids.at(-1)]) ids.pop();
     bitti = true; clearInterval(iv); paint(); box.scrollIntoView({ block: 'start' });
   }
   function son() {
@@ -211,17 +238,18 @@ function seri(box, ids, opt = {}) {
     const o = e.target.closest('[data-o]'); if (o) return sec(o.dataset.o);
     if (e.target.closest('[data-bil]')) { const id = ids[i]; cev[id] = { s: null, r: 'Y' }; kaydet(id, 'Y', null); return paint(); }
     if (e.target.closest('[data-hv]')) { const { q, k } = QM.get(ids[i]); e.target.closest('[data-hv]').remove(); return video(q, k); }
-    const g = e.target.closest('[data-git]'); if (g) { i = Math.max(0, Math.min(ids.length - 1, i + +g.dataset.git)); paint(); ust(); return; }
+    const g = e.target.closest('[data-git]'); if (g) { git(+g.dataset.git); return; }
     if (e.target.closest('[data-bitir]')) return bitir();
-    if (e.target.closest('[data-tek]')) { const y = box._yan; off(); seri(box, y, { ...opt, dk: 0 }); ust(); return; }
+    if (e.target.closest('[data-tek]')) { const y = box._yan; off(); seri(box, y, { ...opt, dk: 0, gen: null }); ust(); return; }
     if (e.target.closest('[data-yeni]') && opt.yeni) { e.preventDefault(); off(); opt.yeni(); return; }
     const yv = e.target.closest('[data-yv]'); if (yv) { const { q, k } = QM.get(yv.dataset.yv); const v = soruVideosu(q, k); if (v) videoBox(yv.nextElementSibling, k, { tek: v }); yv.remove(); }
   };
+  const git = (n) => { if (opt.gen && n > 0 && i === ids.length - 1) { if (cev[ids[i]]) ids.push(yeniU()); else { ids[i] = yeniU(); paint(); return; } } i = Math.max(0, Math.min(ids.length - 1, i + n)); paint(); ust(); };
   const ust = () => { const r = box.getBoundingClientRect(); if (r.top < 50 || r.top > innerHeight * 0.6) window.scrollTo({ top: scrollY + r.top - 76 }); };
   const kd = (e) => {
     if (bitti || opt.tekKonu || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
     const L = e.key.toUpperCase(); if (HARF.includes(L) && L.length === 1) sec(L);
-    else if (e.key === 'ArrowRight' || (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON')) { if (i < ids.length - 1) { i++; paint(); ust(); } else if (cev[ids[i]]) bitir(); }
+    else if (e.key === 'ArrowRight' || (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON')) { if (opt.gen || i < ids.length - 1) git(1); else if (cev[ids[i]]) bitir(); }
     else if (e.key === 'ArrowLeft' && i) { i--; paint(); ust(); }
   };
   function off() { clearInterval(iv); box.removeEventListener('click', click); document.removeEventListener('keydown', kd); }
@@ -236,12 +264,12 @@ const karis = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const SAYISAL = ['mat', 'fiz', 'kim', 'bio'];
 function coz(app, arg) {
   const h = haftaNo();
-  const st = Object.assign({ kapsam: 'simdi', ders: 'hepsi', adet: 20, mod: 'seri' }, Local.get('coz11', {}));
+  const st = Object.assign({ kapsam: 'simdi', ders: 'say', adet: 20, mod: 'seri' }, Local.get('coz11', {}));
   if (DERS[arg]) st.ders = arg; if (arg === 'tekrar') st.kapsam = 'tekrar'; if (arg === 'zayif') st.kapsam = 'zayif';
-  if (arg === 'deneme') Object.assign(st, { kapsam: 'simdi', ders: 'hepsi', adet: 20, mod: 'sure' });
+  if (arg === 'deneme') Object.assign(st, { kapsam: 'simdi', ders: 'say', adet: 20, mod: 'sure' });
   if (!arg && (st.kapsam === 'tekrar')) st.kapsam = 'simdi';
   const havuz = () => {
-    const ds = st.ders === 'hepsi' ? null : [st.ders];
+    const ds = st.ders === 'hepsi' ? null : st.ders === 'say' ? SAYISAL : [st.ders];
     let ks = S.konular.filter(k => (!ds || ds.includes(k.ders)));
     if (st.kapsam === 'simdi') ks = ks.filter(k => k.hafta[0] <= h);
     else if (st.kapsam === 'iki') ks = ks.filter(k => k.hafta[0] <= h + 2);
@@ -262,16 +290,17 @@ function coz(app, arg) {
     const out = [], sira = karis(Object.keys(by)); while (out.length < st.adet && sira.some(d => by[d].length)) for (const d of sira) if (by[d].length && out.length < st.adet) out.push(by[d].shift());
     return st.mod === 'sure' ? out.sort((a, b) => Object.keys(DERS).indexOf(QM.get(a).k.ders) - Object.keys(DERS).indexOf(QM.get(b).k.ders)) : out;
   };
+  const genSet = () => { const ks = S.konular.filter(k => SAYISAL.includes(k.ders) && (['say', 'hepsi'].includes(st.ders) || k.ders === st.ders) && (st.kapsam === 'yil' || k.hafta[0] <= (st.kapsam === 'iki' ? h + 2 : h)) && (st.kapsam !== 'zayif' || zayif(k))); return new Set(ks.map(k => k.id)); };
   const opts = (n, l) => `<div class="on-set"><span>${n[1]}</span><div class="seg" role="group" aria-label="${n[1]}">${l.map(([v, t]) => `<button type="button" data-set="${n[0]}" data-v="${v}" aria-pressed="${String(st[n[0]]) === String(v)}">${t}</button>`).join('')}</div></div>`;
   function setup() {
-    const n = havuz().length;
+    const gen = st.mod === 'sinirsiz' ? genSet() : null, n = gen ? (uret(gen) ? 1 : 0) : havuz().length;
     app.innerHTML = `<div class="page-head"><div><div class="kicker">11. sınıf · ${h}. hafta</div><h1>Tak tak çöz</h1><p>İşaretle, anında gör. Yapamadığında kısa çözüm ve <b>aynı konunun gerçek hoca videosu</b> hemen altında açılır.</p></div></div>
       <section class="card on-setup">
         ${opts(['kapsam', 'Konular'], [['simdi', 'Bugüne kadar'], ['iki', '2 hafta sonrası dahil'], ['zayif', 'Zayıflarım'], ['yanlis', 'Yanlışlarım'], ['tekrar', 'Bugünkü tekrar'], ['yil', 'Bütün yıl']])}
-        ${opts(['ders', 'Ders'], [['hepsi', 'Karışık'], ...Object.keys(DERS).filter(d => S.konular.some(k => k.ders === d)).map(d => [d, DERS[d][0]])])}
-        ${opts(['mod', 'Biçim'], [['seri', 'Anında cevap'], ['sure', 'Süreli deneme']])}
-        ${opts(['adet', 'Soru'], [[10, '10'], [20, '20'], [40, '40'], [200, 'Hepsi']])}
-        <div class="row" style="margin-top:20px"><button class="btn btn-p on-basla" type="button" data-basla ${n ? '' : 'disabled'}>Başla${I.arrow}</button><span class="muted">${n ? `Havuzda ${n} soru${st.mod === 'sure' ? ` · süre ${Math.round(Math.min(n, st.adet) * 1.6)} dk` : ''}` : st.kapsam === 'zayif' ? 'Zorlandığın konu işaretli değil. Önce Deneme gecesi listesinden işaretle.' : 'Bu seçimde soru yok, başka kapsam dene.'}</span></div>
+        ${opts(['ders', 'Ders'], [['say', 'Sayısal karışık'], ['hepsi', 'Bütün dersler'], ...Object.keys(DERS).filter(d => S.konular.some(k => k.ders === d)).map(d => [d, DERS[d][0]])])}
+        ${opts(['mod', 'Biçim'], [['seri', 'Anında cevap'], ['sure', 'Süreli deneme'], ['sinirsiz', 'Sınırsız']])}
+        ${opts(['adet', 'Soru'], [[10, '10'], [20, '20'], [40, '40'], [999, 'Hepsi']])}
+        <div class="row" style="margin-top:20px"><button class="btn btn-p on-basla" type="button" data-basla ${n ? '' : 'disabled'}>Başla${I.arrow}</button><span class="muted">${gen ? (n ? 'Sayılar her seferinde değişir; istediğin kadar çöz.' : 'Sınırsız mod matematik, fizik ve kimyadaki hesap sorularında çalışır.') : n ? `Havuzda ${n} soru${st.mod === 'sure' ? ` · süre ${Math.round(Math.min(n, st.adet) * 1.6)} dk` : ''}` : st.kapsam === 'zayif' ? 'Zorlandığın konu işaretli değil. Önce Deneme gecesi listesinden işaretle.' : 'Bu seçimde soru yok, başka kapsam dene.'}</span></div>
         <p class="src on-kl">Klavye: A–E işaretler, Enter ya da → sonraki soruya geçer.</p></section>`;
   }
   let box = null;
@@ -279,8 +308,8 @@ function coz(app, arg) {
     const b = e.target.closest('[data-set]');
     if (b) { const v = b.dataset.v; st[b.dataset.set] = b.dataset.set === 'adet' ? +v : v; Local.set('coz11', st); setup(); return; }
     if (e.target.closest('[data-basla]')) {
-      const ids = sec(); app.innerHTML = '<section class="card" id="pl"></section>'; box = $('#pl', app);
-      seri(box, ids, { dk: st.mod === 'sure' ? Math.round(ids.length * 1.6) : 0, yeni: setup }); window.scrollTo(0, 0);
+      const gen = st.mod === 'sinirsiz' ? genSet() : null, ids = gen ? [] : sec(); app.innerHTML = '<section class="card" id="pl"></section>'; box = $('#pl', app);
+      seri(box, ids, { dk: st.mod === 'sure' ? Math.round(ids.length * 1.6) : 0, yeni: setup, gen }); window.scrollTo(0, 0);
     }
   };
   app.addEventListener('click', click); setup();

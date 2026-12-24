@@ -121,3 +121,7 @@
   .rail,.topbar,.tabbar,#yaz,.toast{display:none!important}
   .shell{display:block}main{max-width:none;padding:0}body{background:#fff;color:#000}.on-sbg{columns:2}
 }
+
+.on-vbit{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff}
+.on-vbit b{font:400 24px var(--serif)}
+.on-vbit .btn{min-width:150px}

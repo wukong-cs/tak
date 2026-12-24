@@ -159,7 +159,7 @@ function videoTab(el, ch) {
     cur ||= items.find(it => !watched(it)) || items[0] || null;
     el.innerHTML = `<div class="camp">
       <div class="stack">
-        <div class="player" id="player">${cur ? (playing ? `<iframe src="${embedUrl(cur)}" title="${esc(cur.title)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+        <div class="player" id="player">${cur ? (playing ? `<iframe src="${embedUrl(cur)}" sandbox="allow-scripts allow-same-origin allow-presentation" title="${esc(cur.title)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
           : `<button class="facade" type="button" data-play style="background-image:url('${cur.vid ? `https://i.ytimg.com/vi/${cur.vid}/hqdefault.jpg` : ''}')" aria-label="Oynat: ${esc(cur.title)}"><span></span><em>${esc(cur.title)}</em></button>`)
           : '<div class="empty" style="color:#aaa;padding-top:18%">Bu bölüm için henüz video yok. Sağdan kendi videonu ya da oynatma listeni ekle.</div>'}</div>
         ${cur ? `<div class="row"><div style="min-width:0;flex:1"><b>${esc(cur.title)}</b><div class="src">${esc(cur.kanal || '')}${cur.sure ? ' · ' + esc(cur.sure) : ''}${cur.src === 'ver' ? ' · doğrulandı ✓' : ''}</div></div>

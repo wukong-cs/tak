@@ -3,8 +3,8 @@
 import { $, $$, esc, I, fmtNet, pct, fmtDate, mdReady, mdToHtml, embedUrl, toast, kaydir, today0, addDays, DAY } from '../util.js';
 import { Store, Local, ARAL } from '../store.js';
 import { loadS11, loadK11 } from '../data.js';
-import { uret } from '../uretec.js';
-import { yanlisIsle, uretecYanlislari, sebepOku, sebepSec } from '../yanlis.js';
+import { uret, ikiziVar } from '../uretec.js';
+import { yanlisIsle, uretecYanlislari, tumYanlislar, sebepOku, sebepSec } from '../yanlis.js';
 import { reasonChips } from '../questions.js';
 
 const DERS = { mat: ['Matematik', 'var(--mat)', 'MAT'], fiz: ['Fizik', 'var(--fen)', 'FİZ'], kim: ['Kimya', 'var(--fen)', 'KİM'], bio: ['Biyoloji', 'var(--fen)', 'BİY'],
@@ -28,6 +28,33 @@ function ready(d) {
   S = d; QM = new Map();
   for (const k of d.konular) k.soru.forEach(q => QM.set(q.id, { q, k }));
   for (const { q, k: kid } of uretecYanlislari()) { const k = d.konular.find(x => x.id === kid); if (k) QM.set(q.id, { q, k }); }
+}
+const beceriAdi = (b) => S.beceri?.[b]?.[0];
+// Aynı beceriden taze üreteç sorusu; asıl sorunun ya da eldekilerin sayılarını tekrarlamaz
+function ikizUret(beceri, eldekiler) {
+  const cevap = (q) => q.o['ABCDE'.indexOf(q.c)].replace(/[^\d,.\-]/g, ''), var_ = eldekiler.map(q => q.s), son = new Set(eldekiler.map(cevap));
+  let u = null;
+  for (let n = 0; n < 60; n++) { const x = uret(null, beceri); if (!x || var_.includes(x.q.s)) continue; u = x; if (!son.has(cevap(x.q))) break; }
+  if (!u) return null;
+  QM.set(u.q.id, { q: u.q, k: S.konular.find(x => x.id === u.k) }); return u.q.id;
+}
+// Açık yanlış ve boşlar, beceriye göre. Yanlış deposundan önceki kayıtlar 11:q üzerinden katılır.
+function kaybettirenler() {
+  const acik = tumYanlislar().filter(y => y.kaynak === '11'), depoda = new Set(acik.map(y => y.id)), o = new Map(); let etiketsiz = 0;
+  const L = acik.filter(y => y.acik);
+  for (const [id, r] of allBy('q:')) if (r && r.r !== 'D' && !depoda.has(id.slice(5))) L.push({ id: id.slice(5), tur: r.s ? 'yanlis' : 'bos', t: r.t });
+  for (const y of L) {
+    const b = QM.get(y.id)?.q.b; if (!QM.has(y.id)) continue;
+    if (!beceriAdi(b)) { etiketsiz++; continue; }
+    const g = o.get(b) || { b, yanlis: 0, bos: 0, t: 0 }; g[y.tur]++; g.t = Math.max(g.t, y.t || 0); o.set(b, g);
+  }
+  return { liste: [...o.values()].sort((x, y) => y.yanlis + y.bos - x.yanlis - x.bos || y.t - x.t), etiketsiz };
+}
+// Beceri turu: üreteç varsa taze sorular, yoksa bankadaki gerçek sorular
+function beceriSorulari(b) {
+  if (!ikiziVar(b)) return [...QM.values()].filter(x => x.q.b === b && !x.q.uret).map(x => x.q.id);
+  const ids = []; while (ids.length < 5) { const id = ikizUret(b, ids.map(i => QM.get(i).q)); if (!id) break; ids.push(id); }
+  return ids;
 }
 const md = (t) => (window.katex ? mdToHtml(t) : esc(t));
 const mdi = (t) => md(t).replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, '$1');
@@ -82,12 +109,21 @@ function hub(app) {
     <div class="row"><a class="btn btn-p" href="#11/coz">Tak tak çöz${I.arrow}</a><a class="btn" href="#11/deneme">Deneme gecesi</a><a class="btn" href="#11/sonbakis">Son bakış</a></div></div>
     <div class="count"><span class="big num">${tot.D}</span><span class="label">doğru / ${tot.n} soru</span><small>${tot.D + tot.Y ? `isabet %${pct(tot.D, tot.D + tot.Y)}` : 'henüz başlamadın'}</small></div></header>
   ${dq || dc ? `<a class="today-strip" href="#11/coz/tekrar">${I.tekrar}<span class="tx"><b>Bugün 11. sınıftan ${dq} soru${dc ? ` ve ${dc} kart` : ''} tekrar bekliyor</b><span>Yapamadıkların 1, 3, 7 ve 21 gün sonra yeniden gelir.</span></span>${I.arrow}</a>` : ''}
+  ${beceriHtml()}
   ${grup.map(([d, l]) => `<section class="on-ders" style="--acc:${DERS[d][1]}"><div class="on-dh"><h2>${DERS[d][0]}</h2><a class="btn btn-s" href="#11/coz/${d}">${DERS[d][0]} çöz</a></div>
     <div class="on-list">${l.map(k => { const s = kStat(k), z = zaman(k, h); return `<a class="on-row z-${z}" href="#11/${k.id}"><span class="on-h mono">${k.hafta[0] === k.hafta[1] ? k.hafta[0] : k.hafta.join('–')}. hf</span>
       <span class="on-ad">${esc(k.ad)}</span><span class="on-tg">${z === 'simdi' ? '<span class="tag tag-acc">bu hafta</span>' : z === 'yakin' ? '<span class="tag">sırada</span>' : ''}${s.durum === 'zor' ? '<span class="tag tag-warn">zorlanıyorum</span>' : ''}</span>
       <span class="on-p"><i style="width:${pct(s.D, s.n)}%"></i><i class="bad" style="width:${pct(s.Y, s.n)}%"></i></span><span class="on-n mono">${s.D}/${s.n}</span></a>`; }).join('')}</div></section>`).join('')}
   <section class="card"><div class="card-h"><h2>Resmî program</h2><a class="btn btn-s" href="#11/program">Tümünü aç</a></div>
     <p class="muted" style="font-size:var(--y3)">Dokuz dersin öğrenme çıktıları ve alt maddeleri, MEB metniyle. Haftalar MEB'in 2026–2027 taslak çerçeve planından; öğretmenin birkaç hafta önde ya da geride olabilir.</p></section>`;
+}
+
+function beceriHtml() {
+  const { liste, etiketsiz } = kaybettirenler(); if (!liste.length && !etiketsiz) return '';
+  const say = (g) => [g.yanlis && `${g.yanlis} yanlış`, g.bos && `${g.bos} boş`].filter(Boolean).join(', ');
+  return `<section class="card on-bec"><div class="card-h"><h2>En çok kaybettiren beceriler</h2>${liste.length > 5 ? `<span class="label">ilk 5 / ${liste.length}</span>` : ''}</div>
+    ${liste.slice(0, 5).map(g => { const k = S.konular.find(x => x.id === S.beceri[g.b][1]); return `<a class="on-br" href="#11/coz/b-${g.b}" style="--acc:${DERS[k.ders][1]}"><i></i><span class="on-bn"><b>${esc(beceriAdi(g.b))}</b><small>${DERS[k.ders][0]} · ${esc(k.ad)}</small></span><span class="on-bs">${say(g)}</span><span class="on-bc">Çöz${I.arrow}</span></a>`; }).join('')}
+    ${etiketsiz ? `<p class="src">${etiketsiz} yanlış ya da boş henüz etiketsiz konularda. Beceri etiketi şimdilik ${new Set(Object.values(S.beceri || {}).map(x => x[1])).size} konuda var.</p>` : ''}</section>`;
 }
 
 // ── Konu sayfası ───────────────────────────────────────────────────────
@@ -194,7 +230,7 @@ function soruVideosu(q, k) {
 
 // ── Soru oynatıcı (seri mod ve süreli mod) ─────────────────────────────
 function seri(box, ids, opt = {}) {
-  let i = 0; const cev = {}; let iv = null, kalan = opt.dk ? opt.dk * 60 : 0; const t0 = Date.now(); let bitti = false;
+  let i = 0; const cev = {}, ikizler = new Set(); let iv = null, kalan = opt.dk ? opt.dk * 60 : 0; const t0 = Date.now(); let bitti = false;
   const yeniU = () => { const u = uret(opt.gen); QM.set(u.q.id, { q: u.q, k: S.konular.find(x => x.id === u.k) }); return u.q.id; };
   if (opt.gen) ids = [yeniU()];
   const kaydet = (id, r, s) => {
@@ -208,16 +244,23 @@ function seri(box, ids, opt = {}) {
     put('q:' + id, { r, s, a, v, t: Date.now(), n: (p.n || 0) + 1 }, false); opt.onAns?.(); return kap;
   };
   const cozumHtml = (q) => `<div class="on-coz md"><b>Cevap ${q.c}.</b> ${mdi(q.z)}</div>`;
+  // İkiz: yanlış ya da boş sorudan hemen sonra aynı beceriden taze soru. Üreteci olmayan beceride düğme yok.
+  const ikizHtml = (q) => (ikiziVar(q.b) ? `<div class="on-iz"><button class="btn" type="button" data-ikiz="${esc(q.id)}">${opt.mini ? 'Bir ikiz daha' : 'İkizini çöz'}</button><span class="src">Aynı beceri, yeni soru</span></div>` : '');
+  function ikizAc(id) {
+    if (!cev[id].ikiz) { const y = ikizUret(QM.get(id).q.b, ids.map(x => QM.get(x).q)); if (!y) return; cev[id].ikiz = y; ikizler.add(y); ids.splice(i + 1, 0, y); }
+    i = ids.indexOf(cev[id].ikiz); paint(); ust();
+  }
   const sebepHtml = (id) => `<div class="on-seb" data-sk="${esc(id)}">${reasonChips({ sebep: sebepOku(id) })}</div>`;
   function paint() {
     if (bitti) return son();
     const id = ids[i], { q, k } = QM.get(id), c = cev[id], sure = !!opt.dk, acik = c && !sure;
-    box.innerHTML = `<div class="on-q" style="--acc:${DERS[k.ders][1]}">
+    box.innerHTML = `<div class="on-q${opt.mini ? ' on-mq' : ''}" style="--acc:${DERS[k.ders][1]}">
       <div class="on-qt"><span class="mono">${i + 1}${opt.gen ? '. soru' : ' / ' + ids.length}</span><div class="bar"><i style="width:${(100 * Object.keys(cev).length) / ids.length}%"></i></div>${sure ? `<span class="mono on-sr">${mmss(kalan)}</span>` : `<span class="mono"><span class="say ok" title="Doğru">${Object.values(cev).filter(x => x.r === 'D').length}</span><span class="say no" title="Yanlış ya da yapılamadı">${Object.values(cev).filter(x => x.r === 'Y').length}</span></span>`}</div>
       ${opt.tekKonu ? '' : `<a class="on-k" href="#11/${k.id}"><i></i>${DERS[k.ders][0]} · ${esc(k.ad)}</a>`}
+      ${ikizler.has(id) || opt.mini ? '<span class="tag tag-acc on-it">İkiz soru</span>' : ''}
       <div class="md on-s">${md(q.s)}</div>
       <div class="on-o" role="group" aria-label="Şıklar">${q.o.map((o, n) => { const L = HARF[n]; const cls = acik ? (L === q.c ? 'ok' : L === c.s ? 'no' : 'sol') : c?.s === L ? 'sec' : ''; return `<button type="button" data-o="${L}" class="${cls}" ${acik ? 'disabled' : ''}><b>${L}</b><span class="md">${mdi(o)}</span></button>`; }).join('')}</div>
-      <div class="on-f" aria-live="polite">${acik ? `<div class="on-son ${c.r === 'D' ? 'ok' : c.s ? 'no' : ''}">${c.r === 'D' ? 'Doğru.' : c.s ? 'Yanlış.' : 'Sorun değil, çözümü aşağıda.'}${q.uret ? (c.kap ? '' : '<span>Yanlışlarım listesinde; başka bir gün doğru yapınca çıkar.</span>') : c.r === 'Y' ? '<span>Yarın tekrar karşına çıkacak.</span>' : ''}</div>${cozumHtml(q)}${c.r === 'Y' ? sebepHtml(id) : ''}<div class="on-hv" id="hv"></div>` : ''}</div>
+      <div class="on-f" aria-live="polite">${acik ? `<div class="on-son ${c.r === 'D' ? 'ok' : c.s ? 'no' : ''}">${c.r === 'D' ? 'Doğru.' : c.s ? 'Yanlış.' : 'Sorun değil, çözümü aşağıda.'}${q.uret ? (c.kap ? '' : '<span>Yanlışlarım listesinde; başka bir gün doğru yapınca çıkar.</span>') : c.r === 'Y' ? '<span>Yarın tekrar karşına çıkacak.</span>' : ''}</div>${cozumHtml(q)}${c.r === 'Y' ? sebepHtml(id) + ikizHtml(q) : ''}<div class="on-hv" id="hv"></div>` : ''}</div>
       <div class="row on-b">${i ? '<button class="btn" type="button" data-git="-1">Geri</button>' : ''}${!acik && !sure ? '<button class="btn" type="button" data-bil>Yapamadım, göster</button>' : ''}<span class="spacer"></span>
         ${acik && c.r === 'D' ? `<button class="btn" type="button" data-hv>Hocadan dinle</button>` : ''}${opt.gen ? '<button class="btn" type="button" data-bitir>Bitir</button>' : ''}${opt.gen || i < ids.length - 1 ? `<button class="btn ${acik || sure ? 'btn-p' : ''}" type="button" data-git="1">${acik || sure ? 'Sonraki' : 'Atla'}</button>` : `<button class="btn btn-p" type="button" data-bitir>Bitir</button>`}</div></div>`;
     if (acik && c.r === 'Y') video(q, k);
@@ -246,11 +289,20 @@ function seri(box, ids, opt = {}) {
     box.innerHTML = `<div class="on-bit"><div class="row" style="align-items:flex-end"><span class="big num">${fmtNet(D - Y / 4)}</span><span class="muted" style="margin-bottom:6px">net / ${ids.length} · ${mmss(Math.round((Date.now() - t0) / 1000))}</span></div>
       <p class="muted" style="margin:8px 0 18px">${D} doğru, ${Y} yanlış, ${B} boş. ${yan.length ? 'Aşağıdakileri şimdi çöz, yarın unutmazsın.' : 'Hepsi doğru, bu konular tamam.'}</p>
       <div class="on-g">${[...g.values()].sort((a, b) => a.D / a.n - b.D / b.n).map(o => `<a href="#11/${o.k.id}" style="--acc:${DERS[o.k.ders][1]}"><i></i><span>${esc(o.k.ad)}</span><b class="mono">${o.D}/${o.n}</b></a>`).join('')}</div>
-      ${opt.dk && yan.length ? `<div class="on-yan">${yan.map(id => { const { q, k } = QM.get(id); return `<details><summary><span class="md">${mdi(q.s.split('\n')[0])}</span></summary><p class="src">Senin cevabın: ${cev[id]?.s || 'boş'}</p>${cozumHtml(q)}${sebepHtml(id)}<button class="btn btn-s" type="button" data-yv="${esc(id)}">Hocadan dinle</button><div></div></details>`; }).join('')}</div>` : ''}
+      ${opt.dk && yan.length ? `<div class="on-yan">${yan.map(id => { const { q, k } = QM.get(id); return `<details><summary><span class="md">${mdi(q.s.split('\n')[0])}</span></summary><p class="src">Senin cevabın: ${cev[id]?.s || 'boş'}</p>${cozumHtml(q)}${sebepHtml(id)}${ikizHtml(q)}<button class="btn btn-s" type="button" data-yv="${esc(id)}">Hocadan dinle</button><div></div><div class="on-mini"></div></details>`; }).join('')}</div>` : ''}
       <div class="row" style="margin-top:20px">${yan.length ? `<button class="btn btn-p" type="button" data-tek>Yapamadıklarımı tekrar çöz (${yan.length})</button>` : ''}<a class="btn" href="#11/coz" data-yeni>Yeni tur</a><a class="btn" href="#11">Konulara dön</a></div></div>`;
     box._yan = yan;
   }
   const click = (e) => {
+    // Listede açılan ikizi kendi oynatıcısı yönetir. Düğme o sırada DOM'dan çıkmış olabilir, onun için yol olaydan okunur.
+    const ic = e.composedPath().find(x => x.classList?.contains('on-mini')); if (ic && ic !== box) return;
+    const iz = e.target.closest('[data-ikiz]');
+    if (iz) {
+      const id = iz.dataset.ikiz; if (!bitti) return ikizAc(id);
+      const m = $('.on-mini', iz.closest('details')), y = ikizUret(QM.get(id).q.b, [QM.get(id).q]);
+      if (y) { iz.closest('.on-iz').remove(); seri(m, [y], { tekKonu: true, mini: true }); m.scrollIntoView({ behavior: kaydir(), block: 'nearest' }); }
+      return;
+    }
     const o = e.target.closest('[data-o]'); if (o) return sec(o.dataset.o);
     const sb = e.target.closest('[data-sebep]');
     if (sb) {
@@ -275,7 +327,7 @@ function seri(box, ids, opt = {}) {
     else if (e.key === 'ArrowRight' || (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON')) { if (opt.gen || i < ids.length - 1) git(1); else if (cev[ids[i]]) bitir(); }
     else if (e.key === 'ArrowLeft' && i) { i--; paint(); ust(); }
   };
-  function off() { clearInterval(iv); box.removeEventListener('click', click); document.removeEventListener('keydown', kd); }
+  function off() { clearInterval(iv); $$('.on-mini', box).forEach(m => m._off?.()); box.removeEventListener('click', click); document.removeEventListener('keydown', kd); }
   box._off?.(); box._off = off;
   box.addEventListener('click', click); document.addEventListener('keydown', kd);
   if (opt.dk) iv = setInterval(() => { kalan--; const s = $('.on-sr', box); if (s) s.textContent = mmss(Math.max(0, kalan)); if (kalan <= 0) { toast('Süre bitti.'); bitir(); } }, 1000);
@@ -287,6 +339,11 @@ const karis = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const SAYISAL = ['mat', 'fiz', 'kim', 'bio'];
 function coz(app, arg) {
   const h = haftaNo();
+  const bec = arg?.startsWith('b-') && arg.slice(2);
+  if (bec && beceriAdi(bec)) {
+    const cr = $('#cr11'); if (cr) cr.textContent = beceriAdi(bec);
+    app.innerHTML = '<section class="card" id="pl"></section>'; const b = $('#pl', app); seri(b, beceriSorulari(bec)); return () => b._off?.();
+  }
   const st = Object.assign({ kapsam: 'simdi', ders: 'say', adet: 20, mod: 'seri' }, Local.get('coz11', {}));
   if (DERS[arg]) st.ders = arg; if (arg === 'tekrar') Object.assign(st, { kapsam: 'tekrar', ders: 'hepsi', mod: st.mod === 'sinirsiz' ? 'seri' : st.mod }); if (arg === 'zayif') st.kapsam = 'zayif';
   if (arg === 'deneme') Object.assign(st, { kapsam: 'simdi', ders: 'say', adet: 20, mod: 'sure' });

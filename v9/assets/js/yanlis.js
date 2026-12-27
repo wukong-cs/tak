@@ -1,8 +1,8 @@
 // Yanlış deposu. 11. sınıf: soru başına bir belge, hints '11:y:<soru>'. 9–10: 'answers' içinden yalnız okunur, kopyalanmaz.
 // 11 belgesi:
 // { k: konu, tur: 'yanlis'|'bos' (son hata), ny, nb: toplam yanlış ve boş, s: son işaretlenen şık, t: son hata,
-//   sebep?: SEBEP anahtarı, kap?: başka bir gün doğru yapıldığı an, q?: [metin, şıklar, cevap, çözüm] }
-// q yalnız üreteç sorusunda durur; ötekilerin metni sinif11.json'dadır.
+//   sebep?: SEBEP anahtarı, kap?: başka bir gün doğru yapıldığı an, q?: [metin, şıklar, cevap, çözüm], b?: beceri }
+// q ve b yalnız üreteç sorusunda durur; ötekilerin metni ve becerisi sinif11.json'dadır.
 import { Store } from './store.js';
 import { today0 } from './util.js';
 
@@ -23,7 +23,7 @@ export function yanlisIsle(q, konu, r, s) {
     Store.put('hints', id, { ...p, kap: Date.now() }, { silent: true }); return true;
   }
   const g = q.uret ? p?.q || govde(q) : null;
-  Store.put('hints', id, { k: konu, tur: r === 'B' ? 'bos' : 'yanlis', ny: (p?.ny || 0) + (r === 'Y'), nb: (p?.nb || 0) + (r === 'B'), s: s || null, t: Date.now(), ...(p?.sebep && { sebep: p.sebep }), ...(g && { q: g }) }, { silent: true });
+  Store.put('hints', id, { k: konu, tur: r === 'B' ? 'bos' : 'yanlis', ny: (p?.ny || 0) + (r === 'Y'), nb: (p?.nb || 0) + (r === 'B'), s: s || null, t: Date.now(), ...(p?.sebep && { sebep: p.sebep }), ...(g && { q: g }), ...(q.uret && q.b && { b: q.b }) }, { silent: true });
   return false;
 }
 
@@ -43,4 +43,4 @@ export const tumYanlislar = () => [
 
 // Saklanan üreteç soruları: [{ q, k: konu kimliği, acik }]
 export const uretecYanlislari = () => Store.all('hints').filter(([id, d]) => id.startsWith(ON) && d?.q?.[1]?.length === 5)
-  .map(([id, d]) => ({ q: { id: id.slice(ON.length), s: d.q[0], o: d.q[1], c: d.q[2], z: d.q[3], uret: 1 }, k: d.k, acik: !d.kap }));
+  .map(([id, d]) => ({ q: { id: id.slice(ON.length), s: d.q[0], o: d.q[1], c: d.q[2], z: d.q[3], b: d.b, uret: 1 }, k: d.k, acik: !d.kap }));

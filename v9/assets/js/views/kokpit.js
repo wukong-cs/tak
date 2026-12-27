@@ -2,6 +2,8 @@
 import { esc, fmtNet, pct, dayKey, today0, DAY, I, fmtDate } from '../util.js';
 import { Store, SEBEP, ARAL } from '../store.js';
 import { D, denemeNet, grupKisa } from '../data.js';
+import { tumYanlislar } from '../yanlis.js';
+import { due11, dersDokum } from './onbir.js';
 const kisa = (ch) => `${grupKisa[ch.grup] || ch.dersObj.kisa} ${ch.sira}`;
 
 export function kokpit({ app, crumbs }) {
@@ -10,7 +12,7 @@ export function kokpit({ app, crumbs }) {
   const hedef = +(Store.get('profile', 'hedef')?.net) || 115;
   const tyt = Store.all('denemeler').map(([id, d]) => ({ id, ...d, ...denemeNet(d) })).filter(d => d.tur === 'TYT').sort((a, b) => a.tarih.localeCompare(b.tarih));
   const last = tyt.at(-1), prev = tyt.at(-2);
-  const due = Store.due();
+  const due = Store.due(), d11 = due11(), dueN = due.length + d11.length;
   const act = Store.activityByDay();
   const todayN = act[dayKey()] || 0;
   let streak = 0; const sd = new Date(today0());
@@ -29,8 +31,8 @@ export function kokpit({ app, crumbs }) {
 
   app.innerHTML = `
   <header class="mast"><div><div class="kicker">${esc(fmtDate(Date.now(), { weekday: 'long', day: 'numeric', month: 'long' }))}</div><h1>${selam}.</h1>
-    <p>${due.length ? `Bugün <b>${due.length}</b> soru tekrar bekliyor. Önce onları bitir, sonra yeni teste geç.` : 'Bugün tekrar borcun yok. Yeni bir test açmanın tam zamanı.'}</p>
-    <div class="row"><a class="btn btn-p" href="${due.length ? '#tekrar' : '#dersler'}">${due.length ? 'Tekrara başla' : 'Derslere git'}${I.arrow}</a><a class="btn" href="#denemeler">${I.plus}Deneme ekle</a></div></div>
+    <p>${dueN ? `Bugün <b>${dueN}</b> soru tekrar bekliyor. Önce onları bitir, sonra yeni teste geç.` : 'Bugün tekrar borcun yok. Yeni bir test açmanın tam zamanı.'}</p>
+    <div class="row"><a class="btn btn-p" href="${dueN ? '#tekrar' : '#dersler'}">${dueN ? 'Tekrara başla' : 'Derslere git'}${I.arrow}</a><a class="btn" href="#denemeler">${I.plus}Deneme ekle</a></div></div>
     <div class="count"><span class="big num">${kalan}</span><span class="label">gün kaldı · YKS 2028</span><small>${esc(fmtDate(sinav + 'T00:00:00', { day: 'numeric', month: 'long', year: 'numeric' }))}${asis?.sinav ? '' : ' · tahmini'}</small></div></header>
 
   <a class="today-strip" href="#11">${I.onbir}<span class="tx"><b>11. sınıf: konular, Tak tak çöz, deneme gecesi</b><span>Yıllık plana göre konular; yapamadığın soruda gerçek hoca videosu açılır.</span></span>${I.arrow}</a>
@@ -49,9 +51,9 @@ export function kokpit({ app, crumbs }) {
     </section>
     <section class="card">
       <div class="card-h"><h2>Bugün tekrar et</h2><span class="label">1 · 3 · 7 · 21</span></div>
-      <div class="row"><span class="big num">${due.length}</span><span class="muted">soru</span></div>
-      <div class="stages">${ARAL.map((g, i) => `<div><b>${due.filter(([, v]) => v.asama === i).length}</b><span>${g}. gün</span></div>`).join('')}</div>
-      <div class="due-list">${dueGroups(due).slice(0, 3).map(g => `<a href="#tekrar" style="--acc:${g.ch.renk}"><i class="sw"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(kisa(g.ch))} · ${esc(g.ch.ad)}</span><span class="mono muted">${g.n}</span></a>`).join('')}</div>
+      <div class="row"><span class="big num">${dueN}</span><span class="muted">soru</span></div>
+      <div class="stages">${ARAL.map((g, i) => `<div><b>${due.filter(([, v]) => v.asama === i).length + d11.filter(v => v.asama === i).length}</b><span>${g}. gün</span></div>`).join('')}</div>
+      <div class="due-list">${d11.length ? `<a href="#11/coz/tekrar" style="--acc:var(--text)"><i class="sw"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">11. sınıf · ${esc(dersDokum(d11))}</span><span class="mono muted">${d11.length}</span></a>` : ''}${dueGroups(due).slice(0, 3).map(g => `<a href="#tekrar" style="--acc:${g.ch.renk}"><i class="sw"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(kisa(g.ch))} · ${esc(g.ch.ad)}</span><span class="mono muted">${g.n}</span></a>`).join('')}</div>
     </section>
     <section class="card">
       <div class="card-h"><h2>Çalışma</h2><span class="label">bugün</span></div>
@@ -105,9 +107,10 @@ function radar(ans) {
   for (const [k, a] of Object.entries(ans)) {
     const q = D.q.get(k); if (!q) continue;
     const p = per.get(q.ch.no) || { ch: q.ch, n: 0, bad: 0, s: {} }; p.n++;
-    if (a.r !== 'D') { p.bad++; if (a.sebep) { cnt[a.sebep]++; p.s[a.sebep] = (p.s[a.sebep] || 0) + 1; } else untag++; }
+    if (a.r !== 'D') { p.bad++; if (a.sebep) p.s[a.sebep] = (p.s[a.sebep] || 0) + 1; }
     per.set(q.ch.no, p);
   }
+  for (const y of tumYanlislar()) if (y.acik && (y.kaynak === '11' || D.q.has(y.id))) { if (y.sebep in cnt) cnt[y.sebep]++; else untag++; }
   const total = keys.reduce((s, k) => s + cnt[k], 0);
   const max = Math.max(1, ...keys.map(k => cnt[k]));
   const R = 92, C = 130, ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / keys.length;
@@ -118,7 +121,7 @@ function radar(ans) {
   const labels = keys.map((k, i) => { const [x, y] = pt(i, R + 22); return `<text x="${x}" y="${y - 4}" text-anchor="middle">${SEBEP[k]}</text><text class="v" x="${x}" y="${y + 9}" text-anchor="middle">${cnt[k]}</text>`; }).join('');
   const weak = [...per.values()].filter(p => p.n >= 5 && p.bad).map(p => ({ ...p, score: p.bad / p.n })).sort((a, b) => b.score - a.score).slice(0, 5);
   return `<svg class="radar" viewBox="0 0 260 260" role="img" aria-label="Hata sebebi dağılımı">${rings}${axes}${total ? poly : ''}${labels}</svg>
-    ${!total ? `<p class="muted" style="text-align:center;font-size:13px;margin-top:4px">${untag ? `${untag} yanlış/boş sorunun sebebi etiketlenmemiş. Testlerde yanlışın altındaki <b>Bilgi · Tuzak · Süre-İnat · İşlem</b> etiketleri radarı besler.` : 'Yanlış ve boşlarını etiketledikçe radar şekillenir.'}</p>` : untag ? `<p class="src" style="text-align:center">+${untag} etiketsiz yanlış/boş</p>` : ''}
+    ${!total ? `<p class="muted" style="text-align:center;font-size:13px;margin-top:4px">${untag ? `${untag} yanlış/boş sorunun sebebi etiketlenmemiş. Testlerde yanlışın altındaki <b>${Object.values(SEBEP).join(' · ')}</b> etiketleri radarı besler.` : 'Yanlış ve boşlarını etiketledikçe radar şekillenir.'}</p>` : untag ? `<p class="src" style="text-align:center">+${untag} etiketsiz yanlış/boş</p>` : ''}
     <hr class="sep">
     ${weak.length ? `<div class="weak">${weak.map((p, i) => `<a href="#b${p.ch.no}" style="--acc:${p.ch.renk}"><span class="rk">${i + 1}</span><span class="t"><b>${esc(kisa(p.ch))} · ${esc(p.ch.ad)}</b>
       <span class="stack-bar">${keys.map(k => p.s[k] ? `<i class="c-${k}" style="width:${(100 * p.s[k]) / p.bad}%"></i>` : '').join('')}<i class="c-yok" style="flex:1"></i></span></span><span class="mono muted" style="font-size:12px">%${Math.round(p.score * 100)} hata</span></a>`).join('')}</div>

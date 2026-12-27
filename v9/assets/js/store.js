@@ -7,7 +7,7 @@ const KEY = 'tak.os.v1';
 const OLD_KEY = 'tak.v9.2028';            // eski v9 sayfasının kaydı: silinmez, yalnız okunur
 export const COLS = ['answers', 'review', 'kazanim', 'videos', 'watched', 'notes', 'hints', 'denemeler', 'activity', 'profile'];
 export const ARAL = [1, 3, 7, 21];
-export const SEBEP = { bilgi: 'Bilgi', tuzak: 'Tuzak', sure: 'Süre-İnat', islem: 'İşlem' };
+export const SEBEP = { bilgi: 'Bilgi', tuzak: 'Tuzak', sure: 'Süre-İnat', islem: 'İşlem', yontem: 'Yöntem', okuma: 'Okuma' };   // anahtarlar kayıtlarda durur, değişmez
 
 const listeners = new Set();
 let S = null;

@@ -4,7 +4,8 @@ import { $, $$, esc, I, fmtNet, pct, fmtDate, mdReady, mdToHtml, embedUrl, toast
 import { Store, Local, ARAL } from '../store.js';
 import { loadS11, loadK11 } from '../data.js';
 import { uret } from '../uretec.js';
-import { yanlisIsle, uretecYanlislari } from '../yanlis.js';
+import { yanlisIsle, uretecYanlislari, sebepOku, sebepSec } from '../yanlis.js';
+import { reasonChips } from '../questions.js';
 
 const DERS = { mat: ['Matematik', 'var(--mat)', 'MAT'], fiz: ['Fizik', 'var(--fen)', 'FİZ'], kim: ['Kimya', 'var(--geo)', 'KİM'], bio: ['Biyoloji', 'var(--ts)', 'BİY'],
   tar: ['Tarih', 'var(--ts)', 'TAR'], cog: ['Coğrafya', 'var(--geo)', 'COĞ'], fel: ['Felsefe', 'var(--fen)', 'FEL'], tde: ['Edebiyat', 'var(--mat)', 'EDB'] };
@@ -19,7 +20,7 @@ export function haftaNo(d = new Date()) {
 }
 const key = (s) => '11:' + s;
 const get = (s) => Store.get('hints', key(s));
-const put = (s, v) => Store.put('hints', key(s), v, { silent: true });
+const put = (s, v, silent = true) => Store.put('hints', key(s), v, { silent });
 const allBy = (p) => Store.all('hints').filter(([id]) => id.startsWith('11:' + p));
 
 let S = null, QM = new Map();
@@ -39,7 +40,11 @@ const kStat = (k) => {
 const zayif = (k) => { const s = kStat(k); return s.durum === 'zor' || s.Y > 0 && s.D / (s.done || 1) < 0.7; };
 const dueQ = () => allBy('q:').filter(([, v]) => v.v && v.v <= today0()).map(([id]) => id.slice(5)).filter(id => QM.has(id));
 const dueC = () => allBy('c:').filter(([, v]) => v.v && v.v <= today0()).map(([id]) => id.slice(5));
-export function due11() { return allBy('q:').filter(([, v]) => v.v && v.v <= today0()).length; }
+// Tekrar bekleyen 11 soruları (üst menü, Kokpit ve Tekrar sayfası için). Veri yüklüyse artık var olmayan sorular sayılmaz.
+export const tekrar11 = () => allBy('q:').filter(([id, v]) => v?.v && (!S || QM.has(id.slice(5))))
+  .map(([id, v]) => ({ ders: DERS[id.slice(5).split('-')[0]]?.[0] || 'Diğer', vade: v.v, asama: v.a }));
+export const due11 = () => tekrar11().filter(v => v.vade <= today0());
+export const dersDokum = (l) => Object.entries(l.reduce((o, v) => ({ ...o, [v.ders]: (o[v.ders] || 0) + 1 }), {})).map(([d, n]) => `${d} ${n}`).join(' · ');
 
 export function onbir({ app, crumbs, route }) {
   let off = null, dead = false;
@@ -199,9 +204,10 @@ function seri(box, ids, opt = {}) {
     const p = get('q:' + id) || {}; let a = p.a ?? -1, v = p.v || 0;
     if (r !== 'D') { a = 0; v = addDays(ARAL[0]); }
     else if (v && v <= today0()) { a++; v = a >= ARAL.length ? 0 : addDays(ARAL[a]); }   // vakti gelmeden doğru yapmak tarihi ilerletmez
-    put('q:' + id, { r, s, a, v, t: Date.now(), n: (p.n || 0) + 1 }); opt.onAns?.(); return kap;
+    put('q:' + id, { r, s, a, v, t: Date.now(), n: (p.n || 0) + 1 }, false); opt.onAns?.(); return kap;
   };
   const cozumHtml = (q) => `<div class="on-coz md"><b>Cevap ${q.c}.</b> ${mdi(q.z)}</div>`;
+  const sebepHtml = (id) => `<div class="on-seb" data-sk="${esc(id)}">${reasonChips({ sebep: sebepOku(id) })}</div>`;
   function paint() {
     if (bitti) return son();
     const id = ids[i], { q, k } = QM.get(id), c = cev[id], sure = !!opt.dk, acik = c && !sure;
@@ -210,7 +216,7 @@ function seri(box, ids, opt = {}) {
       ${opt.tekKonu ? '' : `<a class="on-k" href="#11/${k.id}"><i></i>${DERS[k.ders][0]} · ${esc(k.ad)}</a>`}
       <div class="md on-s">${md(q.s)}</div>
       <div class="on-o" role="group" aria-label="Şıklar">${q.o.map((o, n) => { const L = HARF[n]; const cls = acik ? (L === q.c ? 'ok' : L === c.s ? 'no' : 'sol') : c?.s === L ? 'sec' : ''; return `<button type="button" data-o="${L}" class="${cls}" ${acik ? 'disabled' : ''}><b>${L}</b><span class="md">${mdi(o)}</span></button>`; }).join('')}</div>
-      <div class="on-f" aria-live="polite">${acik ? `<div class="on-son ${c.r === 'D' ? 'ok' : c.s ? 'no' : ''}">${c.r === 'D' ? 'Doğru.' : c.s ? 'Yanlış.' : 'Sorun değil, çözümü aşağıda.'}${q.uret ? (c.kap ? '' : '<span>Yanlışlarım listesinde; başka bir gün doğru yapınca çıkar.</span>') : c.r === 'Y' ? '<span>Yarın tekrar karşına çıkacak.</span>' : ''}</div>${cozumHtml(q)}<div class="on-hv" id="hv"></div>` : ''}</div>
+      <div class="on-f" aria-live="polite">${acik ? `<div class="on-son ${c.r === 'D' ? 'ok' : c.s ? 'no' : ''}">${c.r === 'D' ? 'Doğru.' : c.s ? 'Yanlış.' : 'Sorun değil, çözümü aşağıda.'}${q.uret ? (c.kap ? '' : '<span>Yanlışlarım listesinde; başka bir gün doğru yapınca çıkar.</span>') : c.r === 'Y' ? '<span>Yarın tekrar karşına çıkacak.</span>' : ''}</div>${cozumHtml(q)}${c.r === 'Y' ? sebepHtml(id) : ''}<div class="on-hv" id="hv"></div>` : ''}</div>
       <div class="row on-b">${i ? '<button class="btn" type="button" data-git="-1">Geri</button>' : ''}${!acik && !sure ? '<button class="btn" type="button" data-bil>Yapamadım, göster</button>' : ''}<span class="spacer"></span>
         ${acik && c.r === 'D' ? `<button class="btn" type="button" data-hv>Hocadan dinle</button>` : ''}${opt.gen ? '<button class="btn" type="button" data-bitir>Bitir</button>' : ''}${opt.gen || i < ids.length - 1 ? `<button class="btn ${acik || sure ? 'btn-p' : ''}" type="button" data-git="1">${acik || sure ? 'Sonraki' : 'Atla'}</button>` : `<button class="btn btn-p" type="button" data-bitir>Bitir</button>`}</div></div>`;
     if (acik && c.r === 'Y') video(q, k);
@@ -239,12 +245,19 @@ function seri(box, ids, opt = {}) {
     box.innerHTML = `<div class="on-bit"><div class="row" style="align-items:flex-end"><span class="big num">${fmtNet(D - Y / 4)}</span><span class="muted" style="margin-bottom:6px">net / ${ids.length} · ${mmss(Math.round((Date.now() - t0) / 1000))}</span></div>
       <p class="muted" style="margin:8px 0 18px">${D} doğru, ${Y} yanlış, ${B} boş. ${yan.length ? 'Aşağıdakileri şimdi çöz, yarın unutmazsın.' : 'Hepsi doğru, bu konular tamam.'}</p>
       <div class="on-g">${[...g.values()].sort((a, b) => a.D / a.n - b.D / b.n).map(o => `<a href="#11/${o.k.id}" style="--acc:${DERS[o.k.ders][1]}"><i></i><span>${esc(o.k.ad)}</span><b class="mono">${o.D}/${o.n}</b></a>`).join('')}</div>
-      ${opt.dk && yan.length ? `<div class="on-yan">${yan.map(id => { const { q, k } = QM.get(id); return `<details><summary><span class="md">${mdi(q.s.split('\n')[0])}</span></summary><p class="src">Senin cevabın: ${cev[id]?.s || 'boş'}</p>${cozumHtml(q)}<button class="btn btn-s" type="button" data-yv="${esc(id)}">Hocadan dinle</button><div></div></details>`; }).join('')}</div>` : ''}
+      ${opt.dk && yan.length ? `<div class="on-yan">${yan.map(id => { const { q, k } = QM.get(id); return `<details><summary><span class="md">${mdi(q.s.split('\n')[0])}</span></summary><p class="src">Senin cevabın: ${cev[id]?.s || 'boş'}</p>${cozumHtml(q)}${sebepHtml(id)}<button class="btn btn-s" type="button" data-yv="${esc(id)}">Hocadan dinle</button><div></div></details>`; }).join('')}</div>` : ''}
       <div class="row" style="margin-top:20px">${yan.length ? `<button class="btn btn-p" type="button" data-tek>Yapamadıklarımı tekrar çöz (${yan.length})</button>` : ''}<a class="btn" href="#11/coz" data-yeni>Yeni tur</a><a class="btn" href="#11">Konulara dön</a></div></div>`;
     box._yan = yan;
   }
   const click = (e) => {
     const o = e.target.closest('[data-o]'); if (o) return sec(o.dataset.o);
+    const sb = e.target.closest('[data-sebep]');
+    if (sb) {
+      const kutu = sb.closest('[data-sk]'), v = sebepSec(kutu.dataset.sk, sb.dataset.sebep);
+      $$('[data-sebep]', kutu).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.sebep === v)));
+      if (e.detail) sb.blur();   // fareyle seçince Enter yine sonraki soruya geçsin
+      return;
+    }
     if (e.target.closest('[data-bil]')) { const id = ids[i]; cev[id] = { s: null, r: 'Y' }; kaydet(id, 'Y', null); return paint(); }
     if (e.target.closest('[data-hv]')) { const { q, k } = QM.get(ids[i]); e.target.closest('[data-hv]').remove(); return video(q, k); }
     const g = e.target.closest('[data-git]'); if (g) { git(+g.dataset.git); return; }
@@ -274,7 +287,7 @@ const SAYISAL = ['mat', 'fiz', 'kim', 'bio'];
 function coz(app, arg) {
   const h = haftaNo();
   const st = Object.assign({ kapsam: 'simdi', ders: 'say', adet: 20, mod: 'seri' }, Local.get('coz11', {}));
-  if (DERS[arg]) st.ders = arg; if (arg === 'tekrar') st.kapsam = 'tekrar'; if (arg === 'zayif') st.kapsam = 'zayif';
+  if (DERS[arg]) st.ders = arg; if (arg === 'tekrar') Object.assign(st, { kapsam: 'tekrar', ders: 'hepsi', mod: st.mod === 'sinirsiz' ? 'seri' : st.mod }); if (arg === 'zayif') st.kapsam = 'zayif';
   if (arg === 'deneme') Object.assign(st, { kapsam: 'simdi', ders: 'say', adet: 20, mod: 'sure' });
   if (!arg && (st.kapsam === 'tekrar')) st.kapsam = 'simdi';
   const havuz = () => {

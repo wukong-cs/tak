@@ -58,6 +58,7 @@
 .on-son{margin-top:18px;font:400 24px/1.2 var(--serif);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .on-son span{font:500 13px var(--font);color:var(--muted)}
 .on-son.ok{color:var(--ok)}.on-son.no{color:var(--bad)}
+.on-seb{margin-top:14px}
 .on-coz{margin-top:8px;font-size:15px;line-height:1.65}
 .on-hv{margin-top:16px}
 .on-hb{font-weight:700;margin-bottom:10px}

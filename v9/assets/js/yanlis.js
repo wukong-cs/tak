@@ -1,6 +1,7 @@
-// 11. sınıf yanlış deposu. Soru başına bir belge: hints '11:y:<soru>'
+// Yanlış deposu. 11. sınıf: soru başına bir belge, hints '11:y:<soru>'. 9–10: 'answers' içinden yalnız okunur, kopyalanmaz.
+// 11 belgesi:
 // { k: konu, tur: 'yanlis'|'bos' (son hata), ny, nb: toplam yanlış ve boş, s: son işaretlenen şık, t: son hata,
-//   kap?: başka bir gün doğru yapıldığı an, q?: [metin, şıklar, cevap, çözüm] }
+//   sebep?: SEBEP anahtarı, kap?: başka bir gün doğru yapıldığı an, q?: [metin, şıklar, cevap, çözüm] }
 // q yalnız üreteç sorusunda durur; ötekilerin metni sinif11.json'dadır.
 import { Store } from './store.js';
 import { today0 } from './util.js';
@@ -22,9 +23,23 @@ export function yanlisIsle(q, konu, r, s) {
     Store.put('hints', id, { ...p, kap: Date.now() }, { silent: true }); return true;
   }
   const g = q.uret ? p?.q || govde(q) : null;
-  Store.put('hints', id, { k: konu, tur: r === 'B' ? 'bos' : 'yanlis', ny: (p?.ny || 0) + (r === 'Y'), nb: (p?.nb || 0) + (r === 'B'), s: s || null, t: Date.now(), ...(g && { q: g }) }, { silent: true });
+  Store.put('hints', id, { k: konu, tur: r === 'B' ? 'bos' : 'yanlis', ny: (p?.ny || 0) + (r === 'Y'), nb: (p?.nb || 0) + (r === 'B'), s: s || null, t: Date.now(), ...(p?.sebep && { sebep: p.sebep }), ...(g && { q: g }) }, { silent: true });
   return false;
 }
+
+export const sebepOku = (id) => Store.get('hints', ON + id)?.sebep || null;
+// Aynı sebebe ikinci dokunuş seçimi kaldırır. Son durumu döndürür.
+export function sebepSec(id, sebep) {
+  const { sebep: eski, ...p } = Store.get('hints', ON + id) || {}; if (!p.t) return null;
+  const yeni = eski === sebep ? null : sebep;
+  Store.put('hints', ON + id, { ...p, ...(yeni && { sebep: yeni }) }, { silent: true }); return yeni;
+}
+
+// İki kaynağın ortak görünümü: [{ id, kaynak, konu, tur, sebep, t, acik }]
+export const tumYanlislar = () => [
+  ...Store.all('hints').filter(([id, d]) => id.startsWith(ON) && d?.tur).map(([id, d]) => ({ id: id.slice(ON.length), kaynak: '11', konu: d.k, tur: d.tur, sebep: d.sebep || null, t: d.t, acik: !d.kap })),
+  ...Store.all('answers').filter(([, a]) => a?.r === 'Y' || a?.r === 'B').map(([id, a]) => ({ id, kaynak: '9-10', konu: id.split('.')[0], tur: a.r === 'B' ? 'bos' : 'yanlis', sebep: a.sebep || null, t: a.t, acik: true })),
+];
 
 // Saklanan üreteç soruları: [{ q, k: konu kimliği, acik }]
 export const uretecYanlislari = () => Store.all('hints').filter(([id, d]) => id.startsWith(ON) && d?.q?.[1]?.length === 5)

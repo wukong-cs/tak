@@ -30,7 +30,7 @@ function prevFb(k, a, rv, s) {
     <span class="spacer"></span><button class="btn btn-ghost btn-s" data-act="again" type="button">Yeniden çöz</button></div>
     ${a.r !== 'D' ? reasonChips(a) + reveal(s) : ''}${hintSlot(k)}`;
 }
-const reasonChips = (a) => `<div class="chips"><span class="src">Hata sebebi:</span>${Object.entries(SEBEP).map(([key, lab]) =>
+export const reasonChips = (a) => `<div class="chips"><span class="src">Hata sebebi:</span>${Object.entries(SEBEP).map(([key, lab]) =>
   `<button class="chip c-${key}" data-sebep="${key}" type="button" aria-pressed="${a.sebep === key}">${lab}</button>`).join('')}</div>`;
 const reveal = (s) => `<div class="spoiler" data-sp><div class="sp-body"><b>Cevap ${esc(s.cevap)}</b>${s.cozum ? ` · kaynak: ${esc(s.cozum)}` : ''}</div><button class="sp-cover" type="button" data-act="open">Cevabı göster</button></div>`;
 
@@ -54,7 +54,7 @@ export function bindQuestions(root, onChange) {
       if (h === 'bos') {
         Store.answer(k, { r: 'B', secim: null });
         $$('.opt', q).forEach(b => (b.disabled = true)); opt.classList.add('sel'); q.dataset.r = 'B';
-        fb.innerHTML = `<div class="line"><span class="bs">Boş bırakıldı.</span><span class="src">Tekrar listesine eklendi (yarın).</span></div>${reasonChips({})}${reveal(s)}${hintSlot(k)}`;
+        fb.innerHTML = `<div class="line"><span class="bs">Boş bırakıldı.</span><span class="src">Tekrar listesine eklendi (yarın).</span></div>${reasonChips(Store.get('answers', k))}${reveal(s)}${hintSlot(k)}`;
       } else if (h === s.cevap) {
         $$('.opt', q).forEach(b => (b.disabled = true)); opt.classList.add('ok');
         if (first) { Store.answer(k, { r: 'D', secim: h }); q.dataset.r = 'D'; }
@@ -63,7 +63,7 @@ export function bindQuestions(root, onChange) {
         opt.classList.add('no'); opt.disabled = true;
         if (first) {
           Store.answer(k, { r: 'Y', secim: h }); q.dataset.r = 'Y';
-          fb.innerHTML = `<div class="line"><span class="no">Olmadı.</span><span class="src">Tekrar listene eklendi (yarın). İstersen yeniden dene.</span></div>${reasonChips({})}${reveal(s)}${hintSlot(k)}`;
+          fb.innerHTML = `<div class="line"><span class="no">Olmadı.</span><span class="src">Tekrar listene eklendi (yarın). İstersen yeniden dene.</span></div>${reasonChips(Store.get('answers', k))}${reveal(s)}${hintSlot(k)}`;
         }
       }
       onChange?.(k);

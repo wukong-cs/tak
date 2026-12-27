@@ -11,7 +11,7 @@ import { tekrar } from './views/tekrar.js';
 import { denemeler } from './views/denemeler.js';
 import { ayarlar } from './views/ayarlar.js';
 import { asistan } from './views/asistan.js';
-import { onbir } from './views/onbir.js';
+import { onbir, due11 } from './views/onbir.js';
 
 const NAV = [
   ['kokpit', 'Kokpit'], ['onbir', '11. Sınıf'], ['asistan', 'Asistan'], ['dersler', '9–10 Kitap'], ['tekrar', 'Tekrar'], ['denemeler', 'Denemeler'], ['ayarlar', 'Ayarlar'],
@@ -34,7 +34,7 @@ export function parseRoute(hash = location.hash) {
 }
 
 function navHtml(cur, mobile) {
-  const due = Store.due().length;
+  const due = Store.due().length + due11().length;
   return NAV.map(([k, lab]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ''}>${I[k]}<span>${lab}</span>${k === 'tekrar' && due ? `<b class="badge">${due > 99 ? '99+' : due}</b>${mobile ? '' : '<i class="dotbadge"></i>'}` : ''}</a>`).join('');
 }
 function paintNav(cur) { $('#nav').innerHTML = navHtml(cur, false); $('#tabbar').innerHTML = navHtml(cur, true); }
@@ -101,9 +101,9 @@ async function boot() {
   window.TAK = { D, Store, Cloud, parseRoute, validKey };   // hata ayıklama ve QR doğrulama testi için
   render();
   addEventListener('hashchange', render);
-  Store.on((col) => {
+  Store.on((col, id) => {
     if (col === '*') render();                               // bulut/yedekten gelen toplu değişiklik
-    else if (col === 'review') paintNav(parseRoute().nav);
+    else if (col === 'review' || (col === 'hints' && id?.startsWith('11:q:'))) paintNav(parseRoute().nav);
   });
   Cloud.init();
 }

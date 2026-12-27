@@ -1,6 +1,7 @@
 // Ana kokpit: hedef net, bugünkü tekrar, ilerleme, ısı haritası, zayıf konu radarı
 import { esc, fmtNet, pct, dayKey, today0, DAY, I, fmtDate } from '../util.js';
-import { Store, SEBEP, ARAL } from '../store.js';
+import { Store, SEBEP } from '../store.js';
+import { ARAL } from '../tekrar-plan.js';
 import { D, denemeNet, grupKisa } from '../data.js';
 import { tumYanlislar } from '../yanlis.js';
 import { due11, dersDokum } from './onbir.js';
@@ -50,9 +51,9 @@ export function kokpit({ app, crumbs }) {
       ${tyt.length > 1 ? spark(tyt.slice(-12).map(d => d.net), hedef) : `<p class="muted" style="font-size:var(--y2)">${last ? 'İkinci denemeden sonra burada trend çizgisi belirir.' : '<a href="#denemeler">Denemelerim</a> sekmesinden ilk TYT denemeni ekle; net ve hedef açığı burada izlenir.'}</p>`}
     </section>
     <section class="card">
-      <div class="card-h"><h2>Bugün tekrar et</h2><span class="label">1 · 3 · 7 · 21</span></div>
+      <div class="card-h"><h2>Bugün tekrar et</h2></div>
       <div class="row"><span class="big num">${dueN}</span><span class="muted">soru</span></div>
-      <div class="stages">${ARAL.map((g, i) => `<div><b>${due.filter(([, v]) => v.asama === i).length + d11.filter(v => v.asama === i).length}</b><span>${g}. gün</span></div>`).join('')}</div>
+      <div class="stages">${ARAL.map((g, i) => `<div><b>${due.filter(([, v]) => v.asama === i).length + d11.filter(v => v.asama === i).length}</b><span>${['1–2', '3–6', '7–20', '21+'][i]} gün</span></div>`).join('')}</div>
       <div class="due-list">${d11.length ? `<a href="#11/coz/tekrar" style="--acc:var(--text)"><i class="sw"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">11. sınıf · ${esc(dersDokum(d11))}</span><span class="mono muted">${d11.length}</span></a>` : ''}${dueGroups(due).slice(0, 3).map(g => `<a href="#tekrar" style="--acc:${g.ch.renk}"><i class="sw"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(kisa(g.ch))} · ${esc(g.ch.ad)}</span><span class="mono muted">${g.n}</span></a>`).join('')}</div>
     </section>
     <section class="card">

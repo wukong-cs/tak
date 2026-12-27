@@ -4,6 +4,7 @@ import { $, $$, esc, I } from './util.js';
 import { Store } from './store.js';
 import { Cloud } from './cloud.js';
 import { D, loadCore, validKey } from './data.js';
+import { hazirla } from './tekrar-plan.js';
 import { kokpit } from './views/kokpit.js';
 import { dersler } from './views/dersler.js';
 import { bolum } from './views/bolum.js';
@@ -94,7 +95,7 @@ async function boot() {
     $('#railToggle').setAttribute('aria-label', on ? 'Menüyü genişlet' : 'Menüyü daralt');
   };
   Cloud.on(paintSync); paintSync('off');
-  try { await loadCore(); }
+  try { await Promise.all([loadCore(), hazirla()]); }
   catch (e) {
     $('#app').innerHTML = `<div class="card empty"><h3>Veri yüklenemedi</h3><p>İnternet bağlantını kontrol edip sayfayı yenile.</p></div>`;
     return;

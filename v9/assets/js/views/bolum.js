@@ -49,7 +49,7 @@ function testTab(el, ch, test) {
   el.innerHTML = `<nav class="test-pills" aria-label="Testler">${pills}</nav>
     <div class="test-sum" id="tsum">${sum(ch, test, rows, meta)}</div>
     <section class="card"><div class="qs" data-test="${test}">${rows.map(s => qRow(qKey(ch.no, s.id), 'test')).join('')}</div></section>
-    <p class="src" style="margin-top:12px">Soruyu kitapta çöz, şıkkını burada işaretle. Yanlış ve boşlar 1 → 3 → 7 → 21 gün aralıklarla Tekrar sekmesine düşer.</p>`;
+    <p class="src" style="margin-top:12px">Soruyu kitapta çöz, şıkkını burada işaretle. Yanlış ve boşlar ertesi gün Tekrar sekmesine düşer, bildikçe araları açılır.</p>`;
   bindQuestions($('.qs', el), () => {
     $('#tsum', el).innerHTML = sum(ch, test, rows, meta);
     $('#chstats').innerHTML = heroStats(ch);

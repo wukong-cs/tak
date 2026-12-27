@@ -1,6 +1,6 @@
-// Bugünkü tekrar kuyruğu (1–3–7–21)
+// Bugünkü tekrar kuyruğu
 import { esc, relDays, I } from '../util.js';
-import { Store, ARAL } from '../store.js';
+import { Store } from '../store.js';
 import { D, grupKisa } from '../data.js';
 import { qRow, bindQuestions } from '../questions.js';
 import { tekrar11, due11, dersDokum } from './onbir.js';
@@ -16,8 +16,8 @@ export function tekrar({ app, crumbs }) {
   for (const [k] of due) { const { ch } = D.q.get(k); const g = groups.get(ch.no) || { ch, ks: [] }; g.ks.push(k); groups.set(ch.no, g); }
 
   app.innerHTML = `
-  <div class="page-head"><div><div class="kicker">Aralıklı tekrar · ${ARAL.join(' → ')} gün</div><h1>Bugünkü tekrar${n ? ` · ${n} soru` : ''}</h1>
-    <p>Kitap sorusunu kitapta bul, 11. sınıf sorusunu sitede çöz. İlk denemede doğruysa bir sonraki aralığa geçer; yanlışsa 1. güne döner. Dördüncü doğru tekrarda listeden çıkar.</p></div>
+  <div class="page-head"><div><div class="kicker">Aralıklı tekrar</div><h1>Bugünkü tekrar${n ? ` · ${n} soru` : ''}</h1>
+    <p>Kitap sorusunu kitapta bul, 11. sınıf sorusunu sitede çöz. İlk denemede doğruysa bir dahaki gelişi uzar, yanlışsa yarın yeniden gelir. YKS’ye kadar unutmayacağın soru listeden çıkar.</p></div>
     <div class="row"><span class="tag">bekleyen ${all.length}</span>${next ? `<span class="tag">sıradaki ${relDays(next.vade)}</span>` : ''}</div></div>
   ${d11.length ? `<section class="card" data-t11><div class="card-h"><h2>11. sınıf</h2><span class="tag">${d11.length} soru</span></div>
       <div class="row"><span class="muted">${esc(dersDokum(d11))}</span><span class="spacer"></span><a class="btn btn-p" href="#11/coz/tekrar">Çözmeye başla${I.arrow}</a></div></section>` : ''}

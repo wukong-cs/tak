@@ -1,12 +1,12 @@
 // StorageAdapter — katman 1: offline-first localStorage (her zaman), katman 2: bulut (cloud.js bağlanınca).
 // Her koleksiyon { id: { d: veri, u: değişiklik zamanı ms, x?: 1 silindi } } biçiminde tutulur;
 // cihazlar arası birleştirme belge başına "son yazan kazanır" (u) ile yapılır.
-import { dayKey, today0, addDays } from './util.js';
+import { dayKey, today0 } from './util.js';
+import { ilerlet, vakti } from './tekrar-plan.js';
 
 const KEY = 'tak.os.v1';
 const OLD_KEY = 'tak.v9.2028';            // eski v9 sayfasının kaydı: silinmez, yalnız okunur
 export const COLS = ['answers', 'review', 'kazanim', 'videos', 'watched', 'notes', 'hints', 'denemeler', 'activity', 'profile'];
-export const ARAL = [1, 3, 7, 21];
 export const SEBEP = { bilgi: 'Bilgi', tuzak: 'Tuzak', sure: 'Süre-İnat', islem: 'İşlem', yontem: 'Yöntem', okuma: 'Okuma' };   // anahtarlar kayıtlarda durur, değişmez
 
 const listeners = new Set();
@@ -80,11 +80,24 @@ export const Store = {
     return o;
   },
 
-  // ── soru cevapları ve 1–3–7–21 tekrar ──
+  // ── soru cevapları ve tekrar (tarih hesabı tekrar-plan.js'te) ──
+  sinav() { return this.get('profile', 'asistan')?.sinav; },
+  // review belgesi { asama, vade, f } ↔ plan kaydı { a, v, f }. t yoksa soru ilk kez listeye girer.
+  planla(k, t, not) {
+    const y = ilerlet(t ? { a: t.asama, v: t.vade, f: t.f } : {}, not, this.sinav());
+    const { ogrenildi, ...a } = this.get('answers', k) || {};
+    if (y.bitti) { this.del('review', k); this.put('answers', k, { ...a, r: 'D', ogrenildi: Date.now(), t: Date.now() }); }
+    else {
+      const { f, ...d } = t || { ek: Date.now() };
+      this.put('review', k, { ...d, asama: y.a, vade: y.v, ...(y.f && { f: y.f }) });
+      if (ogrenildi) this.put('answers', k, a);
+    }
+    return y;
+  },
   answer(k, rec) {              // rec: {r:'D'|'Y'|'B', secim, sebep}
     const prev = this.get('answers', k) || {};
     this.put('answers', k, { ...prev, ...rec, t: Date.now() });
-    if (rec.r === 'Y' || rec.r === 'B') this.put('review', k, { asama: 0, vade: addDays(ARAL[0]), ek: Date.now() });
+    if (rec.r === 'Y' || rec.r === 'B') this.planla(k, this.get('review', k), 'yanlis');
     this.bump();
   },
   setReason(k, sebep) {
@@ -93,14 +106,10 @@ export const Store = {
   },
   reviewResult(k, firstTry) {
     const t = this.get('review', k); if (!t) return null;
-    if (firstTry) {
-      const asama = t.asama + 1;
-      if (asama >= ARAL.length) { this.del('review', k); this.put('answers', k, { ...(this.get('answers', k) || {}), r: 'D', ogrenildi: Date.now(), t: Date.now() }); this.bump(); return { done: true }; }
-      this.put('review', k, { ...t, asama, vade: addDays(ARAL[asama]) }); this.bump(); return { asama };
-    }
-    this.put('review', k, { ...t, asama: 0, vade: addDays(ARAL[0]) }); this.bump(); return { asama: 0 };
+    const y = this.planla(k, t, firstTry ? 'normal' : 'yanlis'); this.bump();
+    return { ...y, once: t };
   },
-  due() { const t = today0(); return this.all('review').filter(([, v]) => v.vade <= t).sort((a, b) => a[1].vade - b[1].vade); },
+  due() { return this.all('review').filter(([, v]) => vakti(v.vade)).sort((a, b) => a[1].vade - b[1].vade); },
 
   // ── yedek ──
   exportJson() {

@@ -1,6 +1,6 @@
 // Soru satırı: A–E işaretleme (cevap anahtarıyla D/Y), Boş, hata sebebi, spoiler korumalı ilk hamle, tekrar modu
 import { esc, $, $$, relDays, mdToHtml, mdReady } from './util.js';
-import { Store, SEBEP, ARAL } from './store.js';
+import { Store, SEBEP } from './store.js';
 import { D, qKey, grupKisa } from './data.js';
 
 const LET = ['A', 'B', 'C', 'D', 'E'];
@@ -15,7 +15,7 @@ export function qRow(k, mode = 'test') {
     <div class="qid"><b>${esc(s.id)}</b><span class="star" title="Zorluk ${esc(s.kural)}">${'★'.repeat(Math.round(stars))}<span class="dim">${'★'.repeat(Math.max(0, 5 - Math.round(stars)))}</span></span>
       ${s.tip && !/^Test/.test(s.tip) ? `<span class="twin">${esc(s.tip)}</span>` : ''}</div>
     <div class="qb">
-      ${mode === 'tekrar' ? `<div class="src" style="margin-bottom:8px">${esc(grupKisa[ch.grup] || ch.dersObj.kisa)} ${esc(ch.sira)} · ${esc(ch.ad || ch.baslik)} · Test ${String(s.test).padStart(2, '0')} · aşama ${rv ? rv.asama + 1 : 1}/4</div>` : ''}
+      ${mode === 'tekrar' ? `<div class="src" style="margin-bottom:8px">${esc(grupKisa[ch.grup] || ch.dersObj.kisa)} ${esc(ch.sira)} · ${esc(ch.ad || ch.baslik)} · Test ${String(s.test).padStart(2, '0')} · ${(rv?.f?.[3] ?? (rv?.asama || 0) + 1)}. tekrar</div>` : ''}
       <div class="opts" role="group" aria-label="${esc(s.id)} cevabı">
         ${LET.map(L => `<button class="opt${showPrev && a.secim === L ? (a.r === 'D' ? ' ok' : ' no') : ''}" data-h="${L}" type="button" ${showPrev ? 'disabled' : ''}>${L}</button>`).join('')}
         <button class="opt bos${showPrev && a.r === 'B' ? ' sel' : ''}" data-h="bos" type="button" ${showPrev ? 'disabled' : ''}>Boş</button>
@@ -40,6 +40,19 @@ function hintSlot(k) {
   return `<div class="hint-row"><button class="btn btn-ghost btn-s" data-act="hint" type="button">+ İlk hamle ipucu yaz</button></div>`;
 }
 
+// "Zorlandım": doğru cevap kendiliğinden Normal sayılır; bu düğme aynı tekrarı Zor olarak yeniden hesaplar, ikinci dokunuş geri alır.
+const ZOR = new Map();                              // soru → { once: cevaptan önceki review belgesi, secili }
+export const zorHtml = (secili, yazi, oznitelik) => `<div class="zor-satir"><button class="btn btn-s" type="button" ${oznitelik} aria-pressed="${!!secili}">Zorlandım</button><span class="src">${yazi}</span></div>`;
+export const planYazi = (y) => (y.bitti ? 'YKS’ye kadar yeniden gelmesi gerekmiyor.' : `Sıradaki tekrar ${relDays(y.v)}.`);
+const zorSatiri = (k, y) => zorHtml(ZOR.get(k).secili, y ? planYazi(y) : 'Basarsan tekrar listene girer.', 'data-act="zor"');
+function zorDokun(q, k) {
+  const z = ZOR.get(k); let y = null; z.secili = !z.secili;
+  if (z.secili) y = Store.planla(k, z.once, 'zor');
+  else if (z.once) y = Store.planla(k, z.once, 'normal');
+  else Store.del('review', k);
+  $('.zor-satir', q).outerHTML = zorSatiri(k, y);
+}
+
 export function bindQuestions(root, onChange) {
   root.addEventListener('click', async (e) => {
     const q = e.target.closest('.q'); if (!q || !root.contains(q)) return;
@@ -57,8 +70,12 @@ export function bindQuestions(root, onChange) {
         fb.innerHTML = `<div class="line"><span class="bs">Boş bırakıldı.</span><span class="src">Tekrar listesine eklendi (yarın).</span></div>${reasonChips(Store.get('answers', k))}${reveal(s)}${hintSlot(k)}`;
       } else if (h === s.cevap) {
         $$('.opt', q).forEach(b => (b.disabled = true)); opt.classList.add('ok');
-        if (first) { Store.answer(k, { r: 'D', secim: h }); q.dataset.r = 'D'; }
-        fb.innerHTML = `<div class="line"><span class="ok">Doğru.</span><span class="src">${first ? '' : 'İlk denemede bulamadığın için tekrar listende kalıyor. '}${s.cozum ? esc(s.cozum) : ''}</span></div>${first ? '' : reasonChips(Store.get('answers', k) || {})}${hintSlot(k)}`;
+        let zor = '';
+        if (first) {
+          Store.answer(k, { r: 'D', secim: h }); q.dataset.r = 'D';
+          if (!Store.get('review', k)) { ZOR.set(k, { once: null }); zor = zorSatiri(k, null); }
+        }
+        fb.innerHTML = `<div class="line"><span class="ok">Doğru.</span><span class="src">${first ? '' : 'İlk denemede bulamadığın için tekrar listende kalıyor. '}${s.cozum ? esc(s.cozum) : ''}</span></div>${first ? zor : reasonChips(Store.get('answers', k) || {})}${hintSlot(k)}`;
       } else {
         opt.classList.add('no'); opt.disabled = true;
         if (first) {
@@ -77,7 +94,8 @@ export function bindQuestions(root, onChange) {
       onChange?.(k); return;
     }
     const act = e.target.closest('[data-act]')?.dataset.act;
-    if (act === 'open') {
+    if (act === 'zor') { zorDokun(q, k); if (!e.detail) $('[data-act="zor"]', q)?.focus(); onChange?.(k); }
+    else if (act === 'open') {
       const sp = e.target.closest('[data-sp]'); sp.classList.add('open');
       const md = $('[data-md]', sp);
       if (md) { await mdReady(); md.innerHTML = mdToHtml(md.dataset.md); md.removeAttribute('data-md'); }
@@ -104,13 +122,14 @@ function reviewClick(q, k, s, h, first, fb, onChange) {
   const opt = $(`.opt[data-h="${h}"]`, q);
   if (h === s.cevap) {
     $$('.opt', q).forEach(b => (b.disabled = true)); opt.classList.add('ok');
-    const r = Store.reviewResult(k, first);
-    const msg = r?.done ? 'Dört tekrarı da tamamladın; soru listeden çıktı.' : first ? `Sıradaki tekrar ${ARAL[r.asama]} gün sonra.` : 'İlk denemede olmadığı için 1. aşamaya döndü (yarın).';
-    fb.innerHTML = `<div class="line"><span class="ok">Doğru.</span><span class="src">${msg}</span></div>`;
+    // İlk denemesi yanlışsa kayıt o anda yarına yazıldı; ikinci denemede doğru bulmak tarihi değiştirmez
+    let alt = '<span class="src">İlk denemede olmadığı için yarın yeniden gelecek.</span>', zor = '';
+    if (first) { const y = Store.reviewResult(k, true); alt = ''; ZOR.set(k, { once: y.once }); zor = zorSatiri(k, y); }
+    fb.innerHTML = `<div class="line"><span class="ok">Doğru.</span>${alt}</div>${zor}`;
   } else {
     opt.classList.add('no'); opt.disabled = true;
     if (h === 'bos') $$('.opt', q).forEach(b => (b.disabled = true));
-    if (first) { Store.reviewResult(k, false); fb.innerHTML = `<div class="line"><span class="no">${h === 'bos' ? 'Boş.' : 'Olmadı.'}</span><span class="src">1. aşamaya döndü; yarın yeniden gelecek.</span></div>${reveal(s)}`; }
+    if (first) { Store.reviewResult(k, false); fb.innerHTML = `<div class="line"><span class="no">${h === 'bos' ? 'Boş.' : 'Olmadı.'}</span><span class="src">Yarın yeniden gelecek.</span></div>${reveal(s)}`; }
   }
   onChange?.(k);
 }

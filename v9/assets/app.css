@@ -146,6 +146,8 @@ main{width:100%;max-width:1200px;margin:0 auto;padding:34px 32px 72px;outline:no
 .btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .btn-p{background:var(--text);color:var(--bg);border-color:var(--text)}
 .btn-p:hover{background:color-mix(in srgb,var(--text) 86%,var(--bg));border-color:var(--text)}
+.btn[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.zor-satir{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.fb .zor-satir{margin-top:0}
 .btn-ghost{background:none;border-color:transparent;color:var(--muted)}
 .btn-ghost:hover{color:var(--text);background:var(--raise);border-color:transparent}
 .btn-danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent);background:none}

@@ -1,11 +1,12 @@
 // 11. sınıf merkezi: konu sayfaları, "Tak tak çöz", deneme gecesi, son bakış, resmî program.
 // Kayıtlar 'hints' koleksiyonunda '11:' önekiyle tutulur (bulut şeması değişmez, 9–10 sayaçlarına karışmaz).
-import { $, $$, esc, I, fmtNet, pct, fmtDate, mdReady, mdToHtml, embedUrl, toast, kaydir, today0, addDays, DAY } from '../util.js';
-import { Store, Local, ARAL } from '../store.js';
+import { $, $$, esc, I, fmtNet, pct, fmtDate, mdReady, mdToHtml, embedUrl, toast, kaydir, DAY } from '../util.js';
+import { Store, Local } from '../store.js';
+import { ilerlet, vakti } from '../tekrar-plan.js';
 import { loadS11, loadK11 } from '../data.js';
 import { uret, ikiziVar } from '../uretec.js';
 import { yanlisIsle, uretecYanlislari, tumYanlislar, sebepOku, sebepSec } from '../yanlis.js';
-import { reasonChips } from '../questions.js';
+import { reasonChips, zorHtml, planYazi } from '../questions.js';
 
 const DERS = { mat: ['Matematik', 'var(--mat)', 'MAT'], fiz: ['Fizik', 'var(--fen)', 'FİZ'], kim: ['Kimya', 'var(--fen)', 'KİM'], bio: ['Biyoloji', 'var(--fen)', 'BİY'],
   tar: ['Tarih', 'var(--ts)', 'TAR'], cog: ['Coğrafya', 'var(--ts)', 'COĞ'], fel: ['Felsefe', 'var(--ts)', 'FEL'], tde: ['Edebiyat', 'var(--ts)', 'EDB'] };
@@ -65,12 +66,12 @@ const kStat = (k) => {
   return { n: k.soru.length, D, Y, done: D + Y, durum: get('t:' + k.id)?.d || '' };
 };
 const zayif = (k) => { const s = kStat(k); return s.durum === 'zor' || s.Y > 0 && s.D / (s.done || 1) < 0.7; };
-const dueQ = () => allBy('q:').filter(([, v]) => v.v && v.v <= today0()).map(([id]) => id.slice(5)).filter(id => QM.has(id));
-const dueC = () => allBy('c:').filter(([, v]) => v.v && v.v <= today0()).map(([id]) => id.slice(5));
+const dueQ = () => allBy('q:').filter(([, v]) => vakti(v.v)).map(([id]) => id.slice(5)).filter(id => QM.has(id));
+const dueC = () => allBy('c:').filter(([, v]) => vakti(v.v)).map(([id]) => id.slice(5));
 // Tekrar bekleyen 11 soruları (üst menü, Kokpit ve Tekrar sayfası için). Veri yüklüyse artık var olmayan sorular sayılmaz.
 export const tekrar11 = () => allBy('q:').filter(([id, v]) => v?.v && (!S || QM.has(id.slice(5))))
   .map(([id, v]) => ({ ders: DERS[id.slice(5).split('-')[0]]?.[0] || 'Diğer', vade: v.v, asama: v.a }));
-export const due11 = () => tekrar11().filter(v => v.vade <= today0());
+export const due11 = () => tekrar11().filter(v => vakti(v.vade));
 export const dersDokum = (l) => Object.entries(l.reduce((o, v) => ({ ...o, [v.ders]: (o[v.ders] || 0) + 1 }), {})).map(([d, n]) => `${d} ${n}`).join(' · ');
 
 export function onbir({ app, crumbs, route }) {
@@ -108,7 +109,7 @@ function hub(app) {
     <p>Bugüne kadar işlenen <b>${kap.length} konu</b> hazır: kısa özet, formül, tuzak, kart, soru ve gerçek hoca videosu.</p>
     <div class="row"><a class="btn btn-p" href="#11/coz">Tak tak çöz${I.arrow}</a><a class="btn" href="#11/deneme">Deneme gecesi</a><a class="btn" href="#11/sonbakis">Son bakış</a></div></div>
     <div class="count"><span class="big num">${tot.D}</span><span class="label">doğru / ${tot.n} soru</span><small>${tot.D + tot.Y ? `isabet %${pct(tot.D, tot.D + tot.Y)}` : 'henüz başlamadın'}</small></div></header>
-  ${dq || dc ? `<a class="today-strip" href="#11/coz/tekrar">${I.tekrar}<span class="tx"><b>Bugün 11. sınıftan ${dq} soru${dc ? ` ve ${dc} kart` : ''} tekrar bekliyor</b><span>Yapamadıkların 1, 3, 7 ve 21 gün sonra yeniden gelir.</span></span>${I.arrow}</a>` : ''}
+  ${dq || dc ? `<a class="today-strip" href="#11/coz/tekrar">${I.tekrar}<span class="tx"><b>Bugün 11. sınıftan ${dq} soru${dc ? ` ve ${dc} kart` : ''} tekrar bekliyor</b><span>Yapamadıkların, unutmaya yakın olduğun gün yeniden gelir.</span></span>${I.arrow}</a>` : ''}
   ${beceriHtml()}
   ${grup.map(([d, l]) => `<section class="on-ders" style="--acc:${DERS[d][1]}"><div class="on-dh"><h2>${DERS[d][0]}</h2><a class="btn btn-s" href="#11/coz/${d}">${DERS[d][0]} çöz</a></div>
     <div class="on-list">${l.map(k => { const s = kStat(k), z = zaman(k, h); return `<a class="on-row z-${z}" href="#11/${k.id}"><span class="on-h mono">${k.hafta[0] === k.hafta[1] ? k.hafta[0] : k.hafta.join('–')}. hf</span>
@@ -233,17 +234,25 @@ function seri(box, ids, opt = {}) {
   let i = 0; const cev = {}, ikizler = new Set(); let iv = null, kalan = opt.dk ? opt.dk * 60 : 0; const t0 = Date.now(); let bitti = false;
   const yeniU = () => { const u = uret(opt.gen); QM.set(u.q.id, { q: u.q, k: S.konular.find(x => x.id === u.k) }); return u.q.id; };
   if (opt.gen) ids = [yeniU()];
+  const planYaz = (id, d, y) => put('q:' + id, { ...d, a: y.a, v: y.v, ...(y.f && { f: y.f }) }, false);
   const kaydet = (id, r, s) => {
     const { q, k } = QM.get(id); if (r === 'Y' && !s) r = 'B';
     const kap = yanlisIsle(q, k.id, r, s);
     if (s || !opt.dk) Store.bump();   // süreli denemenin boşu çözülmüş soru sayılmaz
-    if (q.uret) return kap;
-    const p = get('q:' + id) || {}; let a = p.a ?? -1, v = p.v || 0;
-    if (r !== 'D') { a = 0; v = addDays(ARAL[0]); }
-    else if (v && v <= today0()) { a++; v = a >= ARAL.length ? 0 : addDays(ARAL[a]); }   // vakti gelmeden doğru yapmak tarihi ilerletmez
-    put('q:' + id, { r, s, a, v, t: Date.now(), n: (p.n || 0) + 1 }, false); opt.onAns?.(); return kap;
+    if (q.uret) return { kap };
+    const p = get('q:' + id) || {}, sira = vakti(p.v);
+    // Vakti gelmeden doğru yapmak tarihi ilerletmez; ilk seferde doğru yapılan soru listeye girmez
+    const y = r !== 'D' ? ilerlet(p, 'yanlis', Store.sinav()) : sira ? ilerlet(p, 'normal', Store.sinav()) : { a: p.a ?? -1, v: p.v || 0, f: p.f };
+    planYaz(id, { r, s, t: Date.now(), n: (p.n || 0) + 1 }, y); opt.onAns?.();
+    return { kap, zor: r === 'D' && !opt.dk && (sira || !p.v) ? { once: p, sira, y: sira ? y : null } : null };
   };
   const cozumHtml = (q) => `<div class="on-coz md"><b>Cevap ${q.c}.</b> ${mdi(q.z)}</div>`;
+  // "Zorlandım": cevaptan önceki kayıttan yeniden hesaplanır, ikinci dokunuş geri alır
+  function zorla(id) {
+    const z = cev[id].zor, { f, ...q } = get('q:' + id), p = z.once; z.secili = !z.secili;
+    z.y = z.secili ? ilerlet(p, 'zor', Store.sinav()) : z.sira ? ilerlet(p, 'normal', Store.sinav()) : null;
+    planYaz(id, q, z.y || { a: p.a ?? -1, v: p.v || 0, f: p.f }); paint();
+  }
   // İkiz: yanlış ya da boş sorudan hemen sonra aynı beceriden taze soru. Üreteci olmayan beceride düğme yok.
   const ikizHtml = (q) => (ikiziVar(q.b) ? `<div class="on-iz"><button class="btn" type="button" data-ikiz="${esc(q.id)}">${opt.mini ? 'Bir ikiz daha' : 'İkizini çöz'}</button><span class="src">Aynı beceri, yeni soru</span></div>` : '');
   function ikizAc(id) {
@@ -260,7 +269,7 @@ function seri(box, ids, opt = {}) {
       ${ikizler.has(id) || opt.mini ? '<span class="tag tag-acc on-it">İkiz soru</span>' : ''}
       <div class="md on-s">${md(q.s)}</div>
       <div class="on-o" role="group" aria-label="Şıklar">${q.o.map((o, n) => { const L = HARF[n]; const cls = acik ? (L === q.c ? 'ok' : L === c.s ? 'no' : 'sol') : c?.s === L ? 'sec' : ''; return `<button type="button" data-o="${L}" class="${cls}" ${acik ? 'disabled' : ''}><b>${L}</b><span class="md">${mdi(o)}</span></button>`; }).join('')}</div>
-      <div class="on-f" aria-live="polite">${acik ? `<div class="on-son ${c.r === 'D' ? 'ok' : c.s ? 'no' : ''}">${c.r === 'D' ? 'Doğru.' : c.s ? 'Yanlış.' : 'Sorun değil, çözümü aşağıda.'}${q.uret ? (c.kap ? '' : '<span>Yanlışlarım listesinde; başka bir gün doğru yapınca çıkar.</span>') : c.r === 'Y' ? '<span>Yarın tekrar karşına çıkacak.</span>' : ''}</div>${cozumHtml(q)}${c.r === 'Y' ? sebepHtml(id) + ikizHtml(q) : ''}<div class="on-hv" id="hv"></div>` : ''}</div>
+      <div class="on-f" aria-live="polite">${acik ? `<div class="on-son ${c.r === 'D' ? 'ok' : c.s ? 'no' : ''}">${c.r === 'D' ? 'Doğru.' : c.s ? 'Yanlış.' : 'Sorun değil, çözümü aşağıda.'}${q.uret ? (c.kap ? '' : '<span>Yanlışlarım listesinde; başka bir gün doğru yapınca çıkar.</span>') : c.r === 'Y' ? '<span>Yarın tekrar karşına çıkacak.</span>' : ''}</div>${cozumHtml(q)}${c.r === 'Y' ? sebepHtml(id) + ikizHtml(q) : c.zor ? zorHtml(c.zor.secili, c.zor.y ? planYazi(c.zor.y) : 'Basarsan tekrar listene girer.', 'data-zor') : ''}<div class="on-hv" id="hv"></div>` : ''}</div>
       <div class="row on-b">${i ? '<button class="btn" type="button" data-git="-1">Geri</button>' : ''}${!acik && !sure ? '<button class="btn" type="button" data-bil>Yapamadım, göster</button>' : ''}<span class="spacer"></span>
         ${acik && c.r === 'D' ? `<button class="btn" type="button" data-hv>Hocadan dinle</button>` : ''}${opt.gen ? '<button class="btn" type="button" data-bitir>Bitir</button>' : ''}${opt.gen || i < ids.length - 1 ? `<button class="btn ${acik || sure ? 'btn-p' : ''}" type="button" data-git="1">${acik || sure ? 'Sonraki' : 'Atla'}</button>` : `<button class="btn btn-p" type="button" data-bitir>Bitir</button>`}</div></div>`;
     if (acik && c.r === 'Y') video(q, k);
@@ -275,7 +284,7 @@ function seri(box, ids, opt = {}) {
     const id = ids[i], { q } = QM.get(id);
     if (opt.dk) { cev[id] = cev[id]?.s === L ? undefined : { s: L, r: L === q.c ? 'D' : 'Y' }; if (!cev[id]) delete cev[id]; paint(); return; }
     if (cev[id]) return;
-    cev[id] = { s: L, r: L === q.c ? 'D' : 'Y' }; cev[id].kap = kaydet(id, cev[id].r, L); paint();
+    cev[id] = { s: L, r: L === q.c ? 'D' : 'Y' }; Object.assign(cev[id], kaydet(id, cev[id].r, L)); paint();
   }
   function bitir() {
     if (opt.dk && !bitti) for (const id of ids) kaydet(id, cev[id]?.r || 'B', cev[id]?.s || null);
@@ -312,6 +321,7 @@ function seri(box, ids, opt = {}) {
       return;
     }
     if (e.target.closest('[data-bil]')) { const id = ids[i]; cev[id] = { s: null, r: 'Y' }; kaydet(id, 'Y', null); return paint(); }
+    if (e.target.closest('[data-zor]')) { zorla(ids[i]); if (!e.detail) $('[data-zor]', box)?.focus(); return; }
     if (e.target.closest('[data-hv]')) { const { q, k } = QM.get(ids[i]); e.target.closest('[data-hv]').remove(); return video(q, k); }
     const g = e.target.closest('[data-git]'); if (g) { git(+g.dataset.git); return; }
     if (e.target.closest('[data-bitir]')) return bitir();

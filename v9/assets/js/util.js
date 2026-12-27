@@ -17,6 +17,9 @@ export const fmtNet = (n) => (Math.round(n * 100) / 100).toLocaleString('tr-TR',
 export const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
 export function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
 
+// Hareketi azalt ayarı açıksa sayfa kaydırması da anında olur
+export const kaydir = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
 let toastT;
 export function toast(msg) {
   const el = document.getElementById('toast');

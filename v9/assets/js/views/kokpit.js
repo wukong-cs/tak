@@ -47,7 +47,7 @@ export function kokpit({ app, crumbs }) {
         ${last && prev ? `<span class="delta ${last.net >= prev.net ? 'up' : 'down'}" style="margin-bottom:6px">${last.net >= prev.net ? '▲' : '▼'} ${fmtNet(Math.abs(last.net - prev.net))}</span>` : ''}
         <span class="spacer"></span><span class="mono muted" style="margin-bottom:6px">${last ? (last.net >= hedef ? 'hedefin üstünde' : `hedefe ${fmtNet(hedef - last.net)} net`) : ''}</span></div>
       <div class="goal-meter" aria-hidden="true"><i style="width:${last ? Math.min(100, (last.net / 120) * 100) : 0}%"></i><b style="left:${(hedef / 120) * 100}%"></b></div>
-      ${tyt.length > 1 ? spark(tyt.slice(-12).map(d => d.net), hedef) : `<p class="muted" style="font-size:13px">${last ? 'İkinci denemeden sonra burada trend çizgisi belirir.' : '<a href="#denemeler">Denemelerim</a> sekmesinden ilk TYT denemeni ekle; net ve hedef açığı burada izlenir.'}</p>`}
+      ${tyt.length > 1 ? spark(tyt.slice(-12).map(d => d.net), hedef) : `<p class="muted" style="font-size:var(--y2)">${last ? 'İkinci denemeden sonra burada trend çizgisi belirir.' : '<a href="#denemeler">Denemelerim</a> sekmesinden ilk TYT denemeni ekle; net ve hedef açığı burada izlenir.'}</p>`}
     </section>
     <section class="card">
       <div class="card-h"><h2>Bugün tekrar et</h2><span class="label">1 · 3 · 7 · 21</span></div>
@@ -64,7 +64,7 @@ export function kokpit({ app, crumbs }) {
     </section>
   </div>
 
-  <div class="grid g-21" style="margin-top:14px;align-items:start">
+  <div class="grid g-21" style="align-items:start">
     <div class="stack">
       <section class="card"><div class="card-h"><h2>Kitap ilerlemesi</h2><span class="label">${solved} / ${D.q.size} soru</span></div>${subjects(ans)}</section>
       <section class="card">
@@ -118,15 +118,15 @@ function radar(ans) {
   const rings = [0.25, 0.5, 0.75, 1].map(f => `<polygon class="grid-l" points="${keys.map((_, i) => pt(i, R * f).join(',')).join(' ')}"/>`).join('');
   const axes = keys.map((_, i) => `<line class="ax" x1="${C}" y1="${C}" x2="${pt(i, R)[0]}" y2="${pt(i, R)[1]}"/>`).join('');
   const poly = `<polygon class="poly" points="${keys.map((k, i) => pt(i, Math.max(6, (cnt[k] / max) * R)).join(',')).join(' ')}"/>`;
-  const labels = keys.map((k, i) => { const [x, y] = pt(i, R + 22); return `<text x="${x}" y="${y - 4}" text-anchor="middle">${SEBEP[k]}</text><text class="v" x="${x}" y="${y + 9}" text-anchor="middle">${cnt[k]}</text>`; }).join('');
+  const labels = keys.map((k, i) => { const c = Math.cos(ang(i)), [x, y] = pt(i, Math.abs(c) < 0.1 ? R + 20 : R + 10), an = Math.abs(c) < 0.1 ? 'middle' : c > 0 ? 'start' : 'end'; return `<text x="${x}" y="${y - 2}" text-anchor="${an}">${SEBEP[k]}</text><text class="v" x="${x}" y="${y + 12}" text-anchor="${an}">${cnt[k]}</text>`; }).join('');
   const weak = [...per.values()].filter(p => p.n >= 5 && p.bad).map(p => ({ ...p, score: p.bad / p.n })).sort((a, b) => b.score - a.score).slice(0, 5);
-  return `<svg class="radar" viewBox="0 0 260 260" role="img" aria-label="Hata sebebi dağılımı">${rings}${axes}${total ? poly : ''}${labels}</svg>
-    ${!total ? `<p class="muted" style="text-align:center;font-size:13px;margin-top:4px">${untag ? `${untag} yanlış/boş sorunun sebebi etiketlenmemiş. Testlerde yanlışın altındaki <b>${Object.values(SEBEP).join(' · ')}</b> etiketleri radarı besler.` : 'Yanlış ve boşlarını etiketledikçe radar şekillenir.'}</p>` : untag ? `<p class="src" style="text-align:center">+${untag} etiketsiz yanlış/boş</p>` : ''}
+  return `<svg class="radar" viewBox="-18 -8 296 276" role="img" aria-label="Hata sebebi dağılımı">${rings}${axes}${total ? poly : ''}${labels}</svg>
+    ${!total ? `<p class="muted" style="text-align:center;font-size:var(--y2);margin-top:4px">${untag ? `${untag} yanlış/boş sorunun sebebi etiketlenmemiş. Testlerde yanlışın altındaki <b>${Object.values(SEBEP).join(' · ')}</b> etiketleri radarı besler.` : 'Yanlış ve boşlarını etiketledikçe radar şekillenir.'}</p>` : untag ? `<p class="src" style="text-align:center">+${untag} etiketsiz yanlış/boş</p>` : ''}
     <hr class="sep">
     ${weak.length ? `<div class="weak">${weak.map((p, i) => `<a href="#b${p.ch.no}" style="--acc:${p.ch.renk}"><span class="rk">${i + 1}</span><span class="t"><b>${esc(kisa(p.ch))} · ${esc(p.ch.ad)}</b>
-      <span class="stack-bar">${keys.map(k => p.s[k] ? `<i class="c-${k}" style="width:${(100 * p.s[k]) / p.bad}%"></i>` : '').join('')}<i class="c-yok" style="flex:1"></i></span></span><span class="mono muted" style="font-size:12px">%${Math.round(p.score * 100)} hata</span></a>`).join('')}</div>
+      <span class="stack-bar">${keys.map(k => p.s[k] ? `<i class="c-${k}" style="width:${(100 * p.s[k]) / p.bad}%"></i>` : '').join('')}<i class="c-yok" style="flex:1"></i></span></span><span class="mono muted" style="font-size:var(--y1)">%${Math.round(p.score * 100)} hata</span></a>`).join('')}</div>
       <div class="legend" style="margin-top:10px">${keys.map(k => `<span><i class="c-${k}"></i>${SEBEP[k]}</span>`).join('')}</div>`
-      : '<p class="muted" style="font-size:13px">Bir bölümde en az 5 soru çözünce en zayıf konuların burada sıralanır.</p>'}`;
+      : '<p class="muted" style="font-size:var(--y2)">Bir bölümde en az 5 soru çözünce en zayıf konuların burada sıralanır.</p>'}`;
 }
 
 function heatmap(act) {

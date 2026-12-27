@@ -1,5 +1,5 @@
 // Denemelerim & Net Radarı: TYT/AYT kayıt, otomatik net (D − Y/4), trend grafiği, ders bazlı net kaybı
-import { $, $$, esc, fmtNet, fmtDate, dayKey, toast, I } from '../util.js';
+import { $, $$, esc, fmtNet, fmtDate, dayKey, toast, kaydir, I } from '../util.js';
 import { Store, Local } from '../store.js';
 import { DENEME, denemeNet } from '../data.js';
 
@@ -25,12 +25,12 @@ export function denemeler({ app, crumbs }) {
       <section class="card"><div class="card-h"><h2>Son 3 ortalama</h2></div><span class="mid num">${avg3 === null ? '—' : fmtNet(avg3)}</span></section>
       <section class="card"><div class="card-h"><h2>En iyi</h2><span class="label">${xs.length} deneme</span></div><span class="mid num">${xs.length ? fmtNet(best) : '—'}</span></section>
     </div>
-    <div class="grid g-21" style="margin-top:14px">
+    <div class="grid g-21">
       <section class="card" style="position:relative"><div class="card-h"><h2>Net trendi</h2><span class="label">${tur}</span></div>${chart(xs, tur === 'TYT' ? hedef() : null, max)}<div class="tip" id="tip"></div></section>
       <section class="card"><div class="card-h"><h2>Ders bazlı net kaybı</h2><span class="label">son ${Math.min(3, xs.length) || 0} deneme ort.</span></div>${loss(last3, tur)}</section>
     </div>
-    <section class="card" style="margin-top:14px" id="formCard"><div class="card-h"><h2>${edit ? 'Denemeyi düzenle' : 'Yeni deneme'}</h2>${edit ? '<button class="btn btn-ghost btn-s" data-cancel type="button">Vazgeç</button>' : ''}</div>${form(edit || { tur, tarih: dayKey(), sure: tur === 'TYT' ? 165 : 180, ders: {} })}</section>
-    <section class="card" style="margin-top:14px"><div class="card-h"><h2>Kayıtlı denemeler</h2><span class="label">${all.length}</span></div>
+    <section class="card" id="formCard"><div class="card-h"><h2>${edit ? 'Denemeyi düzenle' : 'Yeni deneme'}</h2>${edit ? '<button class="btn btn-ghost btn-s" data-cancel type="button">Vazgeç</button>' : ''}</div>${form(edit || { tur, tarih: dayKey(), sure: tur === 'TYT' ? 165 : 180, ders: {} })}</section>
+    <section class="card"><div class="card-h"><h2>Kayıtlı denemeler</h2><span class="label">${all.length}</span></div>
       ${all.length ? `<div class="dn-list">${[...all].reverse().map(d => `<div class="dn-item"><span class="tag" style="color:${COL[d.tur]}">${d.tur}</span>
         <div style="min-width:0"><b>${esc(d.yayin || 'Deneme')}</b><div class="src">${fmtDate(d.tarih, { day: 'numeric', month: 'long', year: 'numeric' })}${d.sure ? ' · ' + d.sure + ' dk' : ''}</div></div>
         <span class="nt num">${fmtNet(d.net)}</span><span class="row" style="gap:4px"><button class="btn btn-ghost btn-s" data-edit="${d.id}" type="button">Düzenle</button><button class="btn btn-ghost btn-s" data-del="${d.id}" type="button" aria-label="Sil">${I.trash}</button></span></div>`).join('')}</div>`
@@ -50,7 +50,7 @@ export function denemeler({ app, crumbs }) {
         <td class="n"><input type="number" inputmode="numeric" name="d_${k}" min="0" max="${n}" value="${d.ders?.[k]?.d ?? ''}" aria-label="${esc(ad)} doğru"></td>
         <td class="n"><input type="number" inputmode="numeric" name="y_${k}" min="0" max="${n}" value="${d.ders?.[k]?.y ?? ''}" aria-label="${esc(ad)} yanlış"></td>
         <td class="n muted" data-b>—</td><td class="net" data-net>—</td></tr>`).join('')).join('')}
-      </tbody><tfoot><tr><td colspan="5" style="padding-top:12px"><b>Toplam net</b></td><td class="net" style="font-size:16px;padding-top:12px" id="tot">0</td></tr></tfoot></table></div>
+      </tbody><tfoot><tr><td colspan="5" style="padding-top:12px"><b>Toplam net</b></td><td class="net" style="font-size:var(--y4);padding-top:12px" id="tot">0</td></tr></tfoot></table></div>
       <p class="src" id="dnerr" style="color:var(--bad);min-height:18px;margin-top:6px"></p>
       <div class="row"><button class="btn btn-p" type="submit">${edit ? 'Kaydet' : 'Denemeyi ekle'}</button><span class="src">Boş bıraktığın dersler hesaba katılmaz (ör. AYT'de girmediğin testler).</span></div></form>`;
   }
@@ -79,7 +79,7 @@ export function denemeler({ app, crumbs }) {
   }
   function onClick(e) {
     const t = e.target.closest('[data-tur]'); if (t) { tur = t.dataset.tur; Local.set('dnTur', tur); edit = null; paint(); return; }
-    const ed = e.target.closest('[data-edit]'); if (ed) { const d = Store.get('denemeler', ed.dataset.edit); edit = { id: ed.dataset.edit, ...d }; tur = d.tur; paint(); $('#formCard', app).scrollIntoView({ behavior: 'smooth' }); return; }
+    const ed = e.target.closest('[data-edit]'); if (ed) { const d = Store.get('denemeler', ed.dataset.edit); edit = { id: ed.dataset.edit, ...d }; tur = d.tur; paint(); $('#formCard', app).scrollIntoView({ behavior: kaydir() }); return; }
     if (e.target.closest('[data-cancel]')) { edit = null; paint(); return; }
     const del = e.target.closest('[data-del]'); if (del && confirm('Bu deneme silinsin mi?')) { Store.del('denemeler', del.dataset.del); toast('Deneme silindi.'); paint(); }
   }
@@ -109,7 +109,7 @@ export function denemeler({ app, crumbs }) {
 
 function chart(xs, hedef, max) {
   if (xs.length < 1) return '<div class="empty"><h3>Grafik için deneme ekle</h3><p>İlk denemeden itibaren net çizgin burada çizilir.</p></div>';
-  const W = 640, H = 240, L = 34, R = 12, T = 14, B = 26;
+  const W = 640, H = 240, L = 34, R = 24, T = 14, B = 26;
   const vals = xs.map(d => d.net);
   let lo = Math.min(...vals, hedef ?? Infinity), hi = Math.max(...vals, hedef ?? -Infinity);
   lo = Math.max(0, Math.floor((lo - 8) / 10) * 10); hi = Math.min(max, Math.ceil((hi + 6) / 10) * 10); if (hi - lo < 20) hi = Math.min(max, lo + 20);
@@ -119,7 +119,7 @@ function chart(xs, hedef, max) {
   const color = xs[0].tur === 'TYT' ? COL.TYT : COL.AYT;
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Net trend grafiği">
     ${ticks.map(v => `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 3.5}" text-anchor="end">${Math.round(v)}</text>`).join('')}
-    ${hedef && hedef >= lo && hedef <= hi ? `<line class="tl" x1="${L}" x2="${W - R}" y1="${y(hedef)}" y2="${y(hedef)}"/><text x="${W - R}" y="${y(hedef) - 6}" text-anchor="end" style="fill:var(--warn)">hedef ${hedef}</text>` : ''}
+    ${hedef && hedef >= lo && hedef <= hi ? `<line class="tl" x1="${L}" x2="${W - R}" y1="${y(hedef)}" y2="${y(hedef)}"/><text x="${W - R}" y="${y(hedef) - 6}" text-anchor="end" style="fill:var(--muted)">hedef ${hedef}</text>` : ''}
     ${xs.length > 1 ? `<path class="ar" d="${d}L${x(xs.length - 1)} ${H - B}L${x(0)} ${H - B}Z" style="fill:${color}"/><path class="ln" d="${d}" style="stroke:${color}"/>` : ''}
     ${xs.map((dd, i) => `<circle class="pt" cx="${x(i)}" cy="${y(dd.net)}" r="5" style="fill:${color}" tabindex="0" data-net="${fmtNet(dd.net)}" data-d="${fmtDate(dd.tarih)}" data-y="${esc(dd.yayin || 'Deneme')}"/>`).join('')}
     ${xs.map((dd, i) => (xs.length <= 8 || i % Math.ceil(xs.length / 8) === 0 || i === xs.length - 1) ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${fmtDate(dd.tarih)}</text>` : '').join('')}

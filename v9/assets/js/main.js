@@ -33,9 +33,10 @@ export function parseRoute(hash = location.hash) {
   return { view: '404', nav: '' };
 }
 
+const KISA = { dersler: 'Kitap', denemeler: 'Deneme' };   // alt menüye sığan adlar
 function navHtml(cur, mobile) {
   const due = Store.due().length + due11().length;
-  return NAV.map(([k, lab]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ''}>${I[k]}<span>${lab}</span>${k === 'tekrar' && due ? `<b class="badge">${due > 99 ? '99+' : due}</b>${mobile ? '' : '<i class="dotbadge"></i>'}` : ''}</a>`).join('');
+  return NAV.map(([k, lab]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ''}>${I[k]}<span>${mobile && KISA[k] || lab}</span>${k === 'tekrar' && due ? `<b class="badge">${due > 99 ? '99+' : due}</b>${mobile ? '' : '<i class="dotbadge"></i>'}` : ''}</a>`).join('');
 }
 function paintNav(cur) { $('#nav').innerHTML = navHtml(cur, false); $('#tabbar').innerHTML = navHtml(cur, true); }
 
@@ -70,7 +71,7 @@ function paintTheme() {
   const t = document.documentElement.dataset.theme;
   $('#themeBtn').innerHTML = t === 'light' ? I.moon : I.sun;
   $('#themeBtn').setAttribute('aria-label', t === 'light' ? 'Koyu temaya geç' : 'Açık temaya geç');
-  document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#F3F1EC' : '#0A0A0A';
+  document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#F6F4EE' : '#12151A';
 }
 export function setTheme(t) {
   document.documentElement.dataset.theme = t;

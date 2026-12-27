@@ -3,9 +3,12 @@ export const D = { kitap: null, meta: null, videos: null, ozet: null, ch: new Ma
 
 const j = (p) => fetch(p, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); });
 
+// Ders rengi temaya göre değişsin diye sabit renk yerine CSS değişkeni (app.css)
+const RENK = { '#C8323A': 'var(--mat)', '#2577A8': 'var(--geo)', '#248F68': 'var(--fen)', '#C96B2B': 'var(--ts)' };
 export async function loadCore() {
   const [kitap, meta] = await Promise.all([j('data/kitap1.json'), j('data/bolum_meta.json')]);
   D.kitap = kitap; D.meta = meta; D.dersler = meta.dersler;
+  for (const d of D.dersler) d.renk = RENK[d.renk] || d.renk;
   for (const b of kitap.bolumler) {
     const m = meta.bolumler[b.no] || {};
     const ders = meta.dersler.find(d => d.key === m.ders) || meta.dersler[Math.floor(b.no / 100) - 1];

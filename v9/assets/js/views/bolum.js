@@ -1,5 +1,5 @@
 // Bölüm: [Konu & Özet] [Video Kampı] [Kitap Testleri (QR)] [Notlarım]
-import { $, $$, esc, I, fmtNet, pct, debounce, mdReady, mdToHtml, parseYouTube, embedUrl, toast, fmtDate } from '../util.js';
+import { $, $$, esc, I, fmtNet, pct, debounce, mdReady, mdToHtml, parseYouTube, embedUrl, toast, kaydir, fmtDate } from '../util.js';
 import { Store, Local } from '../store.js';
 import { D, qKey, grupKisa, loadVideos, loadOzet } from '../data.js';
 import { qRow, bindQuestions, chapterStats } from '../questions.js';
@@ -58,7 +58,7 @@ function testTab(el, ch, test) {
 function sum(ch, test, rows, meta) {
   const s = chapterStats(ch, test);
   return `<span><b>${test ? 'Test ' + String(test).padStart(2, '0') : 'Tüm bölüm'}</b> · ${rows[0].id}–${rows.at(-1).id}</span><span><b>${s.n}</b> soru</span>${meta?.sure ? `<span>önerilen <b>${meta.sure} dk</b></span>` : ''}
-    <span class="spacer" style="flex:1"></span><span style="color:var(--ok)">D <b>${s.D}</b></span><span style="color:var(--bad)">Y <b>${s.Y}</b></span><span style="color:var(--warn)">B <b>${s.B}</b></span><span>net <b>${fmtNet(s.net)}</b></span>`;
+    <span class="spacer" style="flex:1"></span><span class="say ok">Doğru ${s.D}</span><span class="say no" style="margin:0">Yanlış ${s.Y}</span><span>Boş <b>${s.B}</b></span><span>net <b>${fmtNet(s.net)}</b></span>`;
 }
 
 // ── Konu & Özet ────────────────────────────────────────────────────────
@@ -160,7 +160,7 @@ function videoTab(el, ch) {
     el.innerHTML = `<div class="camp">
       <div class="stack">
         <div class="player" id="player">${cur ? (playing ? `<iframe src="${embedUrl(cur)}" sandbox="allow-scripts allow-same-origin allow-presentation" title="${esc(cur.title)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
-          : `<button class="facade" type="button" data-play style="background-image:url('${cur.vid ? `https://i.ytimg.com/vi/${cur.vid}/hqdefault.jpg` : ''}')" aria-label="Oynat: ${esc(cur.title)}"><span></span><em>${esc(cur.title)}</em></button>`)
+          : `<button class="facade" type="button" data-play style="background-image:url('${cur.vid ? `https://i.ytimg.com/vi/${cur.vid}/hqdefault.jpg` : ''}')" aria-label="Oynat: ${esc(cur.title)}"><span></span></button>`)
           : '<div class="empty" style="color:#aaa;padding-top:18%">Bu bölüm için henüz video yok. Sağdan kendi videonu ya da oynatma listeni ekle.</div>'}</div>
         ${cur ? `<div class="row"><div style="min-width:0;flex:1"><b>${esc(cur.title)}</b><div class="src">${esc(cur.kanal || '')}${cur.sure ? ' · ' + esc(cur.sure) : ''}${cur.src === 'ver' ? ' · doğrulandı ✓' : ''}</div></div>
           <button class="btn ${watched(cur) ? '' : 'btn-p'}" data-watch="${esc(cur.key)}" type="button">${watched(cur) ? 'İzlendi ✓' : 'İzledim'}</button></div>` : ''}
@@ -173,7 +173,7 @@ function videoTab(el, ch) {
             <label class="check" title="İzlendi"><input type="checkbox" data-watch="${esc(it.key)}" ${watched(it) ? 'checked' : ''} aria-label="İzlendi"></label>
             ${it.vid ? `<img loading="lazy" src="https://i.ytimg.com/vi/${it.vid}/mqdefault.jpg" alt="">` : '<img alt="">'}
             <div style="min-width:0"><div class="vt">${esc(it.title)}</div><div class="vm">${it.etiket ? `<span class="tag tag-acc" style="height:18px">${esc(it.etiket)}</span> ` : ''}${esc(it.kanal || '')}${it.sure ? ' · ' + esc(it.sure) : ''}${it.yayin ? ' · ' + esc(it.yayin) : ''}${it.src === 'ver' ? ' <span class="tag tag-ok" style="height:18px">✓</span>' : ` <button class="rm" data-rm="${esc(it.id)}" type="button">kaldır</button>`}</div></div></div>`).join('')
-          || '<p class="muted" style="font-size:13px">Doğrulanmış video bulunamadı; uydurma bağlantı eklemiyoruz.</p>'}</div>
+          || '<p class="muted" style="font-size:var(--y2)">Doğrulanmış video bulunamadı; uydurma bağlantı eklemiyoruz.</p>'}</div>
         <hr class="sep">
         <form class="stack" id="addv" style="gap:8px"><label class="f">Kendi YouTube videon / oynatma listen<input type="url" name="u" placeholder="https://www.youtube.com/watch?v=… veya playlist?list=…" required></label>
           <input type="text" name="t" placeholder="Başlık (isteğe bağlı)"><button class="btn" type="submit">${I.plus}Kampa ekle</button></form>
@@ -184,7 +184,7 @@ function videoTab(el, ch) {
     const rm = e.target.closest('[data-rm]'); if (rm) { Store.del('videos', rm.dataset.rm); cur = null; playing = false; paint(); return; }
     const wb = e.target.closest('button[data-watch]'); if (wb) { toggleWatch(wb.dataset.watch); return; }
     const it = e.target.closest('.vitem'); if (it && !e.target.closest('label,button,input')) {
-      cur = list().find(x => x.key === it.dataset.key); playing = true; paint(); $('#player', el)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      cur = list().find(x => x.key === it.dataset.key); playing = true; paint(); $('#player', el)?.scrollIntoView({ block: 'nearest', behavior: kaydir() });
     }
   });
   el.addEventListener('change', (e) => { const cb = e.target.closest('input[data-watch]'); if (cb) toggleWatch(cb.dataset.watch); });

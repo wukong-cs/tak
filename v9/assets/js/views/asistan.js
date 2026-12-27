@@ -172,7 +172,7 @@ export function asistan({ app, crumbs, route }) {
       const list = sec.filter(u => (u.tur === 'b' ? u.grup : '11' + u.ders) === dersSec);
       body = `<h2>Konularda şu an neredesin?</h2><p class="muted">Kitapta çözdüğün sorular ve işaretlediğin kazanımlar ön seçim olarak geldi; düzeltebilirsin.</p>
         <div class="seg wz-ders" role="tablist">${dersler.map(d => { const us2 = sec.filter(u => (u.tur === 'b' ? u.grup : '11' + u.ders) === d.k); const b = us2.filter(u => draft.durum[u.id] === 'bitti').length; return `<button type="button" data-ders="${d.k}" aria-pressed="${d.k === dersSec}">${esc(d.ad)} <span class="mono muted">${b}/${us2.length}</span></button>`; }).join('')}</div>
-        <div class="row" style="margin:12px 0 6px;gap:6px"><span class="muted" style="font-size:12.5px">Tümü:</span>${DURUM.map(([v, l]) => `<button type="button" class="btn btn-s" data-hepsi="${v}">${l}</button>`).join('')}</div>
+        <div class="row" style="margin:12px 0 6px;gap:6px"><span class="muted" style="font-size:var(--y2)">Tümü:</span>${DURUM.map(([v, l]) => `<button type="button" class="btn btn-s" data-hepsi="${v}">${l}</button>`).join('')}</div>
         <div class="wz-konu">${list.map(u => `<div class="wz-k"><span class="nm"><span class="mono muted">${esc(u.kisa)}</span> ${esc(u.ad)}${u.tur === 'b' && tahmin(u, ans) ? '<i class="dot-auto" title="Kitaptaki çalışmana göre önerildi"></i>' : ''}</span>
           <span class="st3">${DURUM.map(([v, l]) => `<button type="button" data-u="${u.id}" data-v="${v}" aria-pressed="${(draft.durum[u.id] || 'yok') === v}">${l}</button>`).join('')}</span></div>`).join('')}</div>`;
     } else if (step === 3) body = `<h2>Zamanını ayarlayalım</h2><p class="muted">Her gün önce tekrar kuyruğu, pazarları TYT denemesi; kalan süre eksik konulara dağıtılır.</p>
@@ -210,7 +210,7 @@ export function asistan({ app, crumbs, route }) {
   function gapRow(u) {
     return `<${u.tur === 'b' ? `a href="#b${u.id}/konu"` : 'div'} class="gap" style="--acc:${u.renk}"><span class="t"><b><span class="mono muted">${esc(u.kisa)}</span> ${esc(u.ad)}</b>
       <span class="why">${u.neden.length ? esc(u.neden.join(' · ')) : 'iyi durumda'}</span></span>
-      <span class="gm"><i style="width:${u.skor}%;background:${u.skor >= 60 ? 'var(--bad)' : u.skor >= 35 ? 'var(--warn)' : 'var(--ok)'}"></i></span><span class="mono muted">${u.skor}</span></${u.tur === 'b' ? 'a' : 'div'}>`;
+      <span class="gm"><i style="width:${u.skor}%;background:${u.skor >= 60 ? 'var(--text)' : u.skor >= 35 ? 'var(--dim)' : 'var(--line-2)'}"></i></span><span class="mono muted">${u.skor}</span></${u.tur === 'b' ? 'a' : 'div'}>`;
   }
 
   function plan(p) {
@@ -236,7 +236,7 @@ export function asistan({ app, crumbs, route }) {
         <h1>${eks.length} eksik konu, ${tumIs.length} görev.</h1>
         <p>Sıralama: eksik puanı × YKS ağırlığı. Konu çalıştığın gün 1–3–7–21. günlere hızlı tekrar eklenir; her gün tekrar kuyruğuyla başlar.${kalanIs ? ` <b>${kalanIs} görev</b> kamp süresine sığmadı. Süreyi uzatabilir veya günlük dakikayı artırabilirsin.` : ''}</p></div>
         <div class="row"><a class="btn" href="#asistan/sihirbaz">Sihirbazı düzenle</a></div></div>
-      <div class="camp-bar"><span class="label">Kamp</span><span class="bar"><i style="width:${pct(yapilan, tumIs.length)}%"></i></span><span class="mono muted" style="font-size:12px">${yapilan}/${tumIs.length} görev · %${pct(yapilan, tumIs.length)}</span></div>
+      <div class="camp-bar"><span class="label">Kamp</span><span class="bar"><i style="width:${pct(yapilan, tumIs.length)}%"></i></span><span class="mono muted" style="font-size:var(--y1)">${yapilan}/${tumIs.length} görev · %${pct(yapilan, tumIs.length)}</span></div>
 
       <section class="card focus">
         <div class="f-main">
@@ -257,14 +257,14 @@ export function asistan({ app, crumbs, route }) {
         </aside>
       </section>
 
-      <div class="grid g-21" style="align-items:start;margin-top:16px">
+      <div class="grid g-21" style="align-items:start">
         <section class="card"><div class="card-h"><h2>Eksik konu radarı</h2><span class="label">0–100</span></div><div class="gap-list">${tes.slice(0, 12).map(gapRow).join('')}</div>
           <p class="src" style="margin-top:12px">Puan: başlama durumu + işaretsiz kazanımlar + bölüm hata oranı + “Bilgi” etiketli yanlışlar + son 3 TYT denemesindeki ders neti. İzlenen videolar puanı düşürür.</p></section>
         <section class="card"><div class="card-h"><h2>Sınıf dağılımı</h2></div>${sinif.map(s => `<div class="subj" style="--acc:var(--text)"><span class="nm"><span>${s.s}. sınıf</span></span>
           <span class="bar" style="height:8px"><i class="ok" style="width:${pct(s.b, s.n)}%"></i><i style="width:${pct(s.y, s.n)}%;background:var(--warn)"></i></span><span class="st">${s.b} bitti · ${s.y} yarım · ${s.n - s.b - s.y} yok</span></div>`).join('')}
           ${p.siniflar.includes(11) ? `<p class="src" style="margin-top:12px">11. sınıf temaları: MEB Türkiye Yüzyılı Maarif Modeli öğretim programları (${esc(k11?.surum || '')}).</p>` : ''}</section>
       </div>
-      <section class="card" style="margin-top:16px"><div class="card-h"><h2>Hafta ${hafta + 1} / ${haftalar}</h2>
+      <section class="card"><div class="card-h"><h2>Hafta ${hafta + 1} / ${haftalar}</h2>
               <div class="seg">${hafta ? '<button type="button" data-wk="-1" aria-label="Önceki hafta">‹</button>' : ''}${hafta < haftalar - 1 ? '<button type="button" data-wk="1" aria-label="Sonraki hafta">›</button>' : ''}</div></div>
             <div class="week">${wk.map(d => { const y = d.is.filter(t => bitti[t.id]).length; return `<div class="wd${d.key === tk ? ' today' : d.ts < t0 ? ' past' : ''}"><div class="wd-h"><b>${fmtDate(d.ts, { weekday: 'short' })}</b><span class="mono muted">${fmtDate(d.ts)}</span><span class="mono muted" style="margin-left:auto">${y}/${d.is.length}</span></div>
               <div class="wd-bar"><i style="width:${pct(y, d.is.length)}%"></i></div>

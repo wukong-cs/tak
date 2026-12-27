@@ -19,9 +19,9 @@ export function tekrar({ app, crumbs }) {
   <div class="page-head"><div><div class="kicker">Aralıklı tekrar · ${ARAL.join(' → ')} gün</div><h1>Bugünkü tekrar${n ? ` · ${n} soru` : ''}</h1>
     <p>Kitap sorusunu kitapta bul, 11. sınıf sorusunu sitede çöz. İlk denemede doğruysa bir sonraki aralığa geçer; yanlışsa 1. güne döner. Dördüncü doğru tekrarda listeden çıkar.</p></div>
     <div class="row"><span class="tag">bekleyen ${all.length}</span>${next ? `<span class="tag">sıradaki ${relDays(next.vade)}</span>` : ''}</div></div>
-  ${d11.length ? `<section class="card" style="margin-bottom:14px" data-t11><div class="card-h"><h2>11. sınıf</h2><span class="tag">${d11.length} soru</span></div>
+  ${d11.length ? `<section class="card" data-t11><div class="card-h"><h2>11. sınıf</h2><span class="tag">${d11.length} soru</span></div>
       <div class="row"><span class="muted">${esc(dersDokum(d11))}</span><span class="spacer"></span><a class="btn btn-p" href="#11/coz/tekrar">Çözmeye başla${I.arrow}</a></div></section>` : ''}
-  ${due.length ? [...groups.values()].map(g => `<section class="card" style="margin-bottom:14px;--acc:${g.ch.renk}">
+  ${due.length ? [...groups.values()].map(g => `<section class="card" style="--acc:${g.ch.renk}">
       <div class="card-h"><h2><a href="#b${g.ch.no}" style="text-decoration:none">${esc(grupKisa[g.ch.grup] || g.ch.dersObj.kisa)} ${esc(g.ch.sira)} · ${esc(g.ch.ad)}</a></h2><span class="tag tag-acc">${g.ks.length} soru</span></div>
       <div class="qs">${g.ks.map(k => qRow(k, 'tekrar')).join('')}</div></section>`).join('')
     : n ? '' : `<section class="card empty"><h3>Bugün tekrar yok</h3><p>${all.length ? `İleri tarihli ${all.length} soru bekliyor; ilki ${relDays(next.vade)}.` : 'Yanlış ya da boş bıraktığın sorular burada birikir.'}</p>

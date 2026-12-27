@@ -4,6 +4,7 @@ import { $, $$, esc, I, fmtNet, pct, fmtDate, mdReady, mdToHtml, embedUrl, toast
 import { Store, Local, ARAL } from '../store.js';
 import { loadS11, loadK11 } from '../data.js';
 import { uret } from '../uretec.js';
+import { yanlisIsle, uretecYanlislari } from '../yanlis.js';
 
 const DERS = { mat: ['Matematik', 'var(--mat)', 'MAT'], fiz: ['Fizik', 'var(--fen)', 'FİZ'], kim: ['Kimya', 'var(--geo)', 'KİM'], bio: ['Biyoloji', 'var(--ts)', 'BİY'],
   tar: ['Tarih', 'var(--ts)', 'TAR'], cog: ['Coğrafya', 'var(--geo)', 'COĞ'], fel: ['Felsefe', 'var(--fen)', 'FEL'], tde: ['Edebiyat', 'var(--mat)', 'EDB'] };
@@ -25,6 +26,7 @@ let S = null, QM = new Map();
 function ready(d) {
   S = d; QM = new Map();
   for (const k of d.konular) k.soru.forEach(q => QM.set(q.id, { q, k }));
+  for (const { q, k: kid } of uretecYanlislari()) { const k = d.konular.find(x => x.id === kid); if (k) QM.set(q.id, { q, k }); }
 }
 const md = (t) => (window.katex ? mdToHtml(t) : esc(t));
 const mdi = (t) => md(t).replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, '$1');
@@ -190,11 +192,14 @@ function seri(box, ids, opt = {}) {
   const yeniU = () => { const u = uret(opt.gen); QM.set(u.q.id, { q: u.q, k: S.konular.find(x => x.id === u.k) }); return u.q.id; };
   if (opt.gen) ids = [yeniU()];
   const kaydet = (id, r, s) => {
-    if (QM.get(id).q.uret) { Store.bump(); return; }
+    const { q, k } = QM.get(id); if (r === 'Y' && !s) r = 'B';
+    const kap = yanlisIsle(q, k.id, r, s);
+    if (s || !opt.dk) Store.bump();   // süreli denemenin boşu çözülmüş soru sayılmaz
+    if (q.uret) return kap;
     const p = get('q:' + id) || {}; let a = p.a ?? -1, v = p.v || 0;
-    if (r === 'Y') { a = 0; v = addDays(ARAL[0]); }
-    else if (v) { a++; v = a >= ARAL.length ? 0 : addDays(ARAL[a]); }
-    put('q:' + id, { r, s, a, v, t: Date.now(), n: (p.n || 0) + 1 }); Store.bump(); opt.onAns?.();
+    if (r !== 'D') { a = 0; v = addDays(ARAL[0]); }
+    else if (v && v <= today0()) { a++; v = a >= ARAL.length ? 0 : addDays(ARAL[a]); }   // vakti gelmeden doğru yapmak tarihi ilerletmez
+    put('q:' + id, { r, s, a, v, t: Date.now(), n: (p.n || 0) + 1 }); opt.onAns?.(); return kap;
   };
   const cozumHtml = (q) => `<div class="on-coz md"><b>Cevap ${q.c}.</b> ${mdi(q.z)}</div>`;
   function paint() {
@@ -205,7 +210,7 @@ function seri(box, ids, opt = {}) {
       ${opt.tekKonu ? '' : `<a class="on-k" href="#11/${k.id}"><i></i>${DERS[k.ders][0]} · ${esc(k.ad)}</a>`}
       <div class="md on-s">${md(q.s)}</div>
       <div class="on-o" role="group" aria-label="Şıklar">${q.o.map((o, n) => { const L = HARF[n]; const cls = acik ? (L === q.c ? 'ok' : L === c.s ? 'no' : 'sol') : c?.s === L ? 'sec' : ''; return `<button type="button" data-o="${L}" class="${cls}" ${acik ? 'disabled' : ''}><b>${L}</b><span class="md">${mdi(o)}</span></button>`; }).join('')}</div>
-      <div class="on-f" aria-live="polite">${acik ? `<div class="on-son ${c.r === 'D' ? 'ok' : c.s ? 'no' : ''}">${c.r === 'D' ? 'Doğru.' : c.s ? 'Yanlış.' : 'Sorun değil, çözümü aşağıda.'}${c.r === 'Y' ? '<span>Yarın tekrar karşına çıkacak.</span>' : ''}</div>${cozumHtml(q)}<div class="on-hv" id="hv"></div>` : ''}</div>
+      <div class="on-f" aria-live="polite">${acik ? `<div class="on-son ${c.r === 'D' ? 'ok' : c.s ? 'no' : ''}">${c.r === 'D' ? 'Doğru.' : c.s ? 'Yanlış.' : 'Sorun değil, çözümü aşağıda.'}${q.uret ? (c.kap ? '' : '<span>Yanlışlarım listesinde; başka bir gün doğru yapınca çıkar.</span>') : c.r === 'Y' ? '<span>Yarın tekrar karşına çıkacak.</span>' : ''}</div>${cozumHtml(q)}<div class="on-hv" id="hv"></div>` : ''}</div>
       <div class="row on-b">${i ? '<button class="btn" type="button" data-git="-1">Geri</button>' : ''}${!acik && !sure ? '<button class="btn" type="button" data-bil>Yapamadım, göster</button>' : ''}<span class="spacer"></span>
         ${acik && c.r === 'D' ? `<button class="btn" type="button" data-hv>Hocadan dinle</button>` : ''}${opt.gen ? '<button class="btn" type="button" data-bitir>Bitir</button>' : ''}${opt.gen || i < ids.length - 1 ? `<button class="btn ${acik || sure ? 'btn-p' : ''}" type="button" data-git="1">${acik || sure ? 'Sonraki' : 'Atla'}</button>` : `<button class="btn btn-p" type="button" data-bitir>Bitir</button>`}</div></div>`;
     if (acik && c.r === 'Y') video(q, k);
@@ -220,10 +225,10 @@ function seri(box, ids, opt = {}) {
     const id = ids[i], { q } = QM.get(id);
     if (opt.dk) { cev[id] = cev[id]?.s === L ? undefined : { s: L, r: L === q.c ? 'D' : 'Y' }; if (!cev[id]) delete cev[id]; paint(); return; }
     if (cev[id]) return;
-    cev[id] = { s: L, r: L === q.c ? 'D' : 'Y' }; kaydet(id, cev[id].r, L); paint();
+    cev[id] = { s: L, r: L === q.c ? 'D' : 'Y' }; cev[id].kap = kaydet(id, cev[id].r, L); paint();
   }
   function bitir() {
-    if (opt.dk && !bitti) for (const id of ids) if (cev[id]) kaydet(id, cev[id].r, cev[id].s);
+    if (opt.dk && !bitti) for (const id of ids) kaydet(id, cev[id]?.r || 'B', cev[id]?.s || null);
     if (opt.gen && ids.length > 1 && !cev[ids.at(-1)]) ids.pop();
     bitti = true; clearInterval(iv); paint(); box.scrollIntoView({ block: 'start' });
   }
@@ -280,12 +285,12 @@ function coz(app, arg) {
     else if (st.kapsam === 'zayif') ks = ks.filter(k => k.hafta[0] <= h + 2 && zayif(k));
     let qs = ks.flatMap(k => k.soru.map(q => q.id));
     if (st.kapsam === 'tekrar') { const d = new Set(dueQ()); qs = qs.filter(id => d.has(id)); }
-    if (st.kapsam === 'yanlis') qs = qs.filter(id => get('q:' + id)?.r === 'Y');
+    if (st.kapsam === 'yanlis') qs = [...qs.filter(id => 'YB'.includes(get('q:' + id)?.r || '-')), ...uretecYanlislari().filter(u => u.acik && ks.some(k => k.id === u.k)).map(u => u.q.id).filter(id => QM.has(id))];
     return qs;
   };
   // Seçim: önce hiç çözülmemiş, sonra yanlış, en son doğru yapılmış; derslere dengeli dağıtılır
   const sec = () => {
-    const puan = (id) => { const r = get('q:' + id); return (r ? (r.r === 'Y' ? 1 : 2) : 0) + Math.random() * 0.9; };
+    const puan = (id) => { const r = get('q:' + id); return (r ? (r.r !== 'D' ? 1 : 2) : QM.get(id).q.uret ? 1 : 0) + Math.random() * 0.9; };
     const by = {}; for (const id of havuz()) (by[QM.get(id).k.ders] ||= []).push(id);
     for (const d in by) {
       const kk = {}; for (const id of by[d].sort((a, b) => puan(a) - puan(b))) (kk[QM.get(id).k.id] ||= []).push(id);

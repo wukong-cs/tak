@@ -1,19 +1,29 @@
 // 11. sınıf merkezi: konu sayfaları, "Tak tak çöz", deneme gecesi, son bakış, resmî program.
 // Kayıtlar 'hints' koleksiyonunda '11:' önekiyle tutulur (bulut şeması değişmez, 9–10 sayaçlarına karışmaz).
-import { $, $$, esc, I, fmtNet, pct, fmtDate, mdReady, mdToHtml, embedUrl, toast, kaydir, DAY } from '../util.js';
+import { $, $$, esc, I, fmtNet, pct, fmtDate, mdReady, mdToHtml, toast, kaydir, DAY, today0 } from '../util.js';
 import { Store, Local } from '../store.js';
 import { ilerlet, vakti } from '../tekrar-plan.js';
-import { loadS11, loadK11 } from '../data.js';
+import { D, loadS11, loadK11, loadNokta } from '../data.js';
 import { uret, ikiziVar } from '../uretec.js';
 import { yanlisIsle, uretecYanlislari, tumYanlislar, sebepOku, sebepSec } from '../yanlis.js';
+import { hocalarYukle, hocaNot, hocaKime, duzeltmeHtml, atlaHtml } from '../hocalar.js';
 import { reasonChips, zorHtml, planYazi } from '../questions.js';
+import { oynat, mmss, yerOku } from '../oynatici.js';
+import { anla, anlaKayit, anlarHtml, anTik, sekilKarti } from './anla.js';
+import { resimHtml } from './sahne.js';
+import { mebJson, mebUrl, mebVar } from '../meb.js';
+import { depo, noktaSayfa } from './depo.js';
+import { sepetSayfa } from './sepet.js';
+import { sepBtn } from '../sepet.js';
+import { yazili, yaziliVeri, sinirla, plan as yaziliPlan } from './yazili.js';
+import { noktalar } from '../nokta.js';
 
 const DERS = { mat: ['Matematik', 'var(--mat)', 'MAT'], fiz: ['Fizik', 'var(--fen)', 'FİZ'], kim: ['Kimya', 'var(--fen)', 'KİM'], bio: ['Biyoloji', 'var(--fen)', 'BİY'],
-  tar: ['Tarih', 'var(--ts)', 'TAR'], cog: ['Coğrafya', 'var(--ts)', 'COĞ'], fel: ['Felsefe', 'var(--ts)', 'FEL'], tde: ['Edebiyat', 'var(--ts)', 'EDB'] };
+  tar: ['Tarih', 'var(--ts)', 'TAR'], cog: ['Coğrafya', 'var(--ts)', 'COĞ'], fel: ['Felsefe', 'var(--ts)', 'FEL'], tde: ['Edebiyat', 'var(--ts)', 'EDB'], geo: ['Geometri', 'var(--geo)', 'GEO'] };
 const HARF = 'ABCDE';
 const T0 = new Date(2026, 8, 14);
 // MEB 2026–2027 takvimi: ara tatiller hafta sayısına girmez
-const TATIL = [[new Date(2026, 10, 16), 1], [new Date(2027, 0, 25), 2], [new Date(2027, 3, 12), 1]];
+const TATIL = [[new Date(2026, 10, 16), 1], [new Date(2027, 0, 25), 2], [new Date(2027, 2, 8), 1]];
 export function haftaNo(d = new Date()) {
   let n = Math.floor((d - T0) / (7 * DAY)) + 1;
   for (const [t, k] of TATIL) if (d >= t) n -= Math.min(k, Math.floor((d - t) / (7 * DAY)) + 1);
@@ -25,19 +35,42 @@ const put = (s, v, silent = true) => Store.put('hints', key(s), v, { silent });
 const allBy = (p) => Store.all('hints').filter(([id]) => id.startsWith('11:' + p));
 
 let S = null, QM = new Map();
-function ready(d) {
-  S = d; QM = new Map();
-  for (const k of d.konular) k.soru.forEach(q => QM.set(q.id, { q, k }));
-  for (const { q, k: kid } of uretecYanlislari()) { const k = d.konular.find(x => x.id === kid); if (k) QM.set(q.id, { q, k }); }
+// N: data/nokta.json { nokta: [ad, konu, fikir, yanlış] }. M: MEB paketinin sorular.json'u (yayında yoktur), 9–10 bölümleri de onunla gelir.
+function ready(d, N, M) {
+  S = d; QM = new Map(); S.temel ||= d.beceri; S.nokta = N || {}; S.bk = {}; S.sekil = M?.sekil || {};
+  S.beceri = { ...S.temel }; for (const [b, n] of Object.entries(S.nokta)) S.beceri[b] ||= [n[0], n[1]];
+  for (const k of d.konular) k.soru.forEach(q => { if (!q.an && k.ny?.[q.b]) q.an = k.ny[q.b]; QM.set(q.id, { q, k }); });   // k.ny: nokta → onu öğreten ders adımı
+  for (const [id, k] of Object.entries(M?.konu || {})) S.bk[id] = { id, ders: k.ders, ad: k.ad, bolum: +id.slice(1), hafta: [0, 0], soru: [], video: [], kod: [] };
+  for (const k of d.konular) k.res = [];
+  for (const r of M?.soru || []) { const k = konuBul(r.k); if (!k) continue; const q = { ...r, an: k.ny?.[r.b], meb: 1, o: r.t ? ['', '', '', '', ''] : null }; QM.set(q.id, { q, k }); if (q.t) k.res?.push(q); }
+  for (const { q, k: kid } of uretecYanlislari()) { const k = konuBul(kid); if (k) QM.set(q.id, { q, k }); }
 }
+const konuBul = (id) => S.konular.find(x => x.id === id) || S.bk[id];
+const kYol = (k) => (k.bolum ? `#b${k.bolum}/konu` : `#11/${k.id}`);
+const sorular = (k) => [...(k.res || []), ...k.soru];   // önce resimli test soruları, sonra yazılı olanlar
+const elle = (q) => q.meb && !q.t;                 // açık uçlu: öğrenci cevabını kendi karşılaştırır
+// depo.js'in gördüğü yüz
+const X = {
+  DERS, get QM() { return QM; }, konu: (id) => konuBul(id), yol: kYol, kayit: (id) => get('q:' + id), ad: (b) => beceriAdi(b), kon: (b) => S.beceri[b]?.[1], not: (b) => { const n = S.nokta[b]; return n?.[2] ? [n[2], n[3]] : null; }, sekil: (b) => S.sekil[b],
+  sorular: () => [...QM.values()].filter(({ q }) => !q.uret).map(({ q, k }) => ({ id: q.id, b: q.b, k: k.id, ders: k.ders, meb: !!q.meb })),
+  acikNoktalar: () => new Set(kaybettirenler().liste.map(g => g.b)), adim: (b) => { for (const { q } of QM.values()) if (q.b === b && q.an) return q.an; return 0; },
+  taze: (b) => { const ids = []; if (ikiziVar(b)) while (ids.length < 3) { const id = ikizUret(b, ids.map(i => QM.get(i).q)); if (!id) break; ids.push(id); } return ids; },
+  seri: (...a) => seri(...a), videoBox: (...a) => videoBox(...a), md: (t) => md(t), mdi: (t) => mdi(t), hafta: () => haftaNo(),
+  konuSirasi: () => Object.keys(DERS).flatMap(d => S.konular.filter(k => k.ders === d).map(k => k.id)), acikYanlis: () => [...new Set(tumYanlislar().filter(y => y.kaynak === '11' && y.acik && QM.has(y.id) && !QM.get(y.id).q.uret).map(y => y.id))],
+  mebHtml: (q) => mebHtml(q), cevapHtml: (q) => cevapHtml(q), kaydet: (id, r, s) => soruKaydet(id, r, s), yz: { oku: (d) => get('z:' + d) || {}, yaz: (d, v) => put('z:' + d, v) },
+};
 const beceriAdi = (b) => S.beceri?.[b]?.[0];
 // Aynı beceriden taze üreteç sorusu; asıl sorunun ya da eldekilerin sayılarını tekrarlamaz
 function ikizUret(beceri, eldekiler) {
-  const cevap = (q) => q.o['ABCDE'.indexOf(q.c)].replace(/[^\d,.\-]/g, ''), var_ = eldekiler.map(q => q.s), son = new Set(eldekiler.map(cevap));
+  const cevap = (q) => (q.meb ? '' : q.o['ABCDE'.indexOf(q.c)].replace(/[^\d,.\-]/g, '')), var_ = eldekiler.map(q => q.s), son = new Set(eldekiler.map(cevap));
   let u = null;
   for (let n = 0; n < 60; n++) { const x = uret(null, beceri); if (!x || var_.includes(x.q.s)) continue; u = x; if (!son.has(cevap(x.q))) break; }
   if (!u) return null;
   QM.set(u.q.id, { q: u.q, k: S.konular.find(x => x.id === u.k) }); return u.q.id;
+}
+// Üreteci olmayan noktada: aynı noktanın elde olmayan bir sorusu, önce çözülmemişi
+function kardes(q, ids) {
+  const L = [...QM.values()].filter(x => q.b && x.q.b === q.b && !x.q.uret && !ids.includes(x.q.id)); return (L.find(x => !get('q:' + x.q.id)) || L[0])?.q.id || null;
 }
 // Açık yanlış ve boşlar, beceriye göre. Yanlış deposundan önceki kayıtlar 11:q üzerinden katılır.
 function kaybettirenler() {
@@ -62,36 +95,56 @@ const mdi = (t) => md(t).replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, '$1');
 const zaman = (k, h) => (k.hafta[1] <= h ? 'islendi' : k.hafta[0] <= h ? 'simdi' : k.hafta[0] <= h + 2 ? 'yakin' : 'sonra');
 const ZAD = { islendi: 'işlendi', simdi: 'bu hafta', yakin: 'sırada', sonra: 'ileride' };
 const kStat = (k) => {
-  let D = 0, Y = 0; for (const q of k.soru) { const r = get('q:' + q.id); if (r) r.r === 'D' ? D++ : Y++; }
-  return { n: k.soru.length, D, Y, done: D + Y, durum: get('t:' + k.id)?.d || '' };
+  let D = 0, Y = 0; for (const q of sorular(k)) { const r = get('q:' + q.id); if (r) r.r === 'D' ? D++ : Y++; }
+  return { n: sorular(k).length, D, Y, done: D + Y, durum: get('t:' + k.id)?.d || '' };
 };
 const zayif = (k) => { const s = kStat(k); return s.durum === 'zor' || s.Y > 0 && s.D / (s.done || 1) < 0.7; };
-const dueQ = () => allBy('q:').filter(([, v]) => vakti(v.v)).map(([id]) => id.slice(5)).filter(id => QM.has(id));
+// Bugün gelen tekrarlar, günlük sınırla (yazılı döneminde 10, sonra 15). 9–10 bölümünün MEB sorusu yazılı dersine sayılmaz.
+const dersKod = (id) => (/^b\d{3}~/.test(id) ? 'b' : id.split('-')[0]);
+const bugunYapilan = () => { const g = today0(); return allBy('q:').filter(([, v]) => v.t >= g && v.n > 1).length; };
+const sinirli = () => sinirla(allBy('q:').filter(([id, v]) => vakti(v?.v) && (S ? QM.has(id.slice(5)) : mebVar() || !id.includes('~m'))).map(([id, v]) => ({ id: id.slice(5), ders: dersKod(id.slice(5)), v: v.v, a: v.a })), bugunYapilan());
+const dueQ = () => sinirli().L.map(x => x.id);
 const dueC = () => allBy('c:').filter(([, v]) => vakti(v.v)).map(([id]) => id.slice(5));
 // Tekrar bekleyen 11 soruları (üst menü, Kokpit ve Tekrar sayfası için). Veri yüklüyse artık var olmayan sorular sayılmaz.
-export const tekrar11 = () => allBy('q:').filter(([id, v]) => v?.v && (!S || QM.has(id.slice(5))))
-  .map(([id, v]) => ({ ders: DERS[id.slice(5).split('-')[0]]?.[0] || 'Diğer', vade: v.v, asama: v.a }));
-export const due11 = () => tekrar11().filter(v => vakti(v.vade));
+const dersOf = (id) => (/^b\d{3}~/.test(id) ? DERS[D.ch.get(+id.slice(1, 4))?.grup] : DERS[id.split('-')[0]])?.[0] || 'Diğer';
+export const tekrar11 = () => allBy('q:').filter(([id, v]) => v?.v && (S ? QM.has(id.slice(5)) : mebVar() || !id.includes('~m')))
+  .map(([id, v]) => ({ ders: dersOf(id.slice(5)), vade: v.v, asama: v.a }));
+export const due11 = () => sinirli().L.map(x => ({ ders: dersOf(x.id), vade: x.v, asama: x.a }));
+export const yaziliDonemi = () => sinirli().donem;
 export const dersDokum = (l) => Object.entries(l.reduce((o, v) => ({ ...o, [v.ders]: (o[v.ders] || 0) + 1 }), {})).map(([d, n]) => `${d} ${n}`).join(' · ');
+
+// Kokpit için: 11. sınıf verisi, açık yanlışlı noktalar ve bu haftaya kadarki noktaların durumu. Veri yoksa null.
+export const usVerisi = () => Promise.all([loadS11(), loadNokta(), mebJson('sorular.json'), yaziliVeri().catch(() => null)]).then(([d, N, M, V]) => {
+  if (!d.konular.length) return null; ready(d, N, M); const h = haftaNo(), islenen = (q) => { const k = konuBul(q.k); return X.ad(q.b) && !k.bolum && k.hafta[0] <= h; };
+  return { konular: d.konular, hafta: h, DERS, yazili: V && yaziliPlan(X, V), kayip: kaybettirenler().liste.map(g => ({ ...g, ad: beceriAdi(g.b), k: S.beceri[g.b][1] })), noktalar: [...noktalar(X.sorular().filter(islenen), X.kayit, X.acikNoktalar()).values()] };
+});
 
 export function onbir({ app, crumbs, route }) {
   let off = null, dead = false;
   const sub = route.sub || '';
   crumbs.innerHTML = sub ? '<a href="#11">11. Sınıf</a><span class="sep">/</span><b id="cr11"></b>' : '<b>11. Sınıf</b>';
   app.innerHTML = '<div class="skeleton" style="height:260px"></div>';
-  Promise.all([loadS11(), mdReady().catch(() => null)]).then(([d]) => {
+  Promise.all([loadS11(), loadNokta(), mebJson('sorular.json'), mdReady().catch(() => null), hocalarYukle()]).then(([d, N, M]) => {
     if (dead) return;
     if (!d.konular.length) { app.innerHTML = '<div class="card empty"><h3>11. sınıf verisi yüklenemedi</h3><p>İnternetini kontrol edip sayfayı yenile.</p></div>'; return; }
-    ready(d);
+    ready(d, N, M);
     const cr = (t) => { const e = $('#cr11'); if (e) e.textContent = t; };
     if (!sub) off = hub(app);
     else if (sub === 'coz') { cr('Tak tak çöz'); off = coz(app, route.arg); }
     else if (sub === 'deneme') { cr('Deneme gecesi'); off = deneme(app); }
     else if (sub === 'sonbakis') { cr('Son bakış'); off = sonbakis(app); }
+    else if (sub === 'depo') { const k = konuBul(route.arg); crumbs.innerHTML = k ? `<a href="#11/depo">Soru deposu</a><span class="sep">/</span><b>${esc(k.ad)}</b>` : '<a href="#11">11. Sınıf</a><span class="sep">/</span><b>Soru deposu</b>'; off = depo(app, route.arg, X); }
+    else if (sub === 'nokta' && beceriAdi(route.arg)) { crumbs.innerHTML = `<a href="#11/depo">Soru deposu</a><span class="sep">/</span><b>${esc(beceriAdi(route.arg))}</b>`; off = noktaSayfa(app, route.arg, X); }
+    else if (sub === 'sepet') { crumbs.innerHTML = '<b>Sepet</b>'; off = sepetSayfa(app, X); }
+    else if (sub === 'yazili') { const [y, a] = (route.arg || '').split('-'), ad = DERS[y]?.[0] || (y === 'din' ? 'Din Kültürü' : ''); crumbs.innerHTML = ad ? `<a href="#11/yazili">Yazılılar</a><span class="sep">/</span>${a ? `<a href="#11/yazili/${y}">${ad}</a><span class="sep">/</span><b>Prova</b>` : `<b>${ad}</b>`}` : '<a href="#11">11. Sınıf</a><span class="sep">/</span><b>Yazılılar</b>'; off = yazili(app, route.arg, X); }
     else if (sub === 'program') { cr('Maarif programı'); off = program(app, route.arg); }
     else {
       const k = d.konular.find(x => x.id === sub);
       if (!k) { app.innerHTML = '<div class="card empty"><h3>Konu bulunamadı</h3><p style="margin-top:12px"><a class="btn" href="#11">11. sınıfa dön</a></p></div>'; return; }
+      if (k.anla && /^anla(-\d+)?$/.test(route.arg || '')) {
+        crumbs.innerHTML = `<a href="#11">11. Sınıf</a><span class="sep">/</span><a href="#11/${k.id}">${esc(k.ad)}</a><span class="sep">/</span><b>Konu anlatımı</b>`;
+        off = anla(app, { ...k, geri: '#11/' + k.id, yol: (n) => `#11/${k.id}/anla-${n}` }, +(route.arg.split('-')[1] || 1), DERS[k.ders][1]); return;
+      }
       cr(k.ad); off = konu(app, k);
     }
   });
@@ -107,7 +160,7 @@ function hub(app) {
   app.innerHTML = `
   <header class="mast on-mast"><div><div class="kicker">Maarif Modeli · ${h}. hafta</div><h1>11. Sınıf</h1>
     <p>Bugüne kadar işlenen <b>${kap.length} konu</b> hazır: kısa özet, formül, tuzak, kart, soru ve gerçek hoca videosu.</p>
-    <div class="row"><a class="btn btn-p" href="#11/coz">Tak tak çöz${I.arrow}</a><a class="btn" href="#11/deneme">Deneme gecesi</a><a class="btn" href="#11/sonbakis">Son bakış</a></div></div>
+    <div class="row"><a class="btn btn-p" href="#11/coz">Tak tak çöz${I.arrow}</a><a class="btn" href="#11/yazili">Yazılılar</a><a class="btn" href="#11/depo">Soru deposu</a><a class="btn" href="#11/deneme">Deneme gecesi</a><a class="btn" href="#11/sonbakis">Son bakış</a><a class="btn" href="#hocalar">Hocalar</a></div></div>
     <div class="count"><span class="big num">${tot.D}</span><span class="label">doğru / ${tot.n} soru</span><small>${tot.D + tot.Y ? `isabet %${pct(tot.D, tot.D + tot.Y)}` : 'henüz başlamadın'}</small></div></header>
   ${dq || dc ? `<a class="today-strip" href="#11/coz/tekrar">${I.tekrar}<span class="tx"><b>Bugün 11. sınıftan ${dq} soru${dc ? ` ve ${dc} kart` : ''} tekrar bekliyor</b><span>Yapamadıkların, unutmaya yakın olduğun gün yeniden gelir.</span></span>${I.arrow}</a>` : ''}
   ${beceriHtml()}
@@ -123,7 +176,7 @@ function beceriHtml() {
   const { liste, etiketsiz } = kaybettirenler(); if (!liste.length && !etiketsiz) return '';
   const say = (g) => [g.yanlis && `${g.yanlis} yanlış`, g.bos && `${g.bos} boş`].filter(Boolean).join(', ');
   return `<section class="card on-bec"><div class="card-h"><h2>En çok kaybettiren beceriler</h2>${liste.length > 5 ? `<span class="label">ilk 5 / ${liste.length}</span>` : ''}</div>
-    ${liste.slice(0, 5).map(g => { const k = S.konular.find(x => x.id === S.beceri[g.b][1]); return `<a class="on-br" href="#11/coz/b-${g.b}" style="--acc:${DERS[k.ders][1]}"><i></i><span class="on-bn"><b>${esc(beceriAdi(g.b))}</b><small>${DERS[k.ders][0]} · ${esc(k.ad)}</small></span><span class="on-bs">${say(g)}</span><span class="on-bc">Çöz${I.arrow}</span></a>`; }).join('')}
+    ${liste.slice(0, 5).map(g => { const k = konuBul(S.beceri[g.b][1]); return `<a class="on-br" href="#11/nokta/${g.b}" style="--acc:${DERS[k.ders][1]}"><i></i><span class="on-bn"><b>${esc(beceriAdi(g.b))}</b><small>${DERS[k.ders][0]} · ${esc(k.ad)}</small></span><span class="on-bs">${say(g)}</span><span class="on-bc">Çalış${I.arrow}</span></a>`; }).join('')}
     ${etiketsiz ? `<p class="src">${etiketsiz} yanlış ya da boş henüz etiketsiz konularda. Beceri etiketi şimdilik ${new Set(Object.values(S.beceri || {}).map(x => x[1])).size} konuda var.</p>` : ''}</section>`;
 }
 
@@ -131,34 +184,40 @@ function beceriHtml() {
 function konu(app, k) {
   const h = haftaNo(), [ad, renk, kis] = DERS[k.ders];
   const st = () => { const s = kStat(k); return `<div><b>${s.done}/${s.n}</b><span>çözülen</span></div><div><b>${s.done ? '%' + pct(s.D, s.done) : '—'}</b><span>isabet</span></div><div><b>${k.kart.length}</b><span>kart</span></div>${k.sayfa === '-' ? '' : `<div><b>${esc(k.sayfa)}</b><span>MEB sayfa</span></div>`}`; };
-  const same = S.konular.filter(x => x.ders === k.ders), i = same.indexOf(k);
+  const same = S.konular.filter(x => x.ders === k.ders), i = same.indexOf(k), bit = k.anla ? anlaKayit(k.id).g.filter(n => k.anla.some(a => a[0] === n)) : [];
   app.innerHTML = `
   <section class="ch-hero" style="--acc:${renk}" data-no="${kis}"><div class="kick"><span class="tag tag-acc">${ad} 11</span><span class="tag">${k.hafta.join('–')}. hafta · ${ZAD[zaman(k, h)]}</span></div>
     <h1>${esc(k.ad)}</h1><div class="ch-stats" id="ost">${st()}</div>
-    <div class="row on-act"><button class="btn btn-p" type="button" data-go>Soruları çöz</button>
+    <div class="row on-act">${k.anla ? `<a class="btn btn-p" href="#11/${k.id}/anla-${bit.length < k.anla.length ? bit.length + 1 : 1}">${!bit.length ? 'Konu anlatımı' : bit.length < k.anla.length ? 'Derse devam et' : 'Dersi yeniden aç'}</a>` : ''}<button class="btn${k.anla ? '' : ' btn-p'}" type="button" data-go>Soruları çöz</button>
       <div class="seg" id="durum">${[['ok', 'Biliyorum'], ['zor', 'Zorlanıyorum']].map(([v, l]) => `<button type="button" data-d="${v}" aria-pressed="${(get('t:' + k.id)?.d || '') === v}">${l}</button>`).join('')}</div></div></section>
+  ${k.tam ? `<section class="card tam"><div class="card-h"><h2>Özet</h2>${sepBtn('o:' + k.id, 'Özeti sepete ekle')}</div><p class="tam-a md">${mdi(k.tam.ana)}</p>${k.tam.bolum.map(([b, L]) => `<h3>${esc(b)}</h3>${L.map(([a, x, n, t]) => `<div class="tam-r"><h4 class="md">${mdi(a)}</h4><div class="tam-b md">${mdi(x)}</div><div class="tam-n md">${mdi(n)}${t ? `<span class="tam-d"><b>Tuzak</b> ${mdi(t)}</span>` : ''}</div></div>`).join('')}`).join('')}</section>` : ''}
   <div class="kz2" style="--acc:${renk}"><div class="stack">
-    <section class="card"><div class="card-h"><h2>Özet</h2></div><ul class="md on-oz">${k.ozet.map(x => `<li>${mdi(x)}</li>`).join('')}</ul></section>
-    <section class="card"><div class="card-h"><h2>Kartlar</h2><span class="label">dokun, çevir</span></div><div class="on-cards">${k.kart.map(([a, b]) => `<button type="button" class="on-card" aria-expanded="false"><span class="md">${mdi(a)}</span><span class="md on-back">${mdi(b)}</span></button>`).join('')}</div></section>
-    <section class="card" id="sorular"><div class="card-h"><h2>Sorular</h2><span class="label">${k.soru.length} soru</span></div><div id="ks"></div></section>
-    <section class="card"><div class="card-h"><h2>Hocadan dinle</h2></div><div id="vb"></div></section>
+    ${k.anla ? `<section class="card"><div class="card-h"><h2>Konu anlatımı</h2><span class="label">${bit.length} / ${k.anla.length} bitti</span>${sepBtn('d:' + k.id, 'Dersi sepete ekle')}</div><ol class="al-l">${k.anla.map(([no, a], n) => `<li class="${bit.includes(no) ? 'bitti' : ''}"><a href="#11/${k.id}/anla-${n + 1}">${esc(a)}</a></li>`).join('')}</ol></section>` : ''}
+    <section class="card kt" id="kt" hidden></section>
+    ${k.tam ? '' : `<section class="card"><div class="card-h"><h2>Özet</h2>${sepBtn('o:' + k.id, 'Özeti ve formülleri sepete ekle')}</div><ul class="md on-oz">${k.ozet.map(x => `<li>${mdi(x)}</li>`).join('')}</ul></section>`}
+    <section class="card"><div class="card-h"><h2>Kartlar</h2><span class="label">dokun, çevir</span>${sepBtn('c:' + k.id, 'Kartları sepete ekle')}</div><div class="on-cards">${k.kart.map(([a, b]) => `<button type="button" class="on-card" aria-expanded="false"><span class="md">${mdi(a)}</span><span class="md on-back">${mdi(b)}</span></button>`).join('')}</div></section>
+    <section class="card" id="sorular"><div class="card-h"><h2>Sorular</h2><span class="label">${sorular(k).length} soru</span>${sepBtn(sorular(k).map(q => 'q:' + q.id).join('|'), 'Bütün soruları sepete ekle')}</div><div id="ks"></div></section>
+    ${mebKarti(k.id)}
+    <section class="card"><div class="card-h"><h2>Hocadan dinle</h2></div>${k.anlar?.length ? `<p class="muted fk-g">Bütün videoyu izlemek zorunda değilsin. Takıldığın fikri seç, onu en iyi anlatan bölüm açılsın.</p>${anlarHtml(k)}<h3 class="fk-b">Baştan sona izlemek istersen</h3>` : ''}<div id="vb"></div></section>
   </div><div class="stack">
-    ${k.formul.length ? `<section class="card"><div class="card-h"><h2>Formüller</h2></div><div class="fx">${k.formul.map(([b, t]) => `<div class="fx-row"><div class="on-fb md">${mdi(b)}</div><div class="md">${md('$$' + t + '$$')}</div></div>`).join('')}</div></section>` : ''}
-    <section class="card trap"><div class="card-h"><h2>Sınav tuzağı</h2></div><ul class="md">${k.tuzak.map(t => `<li>${mdi(t)}</li>`).join('')}</ul></section>
+    ${k.formul.length && !k.tam ? `<section class="card"><div class="card-h"><h2>Formüller</h2></div><div class="fx">${k.formul.map(([b, t]) => `<div class="fx-row"><div class="on-fb md">${mdi(b)}</div><div class="md">${md('$$' + t + '$$')}</div></div>`).join('')}</div></section>` : ''}
+    ${k.tam ? '' : `<section class="card trap"><div class="card-h"><h2>Sınav tuzağı</h2></div><ul class="md">${k.tuzak.map(t => `<li>${mdi(t)}</li>`).join('')}</ul></section>`}
     ${k.sinir.length ? `<section class="card on-sinir"><div class="card-h"><h2>Buna çalışma</h2></div><ul class="md">${k.sinir.map(t => `<li>${mdi(t)}</li>`).join('')}</ul></section>` : ''}
     <section class="card"><div class="card-h"><h2>Öğrenme çıktıları</h2></div><div id="cik"><p class="muted">Yükleniyor</p></div></section>
   </div></div>
   <nav class="row on-nav">${same[i - 1] ? `<a class="btn" href="#11/${same[i - 1].id}">Önceki: ${esc(same[i - 1].ad)}</a>` : ''}<span class="spacer"></span>${same[i + 1] ? `<a class="btn" href="#11/${same[i + 1].id}">Sonraki: ${esc(same[i + 1].ad)}</a>` : ''}</nav>`;
   videoBox($('#vb', app), k);
+  sekilKarti($('#kt', app), k.id);
   loadK11().then(d => {
     const el = $('#cik', app); if (!el) return;
     const all = (d.dersler[k.ders]?.temalar || []).flatMap(t => t.kazanimlar).filter(z => k.kod.includes(z.kod));
     el.innerHTML = all.length ? all.map(ciktiRow).join('') : '<p class="muted">Bu konu için çıktı listesi yok.</p>';
   });
   const box = $('#ks', app);
-  const start = () => seri(box, k.soru.map(q => q.id), { baslik: k.ad, tekKonu: true, onAns: () => { $('#ost', app).innerHTML = st(); } });
+  const start = () => seri(box, sorular(k).map(q => q.id), { baslik: k.ad, tekKonu: true, onAns: () => { $('#ost', app).innerHTML = st(); } });
   start();
   const click = (e) => {
+    if (anTik(e)) return;
     const c = e.target.closest('.on-card'); if (c) { c.setAttribute('aria-expanded', String(c.getAttribute('aria-expanded') !== 'true')); return; }
     const b = e.target.closest('[data-d]');
     if (b) { const cur = get('t:' + k.id)?.d, v = cur === b.dataset.d ? '' : b.dataset.d; put('t:' + k.id, { d: v, t: Date.now() }); $$('#durum button', app).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.d === v))); return; }
@@ -168,6 +227,14 @@ function konu(app, k) {
   app.addEventListener('click', click); app.addEventListener('change', chg);
   return () => { app.removeEventListener('click', click); app.removeEventListener('change', chg); box._off?.(); };
 }
+// "MEB'in sorduğu" kartı: konu ve bölüm sayfasında. Noktaların adı burada, soruda değil: ipucu olmasın.
+function mebKarti(kid) {
+  const acik = kid[0] !== 'b', L = X.sorular().filter(q => q.meb && q.k === kid && !(acik && QM.get(q.id).q.t)); if (!L.length) return '';
+  const D_ = L.filter(q => get('q:' + q.id)?.r === 'D').length, n = L.filter(q => get('q:' + q.id)).length;
+  return `<section class="card mk"><div class="card-h"><h2>${acik ? 'Kâğıda yazarak çöz' : 'MEB’in sorduğu'}</h2><span class="label">${n ? `${D_} doğru / ${L.length} soru` : `${L.length} soru`}</span>${sepBtn(L.map(q => 'q:' + q.id).join('|'), 'Hepsini sepete ekle')}</div><p class="muted">${acik ? 'Ders kitabının açık uçlu soruları, yazılıdaki gibi. Cevabını yaz, sonra karşılaştır.' : 'Ders kitabının ve çıkmış sınavların en ölçücü soruları. Her biri ayrı bir noktayı yoklar, bitince eksiğin çıkar.'}</p><div class="row"><a class="btn btn-p" href="#11/depo/${kid}">${n && n < L.length ? 'Kaldığın yerden çöz' : 'Çözmeye başla'}${I.arrow}</a></div></section>`;
+}
+// 9–10 bölüm sayfası için: veri gerekiyorsa yükler, kartı döndürür
+export const bolumKarti = (no) => (mebVar() ? Promise.all([loadS11(), loadNokta(), mebJson('sorular.json')]).then(([d, N, M]) => { if (!M || !d.konular.length) return ''; ready(d, N, M); return mebKarti('b' + no); }).catch(() => '') : Promise.resolve(''));
 const ciktiRow = (z) => `<label class="check${Store.get('kazanim', z.kod) ? ' done' : ''}"><input type="checkbox" data-kod="${esc(z.kod)}" ${Store.get('kazanim', z.kod) ? 'checked' : ''}>
   <span class="txt"><span class="code">${esc(z.kod)}</span>${esc(z.metin)}${z.alt?.length ? `<details><summary>${z.alt.length} alt madde</summary><ul>${z.alt.map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>` : ''}</span></label>`;
 function kazanimChange(e) {
@@ -177,7 +244,6 @@ function kazanimChange(e) {
 }
 
 // ── Video ──────────────────────────────────────────────────────────────
-const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const HK = 'tak.os.hoca11';
 const hocaOku = () => { try { return JSON.parse(localStorage.getItem(HK)) || {}; } catch { return {}; } };
 const hocaYaz = (ders, kanal) => { try { localStorage.setItem(HK, JSON.stringify({ ...hocaOku(), [ders]: kanal })); } catch { /* tercih kaydı zorunlu değil */ } };
@@ -185,35 +251,19 @@ function videoBox(el, k, { tek = null } = {}) {
   const sev = hocaOku()[k.ders];
   const L = tek ? [tek, ...k.video.filter(v => v.id !== tek.id)] : [...k.video].sort((a, b) => (b.kanal === sev) - (a.kanal === sev));
   if (!L.length) { el.innerHTML = `<p class="muted" style="font-size:var(--y3)">Bu konu için doğrulanmış video henüz eklenmedi. Uydurma bağlantı koymuyoruz.</p>`; return; }
-  let cur = L[0], play = false, t = cur.bas || 0;
-  // Video bitince YouTube'un öneri ekranı görünmeden oynatıcıyı kaldır
-  const msg = (e) => {
-    if (!el.isConnected) { removeEventListener('message', msg); return; }
-    const fr = $('iframe', el); if (!fr || e.source !== fr.contentWindow || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
-    let d; try { d = JSON.parse(e.data); } catch { return; }
-    duydu = true; const n = d.info || {}; if (n.duration) sure = n.duration;
-    if ((d.event === 'onStateChange' && d.info === 0) || n.playerState === 0 || (sure > 5 && n.currentTime > sure - 0.8))
-      $('.player', el).innerHTML = '<div class="on-vbit"><b>Video bitti.</b><button class="btn btn-p" type="button" data-vd>Soruya dön</button><button class="btn" type="button" data-vp>Baştan izle</button></div>';
-  };
-  let duydu = false, sure = 0, iv = null;
-  addEventListener('message', msg);
-  const dinle = () => {
-    duydu = false; sure = 0; let n = 0; clearInterval(iv);
-    iv = setInterval(() => {
-      const fr = $('iframe', el); if (!fr || !el.isConnected || duydu) { clearInterval(iv); return; }
-      if (++n % 16 === 0 && n < 80) { fr.src = fr.src; return; } // 8 sn yanıt yoksa kendiliğinden yeniden bağlan
-      if (n > 80) { clearInterval(iv); $('.player', el).innerHTML = '<div class="on-vbit"><b>Video yüklenemedi.</b><span>Bağlantı koptu ya da çok yavaş.</span><button class="btn btn-p" type="button" data-vp>Tekrar dene</button></div>'; return; }
-      fr.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
-    }, 500);
-  };
+  let cur = L[0], play = false, t = cur.bas || 0, oy = null;
   const paint = () => {
-    el.innerHTML = `<div class="player">${play ? `<iframe src="${embedUrl({ vid: cur.id })}&start=${t}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" sandbox="allow-scripts allow-same-origin allow-presentation" title="${esc(cur.baslik)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
-      : `<button class="facade" type="button" data-vp style="background-image:url('https://i.ytimg.com/vi/${cur.id}/hqdefault.jpg')" aria-label="Oynat: ${esc(cur.baslik)}"><span></span></button>`}</div>
+    oy?.kapat(); oy = null; const yer = t ? 0 : yerOku(cur.id);
+    el.innerHTML = `<div class="on-oy">${play ? '' : `<div class="player"><button class="facade" type="button" data-vp style="background-image:url('https://i.ytimg.com/vi/${cur.id}/hqdefault.jpg')" aria-label="Oynat: ${esc(cur.baslik)}"><span></span></button></div>`}</div>
+      ${yer && !play ? `<button class="btn btn-s on-yer" type="button" data-vt="${yer}">Kaldığın yerden, ${mmss(yer)}</button>` : ''}
       <div class="on-vt">${esc(cur.baslik)}</div>
-      <div class="on-vm"><b>${esc(cur.kanal)}</b><span class="src">${cur.tur === 'c' ? 'soru çözümü' : 'konu anlatımı'} · ${mmss(cur.sn)}${t ? ` · ${mmss(t)}'den başlar` : ''}</span></div>
+      <div class="on-vm"><b>${esc(cur.kanal)}</b><span class="src">${cur.tur === 'c' ? 'soru çözümü' : 'konu anlatımı'}${cur.etiket ? ', ' + esc(cur.etiket) : ''} · ${mmss(cur.sn)}${t ? ` · ${mmss(t)}'den başlar` : ''}</span></div>
+      ${atlaHtml(cur)}${hocaKime(cur.kanal, k.ders)}${duzeltmeHtml(cur.id)}
       ${cur.bolum?.length && cur !== tek ? `<details class="on-bol"><summary>${cur.bolum.length} bölüm başlığı</summary>${cur.bolum.map(([s, b]) => `<button type="button" data-vt="${s}"><span class="mono">${mmss(s)}</span>${esc(b)}</button>`).join('')}</details>` : ''}
-      ${L.length > 1 ? `<details class="on-bol on-hoca"${tek ? '' : ' open'}><summary>${tek ? 'Başka hocadan dinle' : 'Hocanı seç'} · ${new Set(L.map(v => v.kanal)).size} hoca, ${L.length} video</summary><div class="on-vl">${L.map((v, n) => `<button type="button" data-vn="${n}" aria-pressed="${v === cur}"><span class="tag ${v.tur === 'c' ? 'tag-acc' : ''}">${v.tur === 'c' ? 'Çözüm' : 'Konu'}</span><span><b>${esc(v.kanal)}</b>${esc(v.baslik)}</span><span class="mono dim">${mmss(v.sn)}</span></button>`).join('')}</div></details>` : ''}`;
-    dinle();
+      ${L.length > 1 ? `<details class="on-bol on-hoca"${tek || k.anlar?.length ? '' : ' open'}><summary>${tek ? 'Başka hocadan dinle' : 'Hocanı seç'} · ${new Set(L.map(v => v.kanal)).size} hoca, ${L.length} video</summary><div class="on-vl">${L.map((v, n) => `<button type="button" data-vn="${n}" data-vid="${v.id}" aria-pressed="${v === cur}"><span class="tag ${v.tur === 'c' ? 'tag-acc' : ''}">${v.tur === 'c' ? 'Çözüm' : 'Konu'}</span><span><b>${esc(v.kanal)}</b>${hocaNot(v.kanal, k.ders)}${esc(v.baslik)}</span><span class="mono dim">${mmss(v.sn)}</span></button>`).join('')}</div></details>` : ''}`;
+    if (play) oy = oynat($('.on-oy', el), cur, { bas: t, bitti: () => {
+      $('.player', el).innerHTML = '<div class="on-vbit"><b>Video bitti.</b><button class="btn btn-p" type="button" data-vd>Soruya dön</button><button class="btn" type="button" data-oy="bastan">Baştan izle</button></div>'; return false;
+    } });
   };
   el.onclick = (e) => {
     if (e.target.closest('[data-vd]')) { play = false; paint(); (el.closest('.on-q') || document.getElementById('sorular') || el).scrollIntoView({ behavior: kaydir() }); return; }
@@ -230,58 +280,75 @@ function soruVideosu(q, k) {
 }
 
 // ── Soru oynatıcı (seri mod ve süreli mod) ─────────────────────────────
+const soruPlanYaz = (id, d, y) => put('q:' + id, { ...d, a: y.a, v: y.v, ...(y.f && { f: y.f }) }, false);
+function soruKaydet(id, r, s, opt = {}) {
+  const { q, k } = QM.get(id); if (r === 'Y' && !s) r = 'B';
+  const kap = yanlisIsle(q, k.id, r, s);
+  if (s || !opt.dk) Store.bump();   // süreli denemenin boşu çözülmüş soru sayılmaz
+  if (q.uret) return { kap };
+  const p = get('q:' + id) || {}, sira = vakti(p.v);
+  // Vakti gelmeden doğru yapmak tarihi ilerletmez; ilk seferde doğru yapılan soru listeye girmez
+  const y = r !== 'D' ? ilerlet(p, 'yanlis', Store.sinav()) : sira ? ilerlet(p, 'normal', Store.sinav()) : { a: p.a ?? -1, v: p.v || 0, f: p.f };
+  soruPlanYaz(id, { r, s, t: Date.now(), n: (p.n || 0) + 1 }, y); opt.onAns?.();
+  return { kap, zor: r === 'D' && !opt.dk && (sira || !p.v) ? { once: p, sira, y: sira ? y : null } : null };
+}
+const cevapHtml = (q) => (elle(q) ? `<div class="cz-c cz-ac md"><b>Cevap</b>${q.c.split(/\s+(?=[b-hçğ]\)\s)/).map(x => `<p>${mdi(x)}</p>`).join('')}</div>` : `<p class="cz-c"><b>Cevap ${q.c}</b></p>`);
+const mebHtml = resimHtml;
 function seri(box, ids, opt = {}) {
   let i = 0; const cev = {}, ikizler = new Set(); let iv = null, kalan = opt.dk ? opt.dk * 60 : 0; const t0 = Date.now(); let bitti = false;
   const yeniU = () => { const u = uret(opt.gen); QM.set(u.q.id, { q: u.q, k: S.konular.find(x => x.id === u.k) }); return u.q.id; };
   if (opt.gen) ids = [yeniU()];
-  const planYaz = (id, d, y) => put('q:' + id, { ...d, a: y.a, v: y.v, ...(y.f && { f: y.f }) }, false);
-  const kaydet = (id, r, s) => {
-    const { q, k } = QM.get(id); if (r === 'Y' && !s) r = 'B';
-    const kap = yanlisIsle(q, k.id, r, s);
-    if (s || !opt.dk) Store.bump();   // süreli denemenin boşu çözülmüş soru sayılmaz
-    if (q.uret) return { kap };
-    const p = get('q:' + id) || {}, sira = vakti(p.v);
-    // Vakti gelmeden doğru yapmak tarihi ilerletmez; ilk seferde doğru yapılan soru listeye girmez
-    const y = r !== 'D' ? ilerlet(p, 'yanlis', Store.sinav()) : sira ? ilerlet(p, 'normal', Store.sinav()) : { a: p.a ?? -1, v: p.v || 0, f: p.f };
-    planYaz(id, { r, s, t: Date.now(), n: (p.n || 0) + 1 }, y); opt.onAns?.();
-    return { kap, zor: r === 'D' && !opt.dk && (sira || !p.v) ? { once: p, sira, y: sira ? y : null } : null };
+  const planYaz = soruPlanYaz;
+  const kaydet = (id, r, s) => soruKaydet(id, r, s, opt);
+  // Sözlü çözümü olan soruda: seçtiğin şıkkın yanılgısı, adımlar, kontrol satırı, öteki şıklar. Olmayanda tek satırlık çözüm.
+  const cozumHtml = (q, s) => {
+    const k = QM.get(q.id).k, fikir = q.an && k.anla?.[q.an - 1] ? `<a class="cz-a" href="#11/${k.id}/anla-${q.an}">Bu sorunun fikri: ${esc(k.anla[q.an - 1][1])}</a>` : '';
+    if (!q.yol) return `<div class="on-coz md"><b>Cevap ${q.c}.</b> ${mdi(q.z)}</div>${fikir}`;
+    const oteki = Object.entries(q.n || {}).filter(([L]) => L !== s);
+    return `<div class="cz">${s && q.n?.[s] ? `<div class="cz-t md"><b>${s} dedin.</b> ${mdi(q.n[s])}</div>` : ''}
+      ${cevapHtml(q)}<ol class="cz-y md">${q.yol.map(x => `<li>${mdi(x)}</li>`).join('')}</ol><p class="cz-k md"><b>Kontrol:</b> ${mdi(q.kt)}</p>${q.y ? `<p class="cz-k md"><b>En sık yanlış:</b> ${mdi(q.y)}</p>` : ''}
+      ${oteki.length ? `<details class="cz-o"><summary>Öteki şıklar neden olmaz?</summary>${oteki.map(([L, t]) => `<p class="md"><b>${L}</b> ${mdi(t)}</p>`).join('')}</details>` : ''}
+      ${fikir}</div>`;
   };
-  const cozumHtml = (q) => `<div class="on-coz md"><b>Cevap ${q.c}.</b> ${mdi(q.z)}</div>`;
-  // "Zorlandım": cevaptan önceki kayıttan yeniden hesaplanır, ikinci dokunuş geri alır
+  const noktaHtml = (q) => (q.b && beceriAdi(q.b) && !location.hash.includes('/nokta/') ? `<a class="cz-a" href="#11/nokta/${esc(q.b)}">Bu noktaya çalış: ${esc(beceriAdi(q.b))}</a>` : '');
+  // "Emin değildim": cevaptan önceki kayıttan yeniden hesaplanır, ikinci dokunuş geri alır
   function zorla(id) {
     const z = cev[id].zor, { f, ...q } = get('q:' + id), p = z.once; z.secili = !z.secili;
     z.y = z.secili ? ilerlet(p, 'zor', Store.sinav()) : z.sira ? ilerlet(p, 'normal', Store.sinav()) : null;
     planYaz(id, q, z.y || { a: p.a ?? -1, v: p.v || 0, f: p.f }); paint();
   }
   // İkiz: yanlış ya da boş sorudan hemen sonra aynı beceriden taze soru. Üreteci olmayan beceride düğme yok.
-  const ikizHtml = (q) => (ikiziVar(q.b) ? `<div class="on-iz"><button class="btn" type="button" data-ikiz="${esc(q.id)}">${opt.mini ? 'Bir ikiz daha' : 'İkizini çöz'}</button><span class="src">Aynı beceri, yeni soru</span></div>` : '');
+  const ikizHtml = (q) => (ikiziVar(q.b) ? `<div class="on-iz"><button class="btn" type="button" data-ikiz="${esc(q.id)}">${opt.mini ? 'Bir ikiz daha' : 'İkizini çöz'}</button><span class="src">Aynı beceri, yeni soru</span></div>` : !opt.dk && kardes(q, ids) ? `<div class="on-iz"><button class="btn" type="button" data-ikiz="${esc(q.id)}">Bir soru daha</button><span class="src">Aynı nokta, başka soru</span></div>` : '');
   function ikizAc(id) {
-    if (!cev[id].ikiz) { const y = ikizUret(QM.get(id).q.b, ids.map(x => QM.get(x).q)); if (!y) return; cev[id].ikiz = y; ikizler.add(y); ids.splice(i + 1, 0, y); }
+    if (!cev[id].ikiz) { const q = QM.get(id).q, y = ikiziVar(q.b) ? ikizUret(q.b, ids.map(x => QM.get(x).q)) : kardes(q, ids); if (!y) return; cev[id].ikiz = y; ikizler.add(y); ids.splice(i + 1, 0, y); }
     i = ids.indexOf(cev[id].ikiz); paint(); ust();
   }
+  // MEB sorusu: kitaptaki hâliyle resim. Dokununca büyür (telefonda yazı küçük kalıyor).
+  const bak = new Set();
+  const elleHtml = (q, id) => (bak.has(id) ? `<div class="mq-k">${cevapHtml(q)}<div class="mq-d" role="group" aria-label="Senin cevabın"><span>Seninki doğru mu?</span><button class="btn" type="button" data-not="D">Doğru</button><button class="btn" type="button" data-not="Y">Yanlış</button></div></div>` : '<div class="mq-k"><p>Çözümünü kâğıda yaz, bitince karşılaştır.</p><button class="btn btn-p" type="button" data-bak>Cevabı gör</button></div>');
   const sebepHtml = (id) => `<div class="on-seb" data-sk="${esc(id)}">${reasonChips({ sebep: sebepOku(id) })}</div>`;
   function paint() {
     if (bitti) return son();
     const id = ids[i], { q, k } = QM.get(id), c = cev[id], sure = !!opt.dk, acik = c && !sure;
     box.innerHTML = `<div class="on-q${opt.mini ? ' on-mq' : ''}" style="--acc:${DERS[k.ders][1]}">
-      <div class="on-qt"><span class="mono">${i + 1}${opt.gen ? '. soru' : ' / ' + ids.length}</span><div class="bar"><i style="width:${(100 * Object.keys(cev).length) / ids.length}%"></i></div>${sure ? `<span class="mono on-sr">${mmss(kalan)}</span>` : `<span class="mono"><span class="say ok" title="Doğru">${Object.values(cev).filter(x => x.r === 'D').length}</span><span class="say no" title="Yanlış ya da yapılamadı">${Object.values(cev).filter(x => x.r === 'Y').length}</span></span>`}</div>
-      ${opt.tekKonu ? '' : `<a class="on-k" href="#11/${k.id}"><i></i>${DERS[k.ders][0]} · ${esc(k.ad)}</a>`}
-      ${ikizler.has(id) || opt.mini ? '<span class="tag tag-acc on-it">İkiz soru</span>' : ''}
-      <div class="md on-s">${md(q.s)}</div>
-      <div class="on-o" role="group" aria-label="Şıklar">${q.o.map((o, n) => { const L = HARF[n]; const cls = acik ? (L === q.c ? 'ok' : L === c.s ? 'no' : 'sol') : c?.s === L ? 'sec' : ''; return `<button type="button" data-o="${L}" class="${cls}" ${acik ? 'disabled' : ''}><b>${L}</b><span class="md">${mdi(o)}</span></button>`; }).join('')}</div>
-      <div class="on-f" aria-live="polite">${acik ? `<div class="on-son ${c.r === 'D' ? 'ok' : c.s ? 'no' : ''}">${c.r === 'D' ? 'Doğru.' : c.s ? 'Yanlış.' : 'Sorun değil, çözümü aşağıda.'}${q.uret ? (c.kap ? '' : '<span>Yanlışlarım listesinde; başka bir gün doğru yapınca çıkar.</span>') : c.r === 'Y' ? '<span>Yarın tekrar karşına çıkacak.</span>' : ''}</div>${cozumHtml(q)}${c.r === 'Y' ? sebepHtml(id) + ikizHtml(q) : c.zor ? zorHtml(c.zor.secili, c.zor.y ? planYazi(c.zor.y) : 'Basarsan tekrar listene girer.', 'data-zor') : ''}<div class="on-hv" id="hv"></div>` : ''}</div>
-      <div class="row on-b">${i ? '<button class="btn" type="button" data-git="-1">Geri</button>' : ''}${!acik && !sure ? '<button class="btn" type="button" data-bil>Yapamadım, göster</button>' : ''}<span class="spacer"></span>
-        ${acik && c.r === 'D' ? `<button class="btn" type="button" data-hv>Hocadan dinle</button>` : ''}${opt.gen ? '<button class="btn" type="button" data-bitir>Bitir</button>' : ''}${opt.gen || i < ids.length - 1 ? `<button class="btn ${acik || sure ? 'btn-p' : ''}" type="button" data-git="1">${acik || sure ? 'Sonraki' : 'Atla'}</button>` : `<button class="btn btn-p" type="button" data-bitir>Bitir</button>`}</div></div>`;
+      <div class="on-qt"><span class="mono">${i + 1}${opt.gen ? '. soru' : ' / ' + ids.length}</span><div class="bar"><i style="width:${(100 * Object.keys(cev).length) / ids.length}%"></i></div>${sure ? `<span class="mono on-sr">${mmss(kalan)}</span>` : `<span class="mono"><span class="say ok" title="Doğru">${Object.values(cev).filter(x => x.r === 'D').length}</span><span class="say no" title="Yanlış ya da yapılamadı">${Object.values(cev).filter(x => x.r === 'Y').length}</span></span>`}${sure || q.uret ? '' : sepBtn('q:' + id, 'Soruyu sepete ekle')}</div>
+      ${opt.tekKonu ? '' : `<a class="on-k" href="${kYol(k)}"><i></i>${DERS[k.ders][0]} · ${esc(k.ad)}</a>`}
+      ${ikizler.has(id) || opt.mini ? `<span class="tag tag-acc on-it">${q.uret ? 'İkiz soru' : 'Aynı nokta'}</span>` : ''}
+      ${q.meb ? mebHtml(q) : `<div class="md on-s">${md(q.s)}</div>`}${q.sek ? `<figure class="sk sk-soru">${q.sek}</figure>` : ''}
+      ${elle(q) ? (c ? '' : elleHtml(q, id)) : `<div class="on-o${q.meb ? ' harf' : ''}" role="group" aria-label="Şıklar">${q.o.map((o, n) => { const L = HARF[n]; const cls = acik ? (L === q.c ? 'ok' : L === c.s ? 'no' : 'sol') : c?.s === L ? 'sec' : ''; return `<button type="button" data-o="${L}" class="${cls}" ${acik ? 'disabled' : ''}><b>${L}</b>${q.meb ? '' : `<span class="md">${mdi(o)}</span>`}</button>`; }).join('')}</div>`}
+      <div class="on-f" aria-live="polite">${acik ? `<div class="on-son ${c.r === 'D' ? 'ok' : c.s ? 'no' : ''}">${c.r === 'D' ? 'Doğru.' : c.s ? 'Yanlış.' : 'Sorun değil, çözümü aşağıda.'}${q.uret ? (c.kap ? '' : '<span>Yanlışlarım listesinde; başka bir gün doğru yapınca çıkar.</span>') : c.r === 'Y' ? '<span>Yarın tekrar karşına çıkacak.</span>' : ''}</div>${cozumHtml(q, c.s)}${c.r === 'Y' ? noktaHtml(q) + sebepHtml(id) + ikizHtml(q) : c.zor ? zorHtml(c.zor.secili, c.zor.y ? planYazi(c.zor.y) : 'Basarsan tekrar listene girer.', 'data-zor') : ''}<div class="on-hv" id="hv"></div>` : ''}</div>
+      <div class="row on-b">${i ? '<button class="btn" type="button" data-git="-1">Geri</button>' : ''}${!acik && !sure && !bak.has(id) ? '<button class="btn" type="button" data-bil>Yapamadım, göster</button>' : ''}<span class="spacer"></span>
+        ${acik && c.r === 'D' && k.video.length ? `<button class="btn" type="button" data-hv>Hocadan dinle</button>` : ''}${opt.gen ? '<button class="btn" type="button" data-bitir>Bitir</button>' : ''}${opt.gen || i < ids.length - 1 ? `<button class="btn ${acik || sure ? 'btn-p' : ''}" type="button" data-git="1">${acik || sure ? 'Sonraki' : 'Atla'}</button>` : `<button class="btn btn-p" type="button" data-bitir>Bitir</button>`}</div></div>`;
     if (acik && c.r === 'Y') video(q, k);
   }
   function video(q, k) {
     const el = $('#hv', box), v = soruVideosu(q, k); if (!el) return;
-    if (!v) { el.innerHTML = `<a class="btn" href="#11/${k.id}">Konunun özetine git</a>`; return; }
+    if (!v) { el.innerHTML = `<a class="btn" href="${kYol(k)}">Konunun özetine git</a>`; return; }
     el.innerHTML = `<div class="on-hb">${q.v ? 'Bu soru tipini hoca burada çözüyor' : 'Aynı konunun hoca çözümü'}</div><div></div>`;
     videoBox(el.lastElementChild, k, { tek: v });
   }
   function sec(L) {
-    const id = ids[i], { q } = QM.get(id);
+    const id = ids[i], { q } = QM.get(id); if (elle(q)) return;
     if (opt.dk) { cev[id] = cev[id]?.s === L ? undefined : { s: L, r: L === q.c ? 'D' : 'Y' }; if (!cev[id]) delete cev[id]; paint(); return; }
     if (cev[id]) return;
     cev[id] = { s: L, r: L === q.c ? 'D' : 'Y' }; Object.assign(cev[id], kaydet(id, cev[id].r, L)); paint();
@@ -292,13 +359,14 @@ function seri(box, ids, opt = {}) {
     bitti = true; clearInterval(iv); paint(); box.scrollIntoView({ block: 'start' });
   }
   function son() {
+    if (opt.bitince) { box._yan = ids.filter(x => cev[x]?.r !== 'D'); opt.bitince(box, ids.map(id => ({ id, r: cev[id]?.r || 'B' }))); return; }
     const D = ids.filter(x => cev[x]?.r === 'D').length, Y = ids.filter(x => cev[x]?.r === 'Y' && cev[x].s).length, B = ids.length - D - Y;
     const g = new Map(); for (const id of ids) { const { k } = QM.get(id); const o = g.get(k.id) || { k, D: 0, n: 0 }; o.n++; if (cev[id]?.r === 'D') o.D++; g.set(k.id, o); }
     const yan = ids.filter(x => cev[x]?.r !== 'D');
     box.innerHTML = `<div class="on-bit"><div class="row" style="align-items:flex-end"><span class="big num">${fmtNet(D - Y / 4)}</span><span class="muted" style="margin-bottom:6px">net / ${ids.length} · ${mmss(Math.round((Date.now() - t0) / 1000))}</span></div>
       <p class="muted" style="margin:8px 0 18px">${D} doğru, ${Y} yanlış, ${B} boş. ${yan.length ? 'Aşağıdakileri şimdi çöz, yarın unutmazsın.' : 'Hepsi doğru, bu konular tamam.'}</p>
-      <div class="on-g">${[...g.values()].sort((a, b) => a.D / a.n - b.D / b.n).map(o => `<a href="#11/${o.k.id}" style="--acc:${DERS[o.k.ders][1]}"><i></i><span>${esc(o.k.ad)}</span><b class="mono">${o.D}/${o.n}</b></a>`).join('')}</div>
-      ${opt.dk && yan.length ? `<div class="on-yan">${yan.map(id => { const { q, k } = QM.get(id); return `<details><summary><span class="md">${mdi(q.s.split('\n')[0])}</span></summary><p class="src">Senin cevabın: ${cev[id]?.s || 'boş'}</p>${cozumHtml(q)}${sebepHtml(id)}${ikizHtml(q)}<button class="btn btn-s" type="button" data-yv="${esc(id)}">Hocadan dinle</button><div></div><div class="on-mini"></div></details>`; }).join('')}</div>` : ''}
+      <div class="on-g">${[...g.values()].sort((a, b) => a.D / a.n - b.D / b.n).map(o => `<a href="${kYol(o.k)}" style="--acc:${DERS[o.k.ders][1]}"><i></i><span>${esc(o.k.ad)}</span><b class="mono">${o.D}/${o.n}</b></a>`).join('')}</div>
+      ${opt.dk && yan.length ? `<div class="on-yan">${yan.map(id => { const { q, k } = QM.get(id); return `<details><summary><span class="md">${mdi(q.s.split('\n')[0])}</span></summary><p class="src">Senin cevabın: ${cev[id]?.s || 'boş'}</p>${cozumHtml(q, cev[id]?.s)}${sebepHtml(id)}${ikizHtml(q)}<button class="btn btn-s" type="button" data-yv="${esc(id)}">Hocadan dinle</button><div></div><div class="on-mini"></div></details>`; }).join('')}</div>` : ''}
       <div class="row" style="margin-top:20px">${yan.length ? `<button class="btn btn-p" type="button" data-tek>Yapamadıklarımı tekrar çöz (${yan.length})</button>` : ''}<a class="btn" href="#11/coz" data-yeni>Yeni tur</a><a class="btn" href="#11">Konulara dön</a></div></div>`;
     box._yan = yan;
   }
@@ -312,6 +380,9 @@ function seri(box, ids, opt = {}) {
       if (y) { iz.closest('.on-iz').remove(); seri(m, [y], { tekKonu: true, mini: true }); m.scrollIntoView({ behavior: kaydir(), block: 'nearest' }); }
       return;
     }
+    const by = e.target.closest('[data-buyut]'); if (by) { by.setAttribute('aria-pressed', String(by.getAttribute('aria-pressed') !== 'true')); return; }
+    if (e.target.closest('[data-bak]')) { bak.add(ids[i]); paint(); if (!e.detail) $('[data-not]', box)?.focus(); return; }
+    const nt = e.target.closest('[data-not]'); if (nt) { const id = ids[i], r = nt.dataset.not; cev[id] = { s: r, r }; Object.assign(cev[id], kaydet(id, r, r)); paint(); return; }
     const o = e.target.closest('[data-o]'); if (o) return sec(o.dataset.o);
     const sb = e.target.closest('[data-sebep]');
     if (sb) {
@@ -364,9 +435,9 @@ function coz(app, arg) {
     if (st.kapsam === 'simdi') ks = ks.filter(k => k.hafta[0] <= h);
     else if (st.kapsam === 'iki') ks = ks.filter(k => k.hafta[0] <= h + 2);
     else if (st.kapsam === 'zayif') ks = ks.filter(k => k.hafta[0] <= h + 2 && zayif(k));
-    let qs = ks.flatMap(k => k.soru.map(q => q.id));
-    if (st.kapsam === 'tekrar') { const d = new Set(dueQ()); qs = qs.filter(id => d.has(id)); }
-    if (st.kapsam === 'yanlis') qs = [...qs.filter(id => 'YB'.includes(get('q:' + id)?.r || '-')), ...uretecYanlislari().filter(u => u.acik && ks.some(k => k.id === u.k)).map(u => u.q.id).filter(id => QM.has(id))];
+    let qs = ks.flatMap(k => sorular(k).map(q => q.id));
+    if (st.kapsam === 'tekrar') qs = dueQ().filter(id => (!ds || ds.includes(QM.get(id).k.ders)) && !(st.mod === 'sure' && elle(QM.get(id).q)));
+    if (st.kapsam === 'yanlis') qs = [...qs, ...[...QM.values()].filter(({ q, k }) => q.meb && (!ds || ds.includes(k.ders)) && !(st.mod === 'sure' && elle(q))).map(x => x.q.id)].filter(id => 'YB'.includes(get('q:' + id)?.r || '-')); if (st.kapsam === 'yanlis') qs = [...qs, ...uretecYanlislari().filter(u => u.acik && ks.some(k => k.id === u.k)).map(u => u.q.id).filter(id => QM.has(id))];
     return qs;
   };
   // Seçim: önce hiç çözülmemiş, sonra yanlış, en son doğru yapılmış; derslere dengeli dağıtılır

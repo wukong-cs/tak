@@ -1,23 +1,9 @@
 {
- "surum": "2026-12-13T19:17:44+03:00",
- "kural": "Faz 2: öncelikli YKS/Maarif 1. Aşama hocaları (Eyüp B, Bıyıklı, Kenan Kara · Özcan Aykın, Altuğ Güneş, VIP Fizik · Görkem Şahin, Ferrum, Meschemy · Dr. Biyoloji, Betül, Biosem · Coğrafyanın Kodları · Deniz Hoca, Kadir Gümüş, Rüştü Hoca). Yayın 2024–2026, yazılı/dönem videosu yok. oEmbed 200 + başlık birebir.",
- "toplam": 171,
+ "surum": "2026-12-28",
+ "kural": "Sahibi gömmeye izin veren, ders dökümü bölümün kazanımıyla karşılaştırılmış videolar. Yazılı/dönem tekrarı yok.",
+ "toplam": 390,
  "bolumler": {
   "101": [
-   {
-    "id": "wqiOd43MO2Y",
-    "baslik": "55 Günde TYT Matematik Kampı | 2. Gün | Temel Kavramlar | Konu Anlatımı 2027",
-    "kanal": "Bıyıklı Matematik",
-    "kanal_url": "https://www.youtube.com/@biyiklimatematik",
-    "sure": "1:20:17",
-    "yayin": "1 yıl önce",
-    "etiket": "TYT Kampı 2027",
-    "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:14:56+03:00",
-     "arama": "Bıyıklı Matematik 55 Günde TYT Matematik Kampı 2. Gün Temel Kavramlar Konu Anlatımı 2027"
-    }
-   },
    {
     "id": "RPL6tw7jFec",
     "baslik": "Gerçek sayı aralıkları 1 | 9. Sınıf Matematik konu anlatımı | Maarif Modeli",
@@ -30,7 +16,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:14:56+03:00",
      "arama": "Bıyıklı Matematik gerçek sayı aralıkları maarif"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "HC1rDez-MD0",
@@ -44,7 +31,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:14:56+03:00",
      "arama": "İlyas Güneş gerçek sayı aralıkları Maarif Matematik 1. Aşama VDK"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "S6qxsBKyRVU",
@@ -58,6 +46,93 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:14:56+03:00",
      "arama": "MC Matematik Kümeler ve Gerçek Sayı Aralıkları Maarif Matematik Kampı YKS 2028"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "TNw7eEas9Oo",
+    "baslik": "Üslü Sayılar | 1. Ders | 9. Sınıf Matematik Konu Anlatımı | 1. Tema | Maarif Model | TAF-9",
+    "kanal": "Mert Hoca",
+    "kanal_url": null,
+    "sure": "48:33",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "k9Gx8yy6xSo",
+    "baslik": "Köklü İfadeler 1 | 1.Tema Sayılar 8 | 9.Sınıf Matematik | Matbook | Maarif Model 2027",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "28:05",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "d1e6D0Du3fM",
+    "baslik": "9.Sınıf Matematik | Sayı Kümelerinin Özellikleri | Maarif Model | 4.Ders",
+    "kanal": "Partikül Matematik",
+    "kanal_url": null,
+    "sure": "43:59",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "Z45HnUkd1go",
+    "baslik": "Sayı Kümeleri ve İşlem Özellikleri  | 1. Ders | 9. Sınıf Matematik | 1. Tema | Maarif Model",
+    "kanal": "Mert Hoca",
+    "kanal_url": null,
+    "sure": "41:11",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "wqiOd43MO2Y",
+    "baslik": "55 Günde TYT Matematik Kampı | 2. Gün | Temel Kavramlar | Konu Anlatımı 2027",
+    "kanal": "Bıyıklı Matematik",
+    "kanal_url": "https://www.youtube.com/@biyiklimatematik",
+    "sure": "1:20:17",
+    "yayin": "1 yıl önce",
+    "etiket": "TYT Kampı 2027",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:14:56+03:00",
+     "arama": "Bıyıklı Matematik 55 Günde TYT Matematik Kampı 2. Gün Temel Kavramlar Konu Anlatımı 2027"
+    },
+    "tur": "k",
+    "atla": "Sayı kümeleri (doğal, tam, rasyonel, irrasyonel) bölümünü izle; klasik TYT rakam değer verme ve bölünebilirlik sorularını atla."
+   },
+   {
+    "id": "v4eSaWwaa1o",
+    "baslik": "9. Sınıf Sayı Kümeleri ve Aralık | Konu Anlatımı ve Soru Çözümü (Yeni Müfredat)",
+    "kanal": "pandematik",
+    "kanal_url": null,
+    "sure": "16:32",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -74,7 +149,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "MC Matematik üslü sayılar"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "MFUMQ89a1Nw",
@@ -88,7 +164,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "MC Matematik üslü sayılar"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "TMGKp90Dg7w",
@@ -102,7 +179,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Bıyıklı Matematik üslü sayılar"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "PBB84kJCxPQ",
@@ -116,6 +194,63 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Bıyıklı Matematik üslü sayılar"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "BcCB7cVsedA",
+    "baslik": "9.Sınıf Matematik | Köklü Gösterimler 1 | Maarif Model | 2.Ders 1.Bölüm",
+    "kanal": "Partikül Matematik",
+    "kanal_url": null,
+    "sure": "43:03",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "mv-WTYMSfR8",
+    "baslik": "Köklü Sayılar | 1. Ders | 9. Sınıf Matematik Konu Anlatımı | 1. Tema | Maarif Model | TAF-9",
+    "kanal": "Mert Hoca",
+    "kanal_url": null,
+    "sure": "46:36",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "Q-X7G-KMJqE",
+    "baslik": "2026-2027 | 9. Sınıf Matematik + Maarif Tyt 2028 | Üslü-Köklü İfadeler Beceri Temelli Soru Çözümü",
+    "kanal": "Oktay Hoca Matematik",
+    "kanal_url": null,
+    "sure": "44:19",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "x4mdxoREKz8",
+    "baslik": "Üslü ve Köklü Gösterim Soru Çözümü | 9. Sınıf Matematik | Yeni Müfredat Maarif Modeli",
+    "kanal": "Geotopya",
+    "kanal_url": null,
+    "sure": "21:51",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -132,6 +267,65 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "MC Matematik bölünebilme"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "LvHwqP30mhE",
+    "baslik": "2027 İlyas Güneş I TYT Matematik Kampı 12. Gün 1. Ders | Bölünebilme Kuralları Konu Anlatımı",
+    "kanal": "İlyas Güneş",
+    "kanal_url": "https://www.youtube.com/@%C4%B0lyasG%C3%BCne%C5%9Fmat",
+    "sure": "47:23",
+    "yayin": "4 ay önce",
+    "etiket": "TYT Kampı",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "İlyas Güneş matematik bölünebilme"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "dabMGRRraRU",
+    "baslik": "2027 İlyas Güneş I TYT Matematik Kampı 12. Gün 2. Ders | Bölünebilme Kuralları Konu Anlatımı",
+    "kanal": "İlyas Güneş",
+    "kanal_url": "https://www.youtube.com/@%C4%B0lyasG%C3%BCne%C5%9Fmat",
+    "sure": "1:03:57",
+    "yayin": "4 ay önce",
+    "etiket": "TYT Kampı",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "İlyas Güneş matematik bölünebilme"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "rB5TiTcJISY",
+    "baslik": "10.Sınıf Matematik 3.TEMA | Asal Çarpanlar ve Bölenler - 1 | Maarif Model | 15.Ders",
+    "kanal": "Partikül Matematik",
+    "kanal_url": null,
+    "sure": "36:22",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "wn4a0Lk_ScE",
+    "baslik": "Ebob-Ekok-1| Sayılar 3.Tema 5.DERS | 10.Sınıf Matematik | Matbook | Maarif 2027",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "32:55",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -146,34 +340,35 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "MC Matematik bölünebilme"
+    },
+    "tur": "c"
+   },
+   {
+    "id": "iBOav5gw35Q",
+    "baslik": "3.Tema Sayılar 9.DERS | Ebob-Ekok Soru Çözümü | 10.Sınıf Matematik | Matbook | Maarif 2027",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "49:44",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "LvHwqP30mhE",
-    "baslik": "2027 İlyas Güneş I TYT Matematik Kampı 12. Gün 1. Ders | Bölünebilme Kuralları Konu Anlatımı",
-    "kanal": "İlyas Güneş",
-    "kanal_url": "https://www.youtube.com/@%C4%B0lyasG%C3%BCne%C5%9Fmat",
-    "sure": "47:23",
-    "yayin": "4 ay önce",
-    "etiket": "TYT Kampı",
+    "id": "aiF4Te-qzOo",
+    "baslik": "Bölünebilme Özellikleri Soru Çözümü | 10. Sınıf Matematik | Yeni Müfredat Maarif Modeli",
+    "kanal": "Geotopya",
+    "kanal_url": null,
+    "sure": "26:57",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "İlyas Güneş matematik bölünebilme"
-    }
-   },
-   {
-    "id": "dabMGRRraRU",
-    "baslik": "2027 İlyas Güneş I TYT Matematik Kampı 12. Gün 2. Ders | Bölünebilme Kuralları Konu Anlatımı",
-    "kanal": "İlyas Güneş",
-    "kanal_url": "https://www.youtube.com/@%C4%B0lyasG%C3%BCne%C5%9Fmat",
-    "sure": "1:03:57",
-    "yayin": "4 ay önce",
-    "etiket": "TYT Kampı",
-    "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "İlyas Güneş matematik bölünebilme"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -190,7 +385,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "İlyas Güneş matematik mutlak değer"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "YQQcIcsSmPg",
@@ -204,6 +400,64 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "MC Matematik mutlak değer"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "M664nrc55t4",
+    "baslik": "2027 İlyas Güneş I TYT Matematik Kampı 20.Gün | Mutlak Değer Ders 1 Konu Anlatım",
+    "kanal": "İlyas Güneş",
+    "kanal_url": "https://www.youtube.com/@%C4%B0lyasG%C3%BCne%C5%9Fmat",
+    "sure": "46:58",
+    "yayin": "4 ay önce",
+    "etiket": "TYT Kampı",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "İlyas Güneş matematik mutlak değer"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "y1cQcKiLIuY",
+    "baslik": "Mutlak Değer Fonksiyonu | 1.Ders | 9.Sınıf Matematik | 2.Tema | Maarif Model",
+    "kanal": "Mert Hoca",
+    "kanal_url": null,
+    "sure": "27:21",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "_VAR3QF-DPo",
+    "baslik": "9.Sınıf | Doğrusal Denklem ve Eşitsizlik Problemleri | 8.Ders 1.Bölüm",
+    "kanal": "Partikül Matematik",
+    "kanal_url": null,
+    "sure": "36:15",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "Xb8TIeioxys",
+    "baslik": "Grafikten Denklem ve Eşitsizlik | Nicelikler ve Değişimler 13 | 9. Sınıf Matematik | MatBook",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "47:45",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -218,20 +472,21 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "MC Matematik mutlak değer"
-    }
+    },
+    "tur": "c"
    },
    {
-    "id": "M664nrc55t4",
-    "baslik": "2027 İlyas Güneş I TYT Matematik Kampı 20.Gün | Mutlak Değer Ders 1 Konu Anlatım",
-    "kanal": "İlyas Güneş",
-    "kanal_url": "https://www.youtube.com/@%C4%B0lyasG%C3%BCne%C5%9Fmat",
-    "sure": "46:58",
-    "yayin": "4 ay önce",
-    "etiket": "TYT Kampı",
+    "id": "HrrMDOAiqBs",
+    "baslik": "9. Sınıf Mutlak Değerde Eşitsizlikler | Konu Anlatımı ve Soru Çözümü (Yeni Müfredat)",
+    "kanal": "pandematik",
+    "kanal_url": null,
+    "sure": "20:51",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "İlyas Güneş matematik mutlak değer"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -248,7 +503,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "MC Matematik karesel fonksiyon"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "i_-29SVjFrY",
@@ -262,37 +518,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "MC Matematik karesel fonksiyon"
-    }
-   }
-  ],
-  "106": [
-   {
-    "id": "KDXdl9_OiOM",
-    "baslik": "TERS FONKSİYONLAR 2 | FONKSİYONLAR - 11 | 4.TEMA 11.DERS | 10.Sınıf Matematik | 2026",
-    "kanal": "MC Matematik",
-    "kanal_url": "https://www.youtube.com/@MCMatematik8",
-    "sure": "34:11",
-    "yayin": "8 ay önce",
-    "etiket": "YKS",
-    "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "MC Matematik ters fonksiyon"
-    }
-   },
-   {
-    "id": "-gBmZ7JFBYE",
-    "baslik": "TERS FONKSİYONLAR 1 | FONKSİYONLAR - 10| 4.TEMA 10.DERS | 10.Sınıf Matematik | 2026",
-    "kanal": "MC Matematik",
-    "kanal_url": "https://www.youtube.com/@MCMatematik8",
-    "sure": "50:09",
-    "yayin": "9 ay önce",
-    "etiket": "YKS",
-    "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "MC Matematik ters fonksiyon"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "TgsuIsjvxSo",
@@ -309,6 +536,108 @@
     }
    },
    {
+    "id": "VWzLXUpSsfg",
+    "baslik": "Doğrusal Fonksiyonlar ve Nitel Özellikleri-1 I 2.Tema I 9. Sınıf Maarif Matematik Kampı IB19",
+    "kanal": "Yaşar Hoca MathMan",
+    "kanal_url": null,
+    "sure": "33:22",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "up-c2K0F2Os",
+    "baslik": "Doğrusal Fonksiyonların Grafikleri 1 | Nicelikler ve Değişimler 5 | 9.Sınıf Matematik | Maarif 2027",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "28:28",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "JopJ8fulZMg",
+    "baslik": "Karesel Fonksiyonlarda Dönüşümler ve Nitel Özellikler 6 | 2028 Maarif Model TYT",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "28:20",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "MisPjZykt3A",
+    "baslik": "Karesel Fonksiyon Problemleri | 10. Sınıf Matematik | Maarif Model (11)",
+    "kanal": "Matematik Karavanı - Fatih Yıldıray",
+    "kanal_url": null,
+    "sure": "12:23",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "k76CBAgt_QE",
+    "baslik": "Karesel Fonksiyonlar Soru Çözümü | 10. Sınıf Matematik Yeni Müfredat Maarif Modeli",
+    "kanal": "Geotopya",
+    "kanal_url": null,
+    "sure": "25:20",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   }
+  ],
+  "106": [
+   {
+    "id": "KDXdl9_OiOM",
+    "baslik": "TERS FONKSİYONLAR 2 | FONKSİYONLAR - 11 | 4.TEMA 11.DERS | 10.Sınıf Matematik | 2026",
+    "kanal": "MC Matematik",
+    "kanal_url": "https://www.youtube.com/@MCMatematik8",
+    "sure": "34:11",
+    "yayin": "8 ay önce",
+    "etiket": "YKS",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "MC Matematik ters fonksiyon"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "-gBmZ7JFBYE",
+    "baslik": "TERS FONKSİYONLAR 1 | FONKSİYONLAR - 10| 4.TEMA 10.DERS | 10.Sınıf Matematik | 2026",
+    "kanal": "MC Matematik",
+    "kanal_url": "https://www.youtube.com/@MCMatematik8",
+    "sure": "50:09",
+    "yayin": "9 ay önce",
+    "etiket": "YKS",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "MC Matematik ters fonksiyon"
+    },
+    "tur": "k"
+   },
+   {
     "id": "qV3eVHDOJCw",
     "baslik": "55 Günde TYT Matematik Kampı | 44. Gün | Fonksiyonlar 8 | Konu Anlatımı 2026",
     "kanal": "Bıyıklı Matematik",
@@ -320,6 +649,49 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Bıyıklı Matematik ters fonksiyon"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "NNkVSJ7C8PQ",
+    "baslik": "10.Sınıf Karekök Fonksiyonu 1 | 10.Sınıf Matematik Yeni Müfredat | Tema 4",
+    "kanal": "Bıyıklı Matematik",
+    "kanal_url": null,
+    "sure": "45:06",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "NKR09g_blP0",
+    "baslik": "10.Sınıf Matematik | RASYONEL FONKSİYONLAR | 60.Ders | Maarif Model",
+    "kanal": "Partikül Matematik",
+    "kanal_url": null,
+    "sure": "35:54",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "w-crkKHuZzo",
+    "baslik": "10. Sınıf Ters Fonksiyonlar | Soru Çözümü ve Konu Anlatımı (Yeni Müfredat) | Maarif Modeli",
+    "kanal": "pandematik",
+    "kanal_url": null,
+    "sure": "28:13",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -336,7 +708,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "MC Matematik algoritma"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "ppHjs_aUylo",
@@ -350,7 +723,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "MC Matematik algoritma"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "7LoOTdvWCI0",
@@ -364,6 +738,35 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "İlyas Güneş matematik mantık"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "P0F8plz2Pl8",
+    "baslik": "Mantık Bağlaçları ve Niceleyiciler | 9. Sınıf Matematik Konu Anlatımı | MAT.9.5.2",
+    "kanal": "Maarif Matematik # Yeni Müfredat # Özgür Akkurt",
+    "kanal_url": null,
+    "sure": "35:14",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "6bNKS98oEaA",
+    "baslik": "Matematiksel İspatlarda Mantık Bağlaçları ve Niceleyiciler | 9. Sınıf Matematik #2026",
+    "kanal": "tonguç 9. SINIF",
+    "kanal_url": null,
+    "sure": "36:22",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -378,64 +781,108 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "İlyas Güneş matematik algoritma"
+    },
+    "tur": "k",
+    "atla": "Önerme, bağlaçlar ve doğruluk tablosunu izle; uzun sembolik önerme sadeleştirme (eski TYT denklik) sorularını atla."
+   },
+   {
+    "id": "0ZmH0CjUtew",
+    "baslik": "Algoritma ve Bilişim Soru Çözümü  | 9.Sınıf Matematik | Yeni Müfredat 2025",
+    "kanal": "pandematik",
+    "kanal_url": null,
+    "sure": "26:29",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "jGxFC5GPjpA",
+    "baslik": "9.Sınıf Algoritma ve Bilişim Soru Çözümü (Kalfa Seviye) (Maarif Modele Uygun) #meb #9sınıf #maarif",
+    "kanal": "Rasyonel Yayınları",
+    "kanal_url": null,
+    "sure": "10:26",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
   "108": [
    {
-    "id": "QS14kbOxeqw",
-    "baslik": "Veri Toplama Planı Aşamaları(PDF)|İstatistik Teması 2.DERS|11.Sınıf Matematik|Yeni Maarif Model 2027",
-    "kanal": "MC Matematik",
-    "kanal_url": "https://www.youtube.com/@MCMatematik8",
-    "sure": "49:12",
-    "yayin": "2 ay önce",
+    "id": "7lBahwoY7xI",
+    "baslik": "9.Sınıf Matematik | İstatistiksel Araştırma Süreci | 6.Tema | Yeni Müfredat",
+    "kanal": "Partikül Matematik",
+    "kanal_url": null,
+    "sure": "24:15",
+    "yayin": null,
     "etiket": "Maarif",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "MC Matematik istatistik"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "qQBrn_lMif8",
-    "baslik": "İki Nicel Değişkenli Veri (PDF) |İstatistik Teması 1.DERS| 11.Sınıf Matematik|Yeni Maarif Model 2027",
-    "kanal": "MC Matematik",
-    "kanal_url": "https://www.youtube.com/@MCMatematik8",
-    "sure": "44:45",
-    "yayin": "3 ay önce",
+    "id": "ScYjsVWBlWE",
+    "baslik": "9. Sınıf Matematik 26 Nokta Grafiği Histogram ve Kutu Grafiği",
+    "kanal": "NEZO_01_54",
+    "kanal_url": null,
+    "sure": "5:43",
+    "yayin": null,
     "etiket": "Maarif",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "MC Matematik istatistik"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "GmUyPXD4FCc",
-    "baslik": "İstatistiksel Araştırma Süreci 1 | 11. Sınıf Matematik | Maarif Model",
-    "kanal": "Bıyıklı Matematik",
-    "kanal_url": "https://www.youtube.com/@biyiklimatematik",
-    "sure": "34:30",
-    "yayin": "2 ay önce",
+    "id": "1hOP8TpLbSE",
+    "baslik": "İki Kategorik Değişkenli Veriler | 1.Ders | 10.Sınıf Matematik Konu Anlatımı | 2.Tema | Maarif Model",
+    "kanal": "Mert Hoca",
+    "kanal_url": null,
+    "sure": "27:35",
+    "yayin": null,
     "etiket": "Maarif",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Bıyıklı Matematik istatistik"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "QXwR23tex-0",
-    "baslik": "İstatistiksel Araştırma Süreci 4 | 11. Sınıf Matematik | Maarif Model",
-    "kanal": "Bıyıklı Matematik",
-    "kanal_url": "https://www.youtube.com/@biyiklimatematik",
-    "sure": "48:34",
-    "yayin": "2 ay önce",
+    "id": "Xx3OH6hi-ag",
+    "baslik": "İki Kategorik Değişkenli Veriler | 2.Ders | 10.Sınıf Matematik Konu Anlatımı | 2.Tema | Maarif Model",
+    "kanal": "Mert Hoca",
+    "kanal_url": null,
+    "sure": "32:10",
+    "yayin": null,
     "etiket": "Maarif",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Bıyıklı Matematik istatistik"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "BAt2_mIC9tw",
+    "baslik": "Kutu Grafiği Konu Özeti ve Soru Çözümleri I 9.Sınıf Matematik I 6.Tema - İstatistik",
+    "kanal": "Ah Şu Matematik!",
+    "kanal_url": null,
+    "sure": "11:01",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -452,7 +899,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "MC Matematik olasılık"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "ByQDuvPW8Jk",
@@ -466,7 +914,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "İlyas Güneş matematik olasılık"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "V8XQYrwAoYw",
@@ -480,7 +929,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Bıyıklı Matematik olasılık"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "5wmbFt7v4Gg",
@@ -494,6 +944,77 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Bıyıklı Matematik olasılık"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "FUrsJn3_-Ho",
+    "baslik": "Bağımlı ve Bağımsız Olaylar | 10.Sınıf 7.Tema Veriden Olasılığa 2.Ders | Maarif Modeli",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "38:22",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "Tm3XvUuir6w",
+    "baslik": "Koşullu Olasılık ve Bayes Teoremi  I Maarif 2028'in Ayak Sesleri Kampı I 38. Gün",
+    "kanal": "Yaşar Hoca MathMan",
+    "kanal_url": null,
+    "sure": "43:38",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "F13vxgvkYdw",
+    "baslik": "10.Sınıf Matematik | Sayma Yöntemleri | 5.TEMA | 71.Ders | Maarif Model",
+    "kanal": "Partikül Matematik",
+    "kanal_url": null,
+    "sure": "40:20",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "zbyJNp2EFxo",
+    "baslik": "9.Sınıf Veriden Olasılığa Soru Çözümü (Prof Seviye) (Maarif Modele Uygun) #meb #9sınıf #maarif",
+    "kanal": "Rasyonel Yayınları",
+    "kanal_url": null,
+    "sure": "25:40",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "1cA0bih6WZs",
+    "baslik": "Sayma, Algoritma ve Bilişim Soru Çözümü  | 10. Sınıf Matematik | Yeni Müfredat Maarif Modeli",
+    "kanal": "Geotopya",
+    "kanal_url": null,
+    "sure": "1:05:54",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -510,7 +1031,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "İlyas Güneş matematik problem"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "Q_En4pi2xjI",
@@ -524,7 +1046,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "İlyas Güneş matematik problem"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "Rva_rDpRQHE",
@@ -538,7 +1061,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Bıyıklı Matematik problem"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "xVtsZMnL7xY",
@@ -552,6 +1076,49 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Bıyıklı Matematik problem"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "e_7q6TQyuvU",
+    "baslik": "SAYI PROBLEMLERİ 1 | 24.Gün 1.Ders | 48 Günde TYT Matematik Kampı 2027",
+    "kanal": "Soner Akıncı MATEMATİK",
+    "kanal_url": null,
+    "sure": "31:15",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "cEzP4UM5yqc",
+    "baslik": "HAREKET PROBLEMLERİ | 28.Gün 1.Ders | 48 Günde TYT Matematik Kampı 2027",
+    "kanal": "Soner Akıncı MATEMATİK",
+    "kanal_url": null,
+    "sure": "31:45",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "RAeWG-GNOcc",
+    "baslik": "Fonksiyonlar Bağlam Temelli Soru Çözümleri | 2028 Maarif Model TYT",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "47:33",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -568,7 +1135,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:14:56+03:00",
      "arama": "Eyüp B üçgende açı kenar bağıntıları tek parça 2026 YKS"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "3_VL7uVDlnk",
@@ -582,7 +1150,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:14:56+03:00",
      "arama": "Eyüp B geometri üçgende açı VDK 2027 YKS"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "H9O4bfpE_-M",
@@ -596,7 +1165,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:14:56+03:00",
      "arama": "Kenan Kara açı kenar bağıntıları 2027 TYT AYT geometri"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "Inhglt25odA",
@@ -610,6 +1180,77 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:14:56+03:00",
      "arama": "Kenan Kara üçgen eşitsizliği 2027 TYT AYT geometri"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "1ocklRxzZ4U",
+    "baslik": "9.Sınıf Matematik 3. Tema - 1 | Üçgende Açılar | Maarif Model | 16.Ders",
+    "kanal": "Partikül Matematik",
+    "kanal_url": null,
+    "sure": "34:06",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "t7arMDQZD1I",
+    "baslik": "Üçgen Eşitsizliği 1: İspatı, Pisagor Eşitsizlikleri ve 14 Soru | 2028 Maarif Model Geometri",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "28:44",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "1JPNagqb8l0",
+    "baslik": "9.Sınıf Matematik 3. Tema - 2 | Üçgende Açı Kenar İlişkileri | Maarif Model | 17.Ders",
+    "kanal": "Partikül Matematik",
+    "kanal_url": null,
+    "sure": "27:41",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "JF7fTaVDbDI",
+    "baslik": "Üçgende Açı Kenar Bağıntısı Soru Çözümü  | 9.Sınıf Matematik | Yeni Müfredat 2026",
+    "kanal": "pandematik",
+    "kanal_url": null,
+    "sure": "17:10",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "qrOeopjwfaY",
+    "baslik": "Üçgende Açı - Kenar İlişkisi Soru Çözümü  | 9.Sınıf Matematik | Yeni Müfredat 2026",
+    "kanal": "pandematik",
+    "kanal_url": null,
+    "sure": "20:08",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -626,7 +1267,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Kenan Kara geometri benzerlik"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "miqCN7ivZW8",
@@ -640,6 +1282,63 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Kenan Kara geometri benzerlik"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "al-Vz8Xrs1M",
+    "baslik": "9.Sınıf Matematik | Yansıma Öteleme Dönme \"Geometrik Dönüşümler\" | Yeni Müfredat",
+    "kanal": "Partikül Matematik",
+    "kanal_url": null,
+    "sure": "49:37",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "Rc98hAnao3U",
+    "baslik": "Tales-Öklid-Pisagor Teoremleri | 9.Sınıf Matematik 4.Tema Eşlik ve Benzerlik | 8.Ders| Maarif Modeli",
+    "kanal": "Tunç Kurt Matematik",
+    "kanal_url": null,
+    "sure": "58:32",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "0UD2tbQMOhE",
+    "baslik": "Üçgende Eşlik | 60 Günde Geometri | 10.Gün 1.Ders | 2026",
+    "kanal": "Mert Hoca",
+    "kanal_url": null,
+    "sure": "31:24",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "d_7iBBOuO1o",
+    "baslik": "9. Sınıf Matematik Benzerlik Problemleri | Konu Anlatımı ve Soru Çözümü | Maarif Modeli",
+    "kanal": "Maarif Matematik | Yazılı · LGS · YKS · OYSS",
+    "kanal_url": null,
+    "sure": "45:18",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -656,7 +1355,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Eyüp B. geometri dik üçgen"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "PMXuMyz_C04",
@@ -670,7 +1370,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Kenan Kara geometri dik üçgen"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "3JuFDDub1FM",
@@ -684,7 +1385,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Eyüp B. geometri dik üçgen"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "Yh0bZT-ewl4",
@@ -698,6 +1400,63 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Kenan Kara geometri dik üçgen"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "oCzYzQ_HwP8",
+    "baslik": "Pisagor Teoremi ve Öklid Bağıntıları | Üçgenler 23 | 9.SINIF MATEMATİK | 2024",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "36:58",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "BFY821M9WAM",
+    "baslik": "10.Sınıf Matematik | Dik Üçgende Trigonometrik Oranlar | Maarif Model | 1.Ders",
+    "kanal": "Partikül Matematik",
+    "kanal_url": null,
+    "sure": "43:39",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "MUsyb2PROxQ",
+    "baslik": "9.Sınıf Matematik - Öklid-Pisagor Teoremi (İspatı, Konu Anlatımı, Soru Çözümü)",
+    "kanal": "Tunç Kurt Matematik",
+    "kanal_url": null,
+    "sure": "29:08",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "dcGEfwRrYz0",
+    "baslik": "Trigonometri Soru Çözümü | 10.sınıf matematik yeni müfredat (maarif model)",
+    "kanal": "SML Matematik",
+    "kanal_url": null,
+    "sure": "15:32",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -714,7 +1473,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Bıyıklı Matematik geometri açıortay"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "GAnPBKUc8wM",
@@ -728,7 +1488,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Bıyıklı Matematik geometri açıortay"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "HKnbAYxHenY",
@@ -742,7 +1503,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Kenan Kara geometri açıortay"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "ilMKSv-cYqg",
@@ -756,6 +1518,63 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Kenan Kara geometri açıortay"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "45PW9SqK7ok",
+    "baslik": "10. Sınıf Matematik Üçgenin Kenarortayları ve Ağırlık Merkezi Konu Anlatımı | 2027 Maarif Uyumlu",
+    "kanal": "HangiSoru",
+    "kanal_url": null,
+    "sure": "9:15",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "0FRZibnq59E",
+    "baslik": "10. Sınıf Matematik Kenar Orta Dikme, Çevrel Çember ve Yükseklik Konu Anlatımı | 2027 Maarif Uyumlu",
+    "kanal": "HangiSoru",
+    "kanal_url": null,
+    "sure": "14:46",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "hesY0t33Rqc",
+    "baslik": "2026-2027 | 10. Sınıf Matematik | Kenar orta dikme- yükseklik",
+    "kanal": "Oktay Hoca Matematik",
+    "kanal_url": null,
+    "sure": "14:58",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "ulBlHoQYEio",
+    "baslik": "Üçgende Yardımcı Elemanlar Soru Çözümü | 10.sınıf matematik yeni müfredat (maarif model)",
+    "kanal": "SML Matematik",
+    "kanal_url": null,
+    "sure": "19:12",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -772,7 +1591,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Bıyıklı Matematik geometri üçgende alan"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "JA8rIsGdJqM",
@@ -786,7 +1606,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Bıyıklı Matematik geometri üçgende alan"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "VqXdiMMc43s",
@@ -800,7 +1621,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Kenan Kara geometri üçgende alan"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "ao-5HrPvd7A",
@@ -814,6 +1636,49 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Eyüp B. geometri üçgende alan"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "ML2NiWM6ROk",
+    "baslik": "Sinüs Teoremi | Geometrik Şekiller 30.DERS | 10.Sınıf Matematik | Matbook | Maarif 2027",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "33:43",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "hDH5wt4Kwzc",
+    "baslik": "Kosinüs Teoremi | Geometrik Şekiller 31.DERS | 10.Sınıf Matematik | Matbook | Maarif 2027",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "25:24",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "DmfjG8-UtcY",
+    "baslik": "Üçgende Alan Soru Çözümü| 10. Sınıf Matematik | Yeni Müfredat Maarif Modeli",
+    "kanal": "Geotopya",
+    "kanal_url": null,
+    "sure": "26:39",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -830,6 +1695,63 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Bıyıklı Matematik geometri analitik"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "i0FuGINOcy8",
+    "baslik": "10.Sınıf Matematik | Analitik İnceleme | Noktanın Analitik incelemesi",
+    "kanal": "Bıyıklı Matematik",
+    "kanal_url": null,
+    "sure": "59:03",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "m1HPzXKCKk0",
+    "baslik": "İki Nokta Arasındaki Uzaklık | 10.Sınıf 6.Tema Analitik İnceleme 1.Ders | Maarif Modeli",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "33:25",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "ABjOyohlXuE",
+    "baslik": "Doğru Denklemi | 10.Sınıf 6.Tema Analitik İnceleme 6.Ders | Maarif Modeli",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "37:12",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "GdZZGOaiMVY",
+    "baslik": "Doğruların Birbirine Göre Durumları | 10.Sınıf 6.Tema Analitik İnceleme 7.Ders | Maarif Modeli",
+    "kanal": "Rehber Matematik",
+    "kanal_url": null,
+    "sure": "36:19",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -844,6 +1766,22 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Bıyıklı Matematik geometri doğrunun analitiği"
+    },
+    "tur": "k",
+    "atla": "Bu videonun içeriğini denetleyemedik; konu dışına çıkarsa başka hocaya geç."
+   },
+   {
+    "id": "bb4bYlpKMPA",
+    "baslik": "Doğrunun Analitik İncelenmesi Soru Çözümü | 10. Sınıf Matematik | Yeni Müfredat Maarif Modeli",
+    "kanal": "Geotopya",
+    "kanal_url": null,
+    "sure": "26:29",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -860,7 +1798,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Altuğ Güneş fizik fizik bilimine giriş"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "NBEnTN3zkII",
@@ -874,20 +1813,49 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Özcan Aykın fizik fizik bilimine giriş"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "Y_hZPMOWieM",
+    "baslik": "9. SINIF FİZİK MAARİF KAMPI 1.DERS FİZİK BİLİMİ VE KARİYER KEŞFİ",
+    "kanal": "Fizikle Barış",
+    "kanal_url": null,
+    "sure": "30:17",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "AKEZQUMK2ng",
-    "baslik": "1) TYT 2027 Fizik Twins Çözümler | Fizik Bilimine Giriş | İkiz Sorular",
-    "kanal": "Altuğ Güneş FİZİK",
-    "kanal_url": "https://www.youtube.com/@altuggunesfizik",
-    "sure": "10:44",
-    "yayin": "2 ay önce",
-    "etiket": "TYT",
+    "id": "aneoSEllZ-E",
+    "baslik": "9.SINIF FİZİK BİLİMİ VE KARİYER KEŞFİ-1 | KONU ANLATIMI SORU ÇÖZÜMÜ | MAARİF MODEL",
+    "kanal": "FİZİK EVİM",
+    "kanal_url": null,
+    "sure": "26:33",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Altuğ Güneş fizik fizik bilimine giriş"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "4yfwG6bKoE4",
+    "baslik": "Fizik Bilimi ve Kariyer Keşfi Soru Çözümü| 9.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "20:38",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -904,7 +1872,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:14:56+03:00",
      "arama": "Altuğ Güneş 2028 Maarif Fizik Kampı Kuvvet ve Hareket Temel Büyüklükler"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "DwFuewdH4_Y",
@@ -918,6 +1887,64 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:14:56+03:00",
      "arama": "Altuğ Güneş 2028 Maarif Fizik Kampı Kuvvet ve Hareket Vektörler"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "09fkh2q3zvQ",
+    "baslik": "2028 Maarif Fizik Kampı | Kuvvet ve Hareket-1 | Doğadaki Temel Kuvvetler | 7. Gün 6. Adım",
+    "kanal": "Altuğ Güneş FİZİK",
+    "kanal_url": "https://www.youtube.com/@altuggunesfizik",
+    "sure": "18:07",
+    "yayin": "3 ay önce",
+    "etiket": "2028 Maarif Kampı",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:14:56+03:00",
+     "arama": "Altuğ Güneş 2028 Maarif Fizik Kampı Doğadaki Temel Kuvvetler"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "oSEUk0dsT7s",
+    "baslik": "Skaler ve Vektörel Nicelikler | 9. Sınıf Fizik 2. Ünite | Maarif Modeli",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "19:16",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "dqHIJu_12bE",
+    "baslik": "HIZ | SÜRAT | İVME📌 9.SINIF FİZİK 2.ÜNİTE 📌17. Ders ✅ YENİ MÜFREDAT 2025",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "43:30",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "keLN2Q8JAKY",
+    "baslik": "Hareket ve Hareket Türleri | 9. Sınıf Fizik Konu Anlatımı | 2025- 2026",
+    "kanal": "Hocalara Geldik 9. Sınıf",
+    "kanal_url": null,
+    "sure": "19:09",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -932,21 +1959,38 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:14:56+03:00",
      "arama": "Özcan Aykın Vektörler 2 Vektörlerin Bileşkesi 88 Günde AYT Fizik Kampı"
+    },
+    "tur": "k",
+    "atla": "Uç uca ekleme kısmını izle; 120 derece özel açılı bileşke ve açı kıyaslama ayrıntılarını (AYT düzeyi) atla."
+   },
+   {
+    "id": "7WKGAh3q3xE",
+    "baslik": "Hareket Kavramları ve Türleri Soru Çözümü - Kuvvet Hareket| 9.sınıf fizik(maarif model)",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "30:37",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "09fkh2q3zvQ",
-    "baslik": "2028 Maarif Fizik Kampı | Kuvvet ve Hareket-1 | Doğadaki Temel Kuvvetler | 7. Gün 6. Adım",
-    "kanal": "Altuğ Güneş FİZİK",
-    "kanal_url": "https://www.youtube.com/@altuggunesfizik",
-    "sure": "18:07",
-    "yayin": "3 ay önce",
-    "etiket": "2028 Maarif Kampı",
+    "id": "AyhOI8e8nrg",
+    "baslik": "9. Sınıf Fizik - Kuvvet ve Hareket -1 Soru Çözümleri | 2022",
+    "kanal": "Hocalara Geldik 9. Sınıf",
+    "kanal_url": null,
+    "sure": "13:27",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:14:56+03:00",
-     "arama": "Altuğ Güneş 2028 Maarif Fizik Kampı Doğadaki Temel Kuvvetler"
-    }
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    },
+    "atla": "Konum-zaman grafiği dönüşümü sorusunu atla; hareket grafikleri 10. sınıfta işleniyor."
    }
   ],
   "303": [
@@ -962,7 +2006,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Altuğ Güneş fizik kaldırma kuvveti"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "2wJRmNt02LE",
@@ -976,6 +2021,77 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Altuğ Güneş fizik kaldırma kuvveti"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "Gf1FGZrlDqc",
+    "baslik": "2028 Maarif Fizik Kampı | Akışkanlar | Durgun Sıvılarda Basınç | 11. Gün 2. Adım",
+    "kanal": "Altuğ Güneş FİZİK",
+    "kanal_url": null,
+    "sure": "27:58",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "MFStUWnSPCk",
+    "baslik": "9. Sınıf Fizik 3. Ünite Akışkanlar Tek Part Genel Tekrar📌Yeni Müfredat Fizik - Basınç ve Kaldırma 📌",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "59:12",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "a2ETJRsdPNM",
+    "baslik": "9. Sınıf Fizik | Sıvılarda Basınç | Konu Anlatımı ve Soru Çözümü",
+    "kanal": "FİZİK ARENASI",
+    "kanal_url": null,
+    "sure": "25:20",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "cCBK7YSt5VE",
+    "baslik": "Katı Basıncı Konu Anlatımı  - 9.sınıf fizik (maarif model)",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "28:56",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "0KwhvIgh3XI",
+    "baslik": "9.Sınıf Fizik 3.Ünite Akışkanlar 📌 Katı-Sıvı Basıncı Soru Çözümü📌 Yeni Müfredat Fizik 2025",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "42:54",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -992,6 +2108,63 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T19:17:44+03:00",
      "arama": "Altuğ Güneş fizik ısı ve sıcaklık"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "aG5SgYUrR-Q",
+    "baslik": "2028 Maarif Fizik Kampı | Enerji-I | Hal Değişim Kavramı | 19. Gün 5. Adım",
+    "kanal": "Altuğ Güneş FİZİK",
+    "kanal_url": null,
+    "sure": "14:51",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "6dZGgDbW8A8",
+    "baslik": "Isıl Denge ve Denge Sıcaklığı | 9. Sınıf Fizik #2026",
+    "kanal": "tonguç 9. SINIF",
+    "kanal_url": null,
+    "sure": "19:48",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "-Qz2AgmpvT8",
+    "baslik": "Isı İletim Yolları Konu Anlatımı -  9.sınıf fizik (maarif model)",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "27:37",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "fP7wwnEC1y0",
+    "baslik": "9.SINIF FİZİK ENERJİ-3 | Hal Degişimi Konu Anlatımı Soru Çözümü | Yeni Müfredat 2025",
+    "kanal": "FİZİK EVİM",
+    "kanal_url": null,
+    "sure": "30:42",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -1005,40 +2178,210 @@
      "tarih": "2026-12-13T17:42:59+03:00",
      "arama": "9. sınıf fizik maarif enerji ısı sıcaklık"
     },
-    "etiket": "Maarif"
+    "etiket": "Maarif",
+    "tur": "k",
+    "atla": "Fahrenheit-Celsius-Kelvin termometre dönüşüm formülü hesabını atla; Maarif 9'da sadece Celsius-Kelvin ilişkisi yeterli."
+   },
+   {
+    "id": "NQPK_intZAs",
+    "baslik": "Isı ve Sıcaklık Soru Çözümü -  9.sınıf fizik (maarif model)",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "46:04",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "6KXlveofaTY",
+    "baslik": "Enerji (Isı Sıcaklık) Soru Çözümü 2 | 2028 Maarif Fizik Kampı | 15. Gün #maarif #fizik #yks2028 #yks",
+    "kanal": "FizMat Serhat",
+    "kanal_url": null,
+    "sure": "32:36",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
    }
   ],
   "305": [
    {
-    "id": "LMme2brJ-nQ",
-    "baslik": "Serbest Düşme | Atışlar | 88 Günde AYT Fizik Kampı | 12. Gün | 2026",
-    "kanal": "Özcan Aykın FİZİK",
-    "kanal_url": "https://www.youtube.com/@%C3%96zcanAyk%C4%B1n",
-    "sure": "35:28",
-    "yayin": "2 yıl önce",
-    "etiket": "AYT Kampı",
+    "id": "RGMFedz85Gw",
+    "baslik": "Sabit Hızlı Hareket - 1 | Kuvvet Hareket | Ders-1 | 10.Sınıf Konu Anlatımı | VIP Fizik",
+    "kanal": "VIP FİZİK",
+    "kanal_url": null,
+    "sure": "42:37",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Özcan Aykın fizik serbest düşme"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "dthy8-rgfgU",
-    "baslik": "Yukarıdan Aşağıya Düşey Atış Hareketi | Atışlar | 88 Günde AYT Fizik Kampı | 13. Gün | 2026",
-    "kanal": "Özcan Aykın FİZİK",
-    "kanal_url": "https://www.youtube.com/@%C3%96zcanAyk%C4%B1n",
-    "sure": "16:41",
-    "yayin": "2 yıl önce",
-    "etiket": "AYT Kampı",
+    "id": "KN2RwRJkucE",
+    "baslik": "Bir Boyutta Sabit İvmeli Hareket | 10. Sınıf Fizik Maarif Modeli | Dosia",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "1:27:39",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Özcan Aykın fizik serbest düşme"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "V6tJAiLA8s4",
+    "baslik": "İki Boyutta Sabit İvmeli Hareket | 10. Sınıf Fizik Konu Anlatımı | 2025- 2026",
+    "kanal": "Hocalara Geldik 10.Sınıf",
+    "kanal_url": null,
+    "sure": "21:53",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "U4squ5jeNQw",
+    "baslik": "Serbest Düşme ve İki Boyutta Hareket | 10.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "42:36",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "dcZXVg-Ct7Q",
+    "baslik": "10. SINIF FİZİK MAARİF KAMPI 7.DERS BİR BOYUTTA SABİT İVMELİ HAREKET GENEL TEKRAR-I",
+    "kanal": "Fizikle Barış",
+    "kanal_url": null,
+    "sure": "22:38",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "JWc9Icr07D4",
+    "baslik": "10.SINIF FİZİK SABİT HIZLI HAREKET SORU ÇÖZÜMÜ | 2.DERS | PDF 📂 MAARİF MODEL",
+    "kanal": "FİZİK EVİM",
+    "kanal_url": null,
+    "sure": "21:29",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "hhsnYy_4gOU",
+    "baslik": "İvmeli Hareket Soru Çözümü-1| 10.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "42:51",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "mfx9qQNR3Do",
+    "baslik": "5) Sabit İvmeli Hareket Soru Çözümü | Tema-1 Kuvvet ve Hareket-10.SINIF FİZİK MAARİF KAMPI-2026-2027",
+    "kanal": "Başkaya Fizik",
+    "kanal_url": null,
+    "sure": "40:36",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
   "306": [
+   {
+    "id": "9RgH7YAj4Z0",
+    "baslik": "Enerji Biçimleri | 10. Sınıf Fizik Maarif Modeli | Dosia",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "30:13",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "BRiOAXvu00M",
+    "baslik": "10) Enerji Kaynakları | Tema-2 Enerji | 10.SINIF FİZİK MAARİF KAMPI",
+    "kanal": "Başkaya Fizik",
+    "kanal_url": null,
+    "sure": "12:57",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "XSJEmKhFjH8",
+    "baslik": "10.Sınıf Fizik | Kinetik ve Potansiyel Enerji | Konu + Soru  Çözümü | Maarif Modeli #10SınıfFizik",
+    "kanal": "İbrahim Hoca",
+    "kanal_url": null,
+    "sure": "26:12",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "RFDVHkd6NwM",
+    "baslik": "İş - Güç - Enerji | 10.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "34:50",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
    {
     "id": "HuyLpN6j0Ys",
     "baslik": "Mekanik Enerjinin Korunumu - 1 | Enerji ve Hareket - 4 | 88 Günde AYT Fizik Kampı | 19. Gün | 2025",
@@ -1051,7 +2394,9 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Özcan Aykın fizik iş güç enerji"
-    }
+    },
+    "tur": "k",
+    "atla": "Eğik düzlemde mg·sin30 gibi trigonometrik bileşenli AYT iş-enerji sorularını atla; mekanik enerjinin korunumu mantığına odaklan."
    },
    {
     "id": "502d6hmKj2M",
@@ -1065,6 +2410,22 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Özcan Aykın fizik iş güç enerji"
+    },
+    "tur": "k",
+    "atla": "İpli-makaralı iki cisimli sistemde ip gerilmesinin mekanik enerjiyi değiştirdiği AYT sorusunu atla; yay ve sürtünmesiz ray korunumunu izle."
+   },
+   {
+    "id": "rM2zYnW3ZQg",
+    "baslik": "Enerji Ünite Tekrar Soru Çözümü - 10.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "43:32",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1081,7 +2442,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T19:19:39+03:00",
      "arama": "elle: 307 elektrik"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "dwZJlooomxw",
@@ -1094,54 +2456,153 @@
      "tarih": "2026-12-13T17:42:59+03:00",
      "arama": "10. sınıf fizik maarif elektrik akım direnç"
     },
-    "etiket": "Maarif"
+    "etiket": "Maarif",
+    "tur": "k"
+   },
+   {
+    "id": "kiAve3cgM5E",
+    "baslik": "Ohm Kanunu Konu Anlatımı - 10.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "35:06",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "W1pR2MdvU0A",
+    "baslik": "Topraklama Konu Anlatımı - 10.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "16:15",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "8nTkAM-1ACE",
+    "baslik": "Elektrik Akımına Karşı Alınması Gereken Önlemler | 10. Sınıf Fizik #2026",
+    "kanal": "tonguç 10. SINIF",
+    "kanal_url": null,
+    "sure": "12:50",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "He9W9eCQ6_k",
+    "baslik": "Dirençlerin Seri ve Paralel Bağlanması Soru Çözümü - 10.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "47:00",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "-NS4n4q54M8",
+    "baslik": "Elektrik Genel Tekrar Testi Soru Çözümü - 10.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "34:45",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
    }
   ],
   "308": [
    {
-    "id": "SHU_GsF8MsU",
-    "baslik": "Su Dalgalarında Kırınım | Dalga Mekaniği | 88 Günde AYT Fizik Kampı | 49. Gün",
-    "kanal": "Özcan Aykın FİZİK",
-    "kanal_url": "https://www.youtube.com/@%C3%96zcanAyk%C4%B1n",
-    "sure": "19:01",
-    "yayin": "1 yıl önce",
-    "etiket": "AYT Kampı",
+    "id": "n5T1iYFr38w",
+    "baslik": "Su Dalgalarında Yansıma Konu Anlatımı - 10.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "32:17",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Özcan Aykın fizik dalga"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "qahsRYcIvE4",
-    "baslik": "Doppler Olayı | Dalga Mekaniği | 88 Günde AYT Fizik Kampı | 51. Gün",
-    "kanal": "Özcan Aykın FİZİK",
-    "kanal_url": "https://www.youtube.com/@%C3%96zcanAyk%C4%B1n",
-    "sure": "21:27",
-    "yayin": "1 yıl önce",
-    "etiket": "AYT Kampı",
+    "id": "CpzPp9YQaM0",
+    "baslik": "Su Dalgalarında Kırılma Konu Anlatımı - 10.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "31:06",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Özcan Aykın fizik dalga"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "a_7LY8NBge4",
+    "baslik": "Rezonans ve Deprem Konu Anlatımı - 10.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "25:50",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "BfyqjV1F2O8",
+    "baslik": "Dalgalarda Temel Kavramlar - 10.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "41:40",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "0K8ajdDm6E8",
+    "baslik": "Dalgalar Ünite Genel Tekrar Soru Çözümü - 10.sınıf fizik yeni müfredat ( maarif model )",
+    "kanal": "Fizikfinito",
+    "kanal_url": null,
+    "sure": "23:03",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
   "309": [
-   {
-    "id": "qW-hKdZep_A",
-    "baslik": "3) AYT Kimya - Periyodik Sistem ve Elektronların Orbitallere Dizilimi - Görkem ŞAHİN - 2027",
-    "kanal": "Benim Hocam",
-    "kanal_url": "https://www.youtube.com/@BenimHocam",
-    "sure": "36:41",
-    "yayin": "1 yıl önce",
-    "etiket": "AYT",
-    "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:17:51+03:00",
-     "arama": "Görkem Şahin AYT Kimya Periyodik Sistem ve Elektronların Orbitallere Dizilimi"
-    }
-   },
    {
     "id": "3zy6yg_EvBw",
     "baslik": "6) TYT Kimya - 2.Ünite - Atom Modelleri - Görkem ŞAHİN - 2026",
@@ -1154,21 +2615,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:17:51+03:00",
      "arama": "Görkem Şahin TYT Kimya Atom Modelleri 2026"
-    }
-   },
-   {
-    "id": "x0QRRMj4uZM",
-    "baslik": "Periyodik Sistem | 4. Gün 1. Ders 1. Video | TYT Kimya Kampı 2027 | Atom ve Periyodik Sistem",
-    "kanal": "Ferrum",
-    "kanal_url": "https://www.youtube.com/@yferrum",
-    "sure": "27:11",
-    "yayin": "5 ay önce",
-    "etiket": "TYT Kampı 2027",
-    "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:17:51+03:00",
-     "arama": "Ferrum Periyodik Sistem TYT Kimya Kampı 2027"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "WT5oJEEI4uQ",
@@ -1182,6 +2630,95 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:17:51+03:00",
      "arama": "Meschemy İyonlaşma Enerjisi Elektronegatiflik 9.Sınıf Kimya"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "JCK3560pEAA",
+    "baslik": "Periyodik Tabloda Yer Bulma | 9.Sınıf Kimya Konu Anlatımı | Dosia | Meschemy Kimya",
+    "kanal": "Meschemy Kimya",
+    "kanal_url": null,
+    "sure": "1:09:48",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "lWrNP5Ditgk",
+    "baslik": "Periyodik Özellikler ve Değişim Eğilimleri | 9. Sınıf Kimya | Maarif Modeli",
+    "kanal": "Simyacı Kimya Akademisi",
+    "kanal_url": null,
+    "sure": "1:12:34",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "6B9h797Vofc",
+    "baslik": "🧪 9. Sınıf Kimya | 8. Ders | Atom Orbitalleri | 2026-2027 Maarif Modeli",
+    "kanal": "Celal Hoca ile Kimya",
+    "kanal_url": null,
+    "sure": "47:12",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "qW-hKdZep_A",
+    "baslik": "3) AYT Kimya - Periyodik Sistem ve Elektronların Orbitallere Dizilimi - Görkem ŞAHİN - 2027",
+    "kanal": "Benim Hocam",
+    "kanal_url": "https://www.youtube.com/@BenimHocam",
+    "sure": "36:41",
+    "yayin": "1 yıl önce",
+    "etiket": "AYT",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:17:51+03:00",
+     "arama": "Görkem Şahin AYT Kimya Periyodik Sistem ve Elektronların Orbitallere Dizilimi"
+    },
+    "tur": "k",
+    "atla": "5d/6d dizilimleri, [18Ar] soygaz kısaltması ve geçiş metallerinde ileri tam dolu orbital sayısı (AYT tipi) sorularını atla; Aufbau, Pauli ve Hund kurallarına odaklan."
+   },
+   {
+    "id": "x0QRRMj4uZM",
+    "baslik": "Periyodik Sistem | 4. Gün 1. Ders 1. Video | TYT Kimya Kampı 2027 | Atom ve Periyodik Sistem",
+    "kanal": "Ferrum",
+    "kanal_url": "https://www.youtube.com/@yferrum",
+    "sure": "27:11",
+    "yayin": "5 ay önce",
+    "etiket": "TYT Kampı 2027",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:17:51+03:00",
+     "arama": "Ferrum Periyodik Sistem TYT Kimya Kampı 2027"
+    },
+    "tur": "k",
+    "atla": "Başındaki AYT (KÇÇ/elektroliz) göndermelerini atla ve 2-8-8-2 katman diziliminin Maarif 9'da yer bulmak için tek başına yeterli olmadığını (orbital dizilimi gerektiğini) bil."
+   },
+   {
+    "id": "ZVZ9LKJ5-JM",
+    "baslik": "1. Tema Tarama Testi Çözümü | 1. Tema Etkileşim | 9. Sınıf Maarif Kimya Kampı",
+    "kanal": "Simyacı Kimya Akademisi ve FizMat Serhat",
+    "kanal_url": null,
+    "sure": "27:49",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1198,6 +2735,93 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Ferrum kimya kimyasal türler arası etkileşim"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "fOxQ-grkGIQ",
+    "baslik": "12) TYT Kimya - Kimyasal Türler Arası Etkileşimler - Görkem ŞAHİN - 2026",
+    "kanal": "Benim Hocam",
+    "kanal_url": "https://www.youtube.com/@BenimHocam",
+    "sure": "26:03",
+    "yayin": "1 yıl önce",
+    "etiket": "TYT",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "Görkem Şahin kimya kimyasal türler arası etkileşim"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "Re8PMVvdXxY",
+    "baslik": "Kimyasal Türler Arası Etkileşimler-1 Konu Anlatımı | 39 GÜNDE AYRINTILI KAMP 2026 | 9",
+    "kanal": "Meschemy Kimya",
+    "kanal_url": "https://www.youtube.com/@meschemykimya",
+    "sure": "19:10",
+    "yayin": "1 yıl önce",
+    "etiket": "YKS Kampı",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "Meschemy kimya kimyasal türler arası etkileşim"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "kvsOuxingqc",
+    "baslik": "Metalik ve İyonik Bağlar | 9KIM7 #2027",
+    "kanal": "tonguç 9. SINIF",
+    "kanal_url": null,
+    "sure": "22:43",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "OF-nvo890tM",
+    "baslik": "Kovalent bağ | 9.Sınıf Kimya Konu Anlatımı | Dosia | Meschemy Kimya",
+    "kanal": "Meschemy Kimya",
+    "kanal_url": null,
+    "sure": "42:58",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "HvfrvGDxrHw",
+    "baslik": "🧪 9. Sınıf Kimya | 28. Ders | 2. Tema 3. Bölüm | Sıvılar Viskozite | 2026",
+    "kanal": "Celal Hoca ile Kimya",
+    "kanal_url": null,
+    "sure": "17:41",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "nN7YE7IMfuU",
+    "baslik": "🧪 9. Sınıf Kimya | 25. Ders | 2. Tema 2. Bölüm | Katılar | 2026",
+    "kanal": "Celal Hoca ile Kimya",
+    "kanal_url": null,
+    "sure": "35:31",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -1212,64 +2836,65 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Görkem Şahin kimya kimyasal türler arası etkileşim"
-    }
+    },
+    "tur": "c"
    },
    {
-    "id": "fOxQ-grkGIQ",
-    "baslik": "12) TYT Kimya - Kimyasal Türler Arası Etkileşimler - Görkem ŞAHİN - 2026",
-    "kanal": "Benim Hocam",
-    "kanal_url": "https://www.youtube.com/@BenimHocam",
-    "sure": "26:03",
-    "yayin": "1 yıl önce",
-    "etiket": "TYT",
+    "id": "QiJn16YVYR8",
+    "baslik": "Etkileşimden Maddeye I Katılar I Sıvılar I Kısa Cevaplı Sorular -12  I 9. SINIF I Maarif Kimya Kampı",
+    "kanal": "KİMYA ADASI",
+    "kanal_url": null,
+    "sure": "20:16",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Görkem Şahin kimya kimyasal türler arası etkileşim"
-    }
-   },
-   {
-    "id": "Re8PMVvdXxY",
-    "baslik": "Kimyasal Türler Arası Etkileşimler-1 Konu Anlatımı | 39 GÜNDE AYRINTILI KAMP 2026 | 9",
-    "kanal": "Meschemy Kimya",
-    "kanal_url": "https://www.youtube.com/@meschemykimya",
-    "sure": "19:10",
-    "yayin": "1 yıl önce",
-    "etiket": "YKS Kampı",
-    "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Meschemy kimya kimyasal türler arası etkileşim"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
   "311": [
    {
-    "id": "y4htZ3m0oNE",
-    "baslik": "Sürdürülebilirlik-1 | 3.Ünite | 10.sınıf kimya yeni müfredat ( maarif model )",
-    "kanal": "Meschemy Kimya",
-    "kanal_url": "https://www.youtube.com/@meschemykimya",
-    "sure": "18:11",
-    "yayin": "7 ay önce",
+    "id": "3nUywVsdEJo",
+    "baslik": "2028 Maarif TYT Kimya Kampı - Nanoparçacıklar ve Ekolojik Sürdürülebilirlik",
+    "kanal": "Kimya Dersleri - Sinan İHTİYAROĞLU",
+    "kanal_url": null,
+    "sure": "25:07",
+    "yayin": null,
     "etiket": "Maarif",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Meschemy kimya sürdürülebilir"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "wAIO4thwlLI",
-    "baslik": "Sürdürülebilirlik-2 | 3.Ünite | 10.sınıf kimya yeni müfredat ( maarif model )",
-    "kanal": "Meschemy Kimya",
-    "kanal_url": "https://www.youtube.com/@meschemykimya",
-    "sure": "42:17",
-    "yayin": "7 ay önce",
+    "id": "DMPGEdobmJ0",
+    "baslik": "Metal Nanoparçacıklar ve Çevreye Etkileri  | 9. Sınıf Kimya #2026",
+    "kanal": "tonguç 9. SINIF",
+    "kanal_url": null,
+    "sure": "16:28",
+    "yayin": null,
     "etiket": "Maarif",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Meschemy kimya sürdürülebilir"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "dWFAZbf6ysM",
+    "baslik": "Sürdürülebilirlik I Nanoteknoloji I  BAĞLAM TEMELLİ TEST - 5 I 9. SINIF I Maarif Kimya Kampı",
+    "kanal": "KİMYA ADASI",
+    "kanal_url": null,
+    "sure": "10:22",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1286,7 +2911,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Ferrum kimya mol kavramı"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "YsaW6ie6NgI",
@@ -1300,7 +2926,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Ferrum kimya mol kavramı"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "nNQsbE00__w",
@@ -1314,24 +2941,9 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Meschemy kimya mol kavramı"
-    }
+    },
+    "tur": "k"
    },
-   {
-    "id": "H6BeFNGlK6c",
-    "baslik": "MOL KAVRAMI Genel Tekrar | 1.Ünite | Test Çözümü | 10.sınıf kimya yeni müfredat ( maarif model )",
-    "kanal": "Meschemy Kimya",
-    "kanal_url": "https://www.youtube.com/@meschemykimya",
-    "sure": "32:32",
-    "yayin": "1 yıl önce",
-    "etiket": "Maarif",
-    "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Meschemy kimya mol kavramı"
-    }
-   }
-  ],
-  "313": [
    {
     "id": "RTVa3XN4jv0",
     "baslik": "Gazlarda Kinetik Teori | 1.Ünite | 10.sınıf kimya yeni müfredat ( maarif model )",
@@ -1375,17 +2987,160 @@
     }
    },
    {
-    "id": "zk1WsGKZ3tg",
-    "baslik": "AYT Kimya Gazlar Full Tekrar | 13 Günde AYT Kampı 2. Gün (2026 YKS)",
+    "id": "dJRuQ51iCzc",
+    "baslik": "🧪 10. Sınıf Kimya | 2. Ders | Kimyasal Tepkime Türleri | 2025- 2026 Maarif Model | #chtayfa",
+    "kanal": "Celal Hoca ile Kimya",
+    "kanal_url": null,
+    "sure": "41:43",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "gxZ7vdYUQjE",
+    "baslik": "🧪 10. Sınıf Kimya | 7. Ders | Kimyasal Tepkimelerin Denkleştirilmesi | 2026-2027 Maarif Modeli",
+    "kanal": "Celal Hoca ile Kimya",
+    "kanal_url": null,
+    "sure": "27:24",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "ACIWyAj0C8s",
+    "baslik": "10. Sınıf Kimya 11. Ders | Stokiyometrik Hesaplamalar | Kimyasal Tepkimeler ve Hesaplamalar | MAARİF",
     "kanal": "Ferrum",
-    "kanal_url": "https://www.youtube.com/@yferrum",
-    "sure": "1:52:07",
-    "yayin": "7 ay önce",
-    "etiket": "AYT Kampı",
+    "kanal_url": null,
+    "sure": "22:27",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "lsGGtfw67gU",
+    "baslik": "Gazların Özellikleri | 1.Ünite | 10.sınıf kimya yeni müfredat ( maarif model )",
+    "kanal": "Meschemy Kimya",
+    "kanal_url": null,
+    "sure": "18:00",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "H6BeFNGlK6c",
+    "baslik": "MOL KAVRAMI Genel Tekrar | 1.Ünite | Test Çözümü | 10.sınıf kimya yeni müfredat ( maarif model )",
+    "kanal": "Meschemy Kimya",
+    "kanal_url": "https://www.youtube.com/@meschemykimya",
+    "sure": "32:32",
+    "yayin": "1 yıl önce",
+    "etiket": "Maarif",
     "dogrulama": {
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Ferrum kimya gazlar"
+     "arama": "Meschemy kimya mol kavramı"
+    },
+    "tur": "c"
+   },
+   {
+    "id": "EYVcPkO05fs",
+    "baslik": "29) TYT Kimya - Mol Kavramı Soru Çözümü - Görkem ŞAHİN - 2026",
+    "kanal": "Benim Hocam",
+    "kanal_url": null,
+    "sure": "47:45",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   }
+  ],
+  "313": [
+   {
+    "id": "of2AhBMQzo8",
+    "baslik": "ÇÖZÜNME SÜRECİ I ÇÖZELTİLER I  10. SINIF I MAARİF MODELİ I 2. TEMA : ÇEŞİTLİLİK",
+    "kanal": "KİMYA ADASI",
+    "kanal_url": null,
+    "sure": "18:12",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "Jq0Bndpe614",
+    "baslik": "Çözünürlük | 2.Ünite | 10.sınıf kimya yeni müfredat ( maarif model )",
+    "kanal": "Meschemy Kimya",
+    "kanal_url": null,
+    "sure": "23:03",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "L5dIcAABonE",
+    "baslik": "Derişim Birimleri | 2.Ünite | 10.sınıf kimya yeni müfredat ( maarif model )",
+    "kanal": "Meschemy Kimya",
+    "kanal_url": null,
+    "sure": "31:30",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "iGt4QxSUxjI",
+    "baslik": "Koligatif Özellikler | 2.Ünite | 10.sınıf kimya yeni müfredat ( maarif model )",
+    "kanal": "Meschemy Kimya",
+    "kanal_url": null,
+    "sure": "30:41",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "C_akZ-67PLU",
+    "baslik": "Çözeltiler Soru Çözümü | 2.Ünite | 10.sınıf kimya yeni müfredat ( maarif model )",
+    "kanal": "Meschemy Kimya",
+    "kanal_url": null,
+    "sure": "24:35",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1402,7 +3157,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Meschemy kimya sürdürülebilir"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "wAIO4thwlLI",
@@ -1416,6 +3172,49 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Meschemy kimya sürdürülebilir"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "eO2L9ZzIxXU",
+    "baslik": "10.Sınıf Kimya: Sürdürülebilirlik ve Yeşil Kimya | 🌍Geleceğin Kimyası ve Çevre",
+    "kanal": "Kecel Akademi",
+    "kanal_url": null,
+    "sure": "8:00",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "_rFnL9CIHBc",
+    "baslik": "10. Sınıf - Yeşil Kimya ve Sürdürülebilirlik Etkinlik 1 I Sayfa 300🔥 Yeni Müfredat",
+    "kanal": "Semih Balmuk Kimya",
+    "kanal_url": null,
+    "sure": "12:04",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "qBBgVarSXFE",
+    "baslik": "Sürdürülebilirlik Soru Çözümü | 3.Ünite | 10.sınıf kimya yeni müfredat ( maarif model )",
+    "kanal": "Meschemy Kimya",
+    "kanal_url": null,
+    "sure": "14:07",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1432,7 +3231,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Betül Biyoloji canlıların ortak özellikleri"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "DATfex02v4M",
@@ -1446,7 +3246,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Betül Biyoloji canlıların ortak özellikleri"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "nn2uXdrHDMo",
@@ -1460,7 +3261,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Biosem biyoloji canlıların ortak özellikleri"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "od6Z9deTK4Q",
@@ -1474,6 +3276,63 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Biosem biyoloji canlıların ortak özellikleri"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "g9cOw5bTgQQ",
+    "baslik": "6) İnorganik Moleküller | 9. Sınıf Biyoloji (Maarif Modeli, Yeni Müfredat)",
+    "kanal": "BETÜL BİYOLOJİ",
+    "kanal_url": null,
+    "sure": "25:33",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "LozAdx6gw8A",
+    "baslik": "7) Organik Moleküller | 9. Sınıf Biyoloji (Maarif Modeli, Yeni Müfredat)",
+    "kanal": "BETÜL BİYOLOJİ",
+    "kanal_url": null,
+    "sure": "16:53",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "cNMbBLyU-7c",
+    "baslik": "11) Enzimler | 9. Sınıf Biyoloji (Maarif Modeli, Yeni Müfredat)",
+    "kanal": "BETÜL BİYOLOJİ",
+    "kanal_url": null,
+    "sure": "31:44",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "4O09rDyyIDQ",
+    "baslik": "9. Sınıf Biyoloji Yeni Müfredat | İnorganik Bileşikler Soru Çözümü| Maarif Modeli | 17. Ders",
+    "kanal": "Biosem Biyoloji",
+    "kanal_url": null,
+    "sure": "13:43",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1490,7 +3349,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Betül Biyoloji madde geçiş"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "ObNZnRTs48Q",
@@ -1504,7 +3364,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Betül Biyoloji madde geçiş"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "xxjDvGtEKOg",
@@ -1518,7 +3379,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Biosem biyoloji madde geçiş"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "ndhghXoffGQ",
@@ -1532,7 +3394,65 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Biosem biyoloji hücre"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "pVluTudcxls",
+    "baslik": "9. SINIF BİYOLOJİ YENİ MÜFREDAT | CANLILARIN SINIFLANDIRILMASI | MAARİF MODELİ | 8. DERS",
+    "kanal": "Biosem Biyoloji",
+    "kanal_url": null,
+    "sure": "35:14",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
+   },
+   {
+    "id": "XmHz7C3K2Mc",
+    "baslik": "21) Sınıflandırmada Üç Üst Âlem (Domain) Sistemi | 9. Sınıf Biyoloji (Maarif, Yeni Müfredat)",
+    "kanal": "BETÜL BİYOLOJİ",
+    "kanal_url": null,
+    "sure": "32:18",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "fmTS4qf2Wq8",
+    "baslik": "22) Protista Alemi | 9. Sınıf Biyoloji (Maarif Modeli, Yeni Müfredat)",
+    "kanal": "BETÜL BİYOLOJİ",
+    "kanal_url": null,
+    "sure": "14:49",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "71IWKAo36ws",
+    "baslik": "Arkeler Alemi Konu Anlatımı ve Soru Çözümü | 39 GÜNDE AYRINTILI TYT BİYOLOJİ KAMPI 2026-27 | 25",
+    "kanal": "Biosem Biyoloji",
+    "kanal_url": null,
+    "sure": "17:28",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    },
+    "atla": "Bakterilerde endospor ve konjugasyon ayrıntısı içeren soruları atla; arke-bakteri temel karşılaştırmasına odaklan."
    }
   ],
   "317": [
@@ -1548,7 +3468,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Betül Biyoloji fotosentez"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "Jj4r1NYVi5w",
@@ -1562,7 +3483,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Biosem biyoloji fotosentez"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "5dA2Sq2WUtI",
@@ -1576,7 +3498,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Biosem biyoloji fotosentez"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "4Sljm6nREsc",
@@ -1590,6 +3513,77 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Betül Biyoloji hücresel solunum"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "gd6pmzGO4IQ",
+    "baslik": "Enerji Metabolizma İlişkisi-1| Enerji 1.Ünite | 10.sınıf biyoloji maarif model | ZEDUVA",
+    "kanal": "Biosem Biyoloji",
+    "kanal_url": null,
+    "sure": "11:00",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "qX_-ldn3IS4",
+    "baslik": "Fermantasyon | Enerji 1.Ünite | 10.sınıf biyoloji maarif model | ZEDUVA",
+    "kanal": "Biosem Biyoloji",
+    "kanal_url": null,
+    "sure": "19:41",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "dpRn9XOaHC8",
+    "baslik": "CANLILARDA SİNDİRİM YAPILARI | 10. SINIF MAARİF KONU ANLATIMI",
+    "kanal": "Biyosentez",
+    "kanal_url": null,
+    "sure": "23:11",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "QPw90NCcETI",
+    "baslik": "Fotosentez-Kemosentez Soru Çözümü | Enerji 1.Ünite | 10.sınıf biyoloji maarif model | ZEDUVA",
+    "kanal": "Biosem Biyoloji",
+    "kanal_url": null,
+    "sure": "5:53",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "CzCvmstj7Cg",
+    "baslik": "Enerji 1.Ünite | Ölçme Değerlendirme Soru Çözümü 10.sınıf biyoloji maarif model | ZEDUVA",
+    "kanal": "Biosem Biyoloji",
+    "kanal_url": null,
+    "sure": "35:58",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1606,7 +3600,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Betül Biyoloji ekosistem"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "XAXgXlvKVl4",
@@ -1620,7 +3615,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Betül Biyoloji ekosistem"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "oNZx-0qS__g",
@@ -1634,7 +3630,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Biosem biyoloji ekosistem"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "fUFxVa7htGI",
@@ -1648,6 +3645,63 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Biosem biyoloji ekosistem"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "Lm6c7BnCDlc",
+    "baslik": "EKOLOJİ MADDE DÖNGÜLERİ | MAARİF KAMPI 24.GÜN #maarif",
+    "kanal": "Merve Hoca",
+    "kanal_url": null,
+    "sure": "33:58",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "HJmHmEq_yIw",
+    "baslik": "Ekolojik Sürdürülebilirlik | Ekoloji 1.Ünite | 10.sınıf biyoloji maarif model | ZEDUVA",
+    "kanal": "Biosem Biyoloji",
+    "kanal_url": null,
+    "sure": "14:12",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "EvSGZ3iuhqY",
+    "baslik": "Komünite Popülasyon Etkinlik | Ekoloji 1.Ünite | 10.sınıf biyoloji maarif model | ZEDUVA",
+    "kanal": "Biosem Biyoloji",
+    "kanal_url": null,
+    "sure": "7:54",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "dLqQbTWQL_o",
+    "baslik": "Ekoloji Ölçme Değerlendirme Soru Çözümü | Ekoloji 1.Ünite | 10.sınıf biyoloji maarif model | ZEDUVA",
+    "kanal": "Biosem Biyoloji",
+    "kanal_url": null,
+    "sure": "17:00",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1664,7 +3718,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Rüştü Hoca türkçe ses bilgisi"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "yQQQwOPYLR8",
@@ -1678,6 +3733,50 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe ses bilgisi"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "KG9B3MNlJZg",
+    "baslik": "1.TYT - MSÜ - KPSS -2026-  PARLA DİL BİLGİSİ KAMPI - TEK VİDEODA SES BİLGİSİ - KADİR GÜMÜŞ",
+    "kanal": "Kadir Gümüş",
+    "kanal_url": "https://www.youtube.com/@kadirgumust%C3%BCrk%C3%A7e",
+    "sure": "1:21:03",
+    "yayin": "1 yıl önce",
+    "etiket": "TYT Kampı",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "Kadir Gümüş türkçe ses bilgisi"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "5fuCBfeCO9A",
+    "baslik": "9.sınıf ses olayları konu anlatımı ''maarif model''",
+    "kanal": "Türkçenin Matematiği",
+    "kanal_url": null,
+    "sure": "25:43",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "MDE7KwJSFRQ",
+    "baslik": "SES BİLGİSİ (Ses Olayları) Konu Anlatımı / 9.Sınıf Sözün İnceliğİ / Deniz Hoca",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "29:14",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -1692,20 +3791,35 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe ses bilgisi"
+    },
+    "tur": "c"
+   },
+   {
+    "id": "rJXmLaOYFqM",
+    "baslik": "SES BİLGİSİ SORU ÇÖZÜMÜ / 2027 TYT TÜRKÇE",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "31:40",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "KG9B3MNlJZg",
-    "baslik": "1.TYT - MSÜ - KPSS -2026-  PARLA DİL BİLGİSİ KAMPI - TEK VİDEODA SES BİLGİSİ - KADİR GÜMÜŞ",
-    "kanal": "Kadir Gümüş",
-    "kanal_url": "https://www.youtube.com/@kadirgumust%C3%BCrk%C3%A7e",
-    "sure": "1:21:03",
-    "yayin": "1 yıl önce",
-    "etiket": "TYT Kampı",
+    "id": "SZ2dL9hRu8I",
+    "baslik": "SES BİLGİSİ SORU ÇÖZÜMÜ 🔥 62 SORU | Meşakkat Dil Bilgisi",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "2:21:24",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Kadir Gümüş türkçe ses bilgisi"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1722,7 +3836,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe yazım kuralları"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "0qj6-mT9HVY",
@@ -1736,7 +3851,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe yazım kuralları"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "2QQNF8O7_2s",
@@ -1750,6 +3866,49 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Kadir Gümüş türkçe yazım kuralları"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "72Q-c4acrk8",
+    "baslik": "Yazım Kuralları | 20 Örnek | Rüştü Hoca",
+    "kanal": "Rüştü Hoca ile Türkçe",
+    "kanal_url": null,
+    "sure": "13:27",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "b6gEud6hg7M",
+    "baslik": "YAZIM KURALLARI SORU ÇÖZÜMÜ / 2027 TYT TÜRKÇE",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "41:59",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "G97JoFqopi8",
+    "baslik": "ÇIKMIŞ YAZIM KURALLARI / SON 7 YILIN TARAMASI",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "16:56",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1766,7 +3925,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe noktalama"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "c1Sh5hYggiw",
@@ -1780,7 +3940,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe noktalama"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "OBRoj3NfvTo",
@@ -1794,7 +3955,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Rüştü Hoca türkçe noktalama"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "gcfWjDnBQ84",
@@ -1808,6 +3970,49 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Rüştü Hoca türkçe noktalama"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "INeTSSReTRg",
+    "baslik": "TYT Noktalama İşaretleri Tek Videoda + PDF | Yankı Kampı 3. Gün | Kadir Gümüş",
+    "kanal": "Kadir Gümüş",
+    "kanal_url": null,
+    "sure": "1:02:35",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "BP0yW82AQLs",
+    "baslik": "NOKTALAMA İŞARETLERİ SORU ÇÖZÜMÜ +2 NET / 2027 TYT TÜRKÇE KAMPI",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "34:29",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "OEuq76h3j1E",
+    "baslik": "ÇIKMIŞ NOKTALAMA İŞARETLERİ / SON 8 YILIN SORULARI",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "35:53",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1824,6 +4029,65 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe sözcükte yapı"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "KcN1iAS32T8",
+    "baslik": "4. TYT - MSÜ - KPSS -2026-   TEK VİDEODA SÖZCÜKTE YAPI- KADİR GÜMÜŞ",
+    "kanal": "Kadir Gümüş",
+    "kanal_url": "https://www.youtube.com/@kadirgumust%C3%BCrk%C3%A7e",
+    "sure": "38:06",
+    "yayin": "1 yıl önce",
+    "etiket": "TYT",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "Kadir Gümüş türkçe sözcükte yapı"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "JeQ03Vmoawk",
+    "baslik": "TYT | Dil Bilgisi | Derece Kampı | Sözcükte Yapı | 6.GÜN | Rüştü Hoca",
+    "kanal": "Rüştü Hoca ile Türkçe",
+    "kanal_url": "https://www.youtube.com/@R%C3%BC%C5%9Ft%C3%BCHocaileT%C3%BCrk%C3%A7e",
+    "sure": "8:15",
+    "yayin": "2 ay önce",
+    "etiket": "TYT Kampı",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "Rüştü Hoca türkçe sözcükte yapı"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "mkjPl7H59M8",
+    "baslik": "SÖZCÜKTE YAPI: KÖK, GÖVDE VE TÜM YAPIM EKLERİ 💯 (TYT Türkçe 2026)",
+    "kanal": "Emek TAŞTAN",
+    "kanal_url": null,
+    "sure": "52:38",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "QM6m4bDJqY8",
+    "baslik": "26) Sözcükte Yapı | Ekler - 1 | Aker KARTAL - 2027",
+    "kanal": "Retro Yayıncılık",
+    "kanal_url": null,
+    "sure": "32:16",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -1838,34 +4102,21 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe sözcükte yapı"
-    }
+    },
+    "tur": "c"
    },
    {
-    "id": "KcN1iAS32T8",
-    "baslik": "4. TYT - MSÜ - KPSS -2026-   TEK VİDEODA SÖZCÜKTE YAPI- KADİR GÜMÜŞ",
-    "kanal": "Kadir Gümüş",
-    "kanal_url": "https://www.youtube.com/@kadirgumust%C3%BCrk%C3%A7e",
-    "sure": "38:06",
-    "yayin": "1 yıl önce",
+    "id": "kvhJLr4hyaE",
+    "baslik": "31) Sözcükte Yapı | Yapı Bilgisi | Soru Çözümü | Aker KARTAL - 2027",
+    "kanal": "Retro Yayıncılık",
+    "kanal_url": null,
+    "sure": "19:42",
+    "yayin": null,
     "etiket": "TYT",
+    "tur": "c",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Kadir Gümüş türkçe sözcükte yapı"
-    }
-   },
-   {
-    "id": "JeQ03Vmoawk",
-    "baslik": "TYT | Dil Bilgisi | Derece Kampı | Sözcükte Yapı | 6.GÜN | Rüştü Hoca",
-    "kanal": "Rüştü Hoca ile Türkçe",
-    "kanal_url": "https://www.youtube.com/@R%C3%BC%C5%9Ft%C3%BCHocaileT%C3%BCrk%C3%A7e",
-    "sure": "8:15",
-    "yayin": "2 ay önce",
-    "etiket": "TYT Kampı",
-    "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Rüştü Hoca türkçe sözcükte yapı"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1882,21 +4133,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Kadir Gümüş türkçe sözcük türleri"
-    }
-   },
-   {
-    "id": "sYoJQbDeBxs",
-    "baslik": "6. TYT-MSÜ-KPSS -2026-  TEK VİDEODA SÖZCÜK TÜRLERİ-II- KADİR GÜMÜŞ",
-    "kanal": "Kadir Gümüş",
-    "kanal_url": "https://www.youtube.com/@kadirgumust%C3%BCrk%C3%A7e",
-    "sure": "1:14:43",
-    "yayin": "1 yıl önce",
-    "etiket": "TYT",
-    "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Kadir Gümüş türkçe sözcük türleri"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "wigVQhafBFM",
@@ -1910,6 +4148,35 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe sözcük türleri"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "su0P69I2T-o",
+    "baslik": "37) Sözcük Türleri | Zarflar | Aker KARTAL - 2027",
+    "kanal": "Retro Yayıncılık",
+    "kanal_url": null,
+    "sure": "30:16",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "8muKmRtRAX0",
+    "baslik": "EDAT - BAĞLAÇ - ÜNLEM / 2027 TYT TÜRKÇE KAMPI",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "55:46",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -1924,6 +4191,22 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe sözcük türleri"
+    },
+    "tur": "k",
+    "atla": "Bu videonun içeriğini denetleyemedik; konu dışına çıkarsa başka hocaya geç."
+   },
+   {
+    "id": "kc0_tXr25Nw",
+    "baslik": "40) Sözcük Türleri | Soru Çözümü | Aker KARTAL - 2027",
+    "kanal": "Retro Yayıncılık",
+    "kanal_url": null,
+    "sure": "10:41",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1940,7 +4223,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Rüştü Hoca türkçe fiilimsi"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "F4NBnuvq5XQ",
@@ -1954,6 +4238,49 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe fiilimsi"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "sYoJQbDeBxs",
+    "baslik": "6. TYT-MSÜ-KPSS -2026-  TEK VİDEODA SÖZCÜK TÜRLERİ-II- KADİR GÜMÜŞ",
+    "kanal": "Kadir Gümüş",
+    "kanal_url": "https://www.youtube.com/@kadirgumust%C3%BCrk%C3%A7e",
+    "sure": "1:14:43",
+    "yayin": "1 yıl önce",
+    "etiket": "TYT",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "Kadir Gümüş türkçe sözcük türleri"
+    }
+   },
+   {
+    "id": "tFhiJlfE5Xk",
+    "baslik": "Fiil - Kip - Kişi 2027 TYT Türkçe Kampı | 21 Günde Dil Bilgisi 12. Gün",
+    "kanal": "Türkçenin Matematiği",
+    "kanal_url": null,
+    "sure": "1:16:35",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "oCjZ1QMO_yI",
+    "baslik": "EK FİİL (EK-EYLEM) / 2027 TYT TÜRKÇE KAMPI",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "29:47",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -1968,6 +4295,35 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe fiilimsi"
+    },
+    "tur": "c"
+   },
+   {
+    "id": "gBaDylZjNo8",
+    "baslik": "Fiilde Çatı - Konu Anlatımı ve Soru Çözümü💯Günde TYT Türkçe Kampı 35.Gün",
+    "kanal": "Emek TAŞTAN",
+    "kanal_url": null,
+    "sure": "39:46",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "tHMTj3vbRuA",
+    "baslik": "45) Fiiller | Soru Çözümü | Aker KARTAL - 2027",
+    "kanal": "Retro Yayıncılık",
+    "kanal_url": null,
+    "sure": "12:05",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -1984,6 +4340,64 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe cümlenin ögeleri"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "JtzwptycjM0",
+    "baslik": "7. TYT-MSÜ-KPSS -2026-  TEK VİDEODA SÖZ GRUBU-CÜMLENİN ÖGELERİ-CÜMLE TÜRLERİ- KADİR GÜMÜŞ",
+    "kanal": "Kadir Gümüş",
+    "kanal_url": "https://www.youtube.com/@kadirgumust%C3%BCrk%C3%A7e",
+    "sure": "1:01:33",
+    "yayin": "1 yıl önce",
+    "etiket": "TYT",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "Kadir Gümüş türkçe cümlenin ögeleri"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "SL4Oadw37eM",
+    "baslik": "Cümle Türleri - Konu Anlatımı ve Soru Çözümü💯Günde TYT Türkçe Kampı 36.Gün",
+    "kanal": "Emek TAŞTAN",
+    "kanal_url": null,
+    "sure": "21:54",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "6ONJUNmbpZM",
+    "baslik": "CÜMLE TÜRLERİ / 2027 TYT TÜRKÇE KAMPI",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "37:10",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "lpoaJ8wcLr8",
+    "baslik": "47) Cümle Türleri | Aker KARTAL - 2027",
+    "kanal": "Retro Yayıncılık",
+    "kanal_url": null,
+    "sure": "21:31",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -1998,34 +4412,21 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe cümlenin ögeleri"
-    }
+    },
+    "tur": "c"
    },
    {
-    "id": "JtzwptycjM0",
-    "baslik": "7. TYT-MSÜ-KPSS -2026-  TEK VİDEODA SÖZ GRUBU-CÜMLENİN ÖGELERİ-CÜMLE TÜRLERİ- KADİR GÜMÜŞ",
-    "kanal": "Kadir Gümüş",
-    "kanal_url": "https://www.youtube.com/@kadirgumust%C3%BCrk%C3%A7e",
-    "sure": "1:01:33",
-    "yayin": "1 yıl önce",
+    "id": "pYk6n0lps-4",
+    "baslik": "CÜMLENİN ÖGELERİ Soru Çözümü 📌46 Günde TYT TÜRKÇE Kampı 2024 +PDF📕(29.Gün) Deniz Hoca",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "23:09",
+    "yayin": null,
     "etiket": "TYT",
+    "tur": "c",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Kadir Gümüş türkçe cümlenin ögeleri"
-    }
-   },
-   {
-    "id": "7rVFBNixiQM",
-    "baslik": "TR'de İlk ve Tek | Cümlenin Ögeleri | Canlı Dil Bilgisi Kampı",
-    "kanal": "Rüştü Hoca ile Türkçe",
-    "kanal_url": "https://www.youtube.com/@R%C3%BC%C5%9Ft%C3%BCHocaileT%C3%BCrk%C3%A7e",
-    "sure": "41:54",
-    "yayin": "11 gün önce yayınlandı",
-    "etiket": "YKS Kampı",
-    "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Rüştü Hoca türkçe cümlenin ögeleri"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -2042,6 +4443,50 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe anlatım bozuklu"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "XcsUpEr0M1Q",
+    "baslik": "9.GÜN | Anlatım Bozukluğu | Dil Bilgisinin Ritmi Kampı | +PDF | Rüştü Hoca",
+    "kanal": "Rüştü Hoca ile Türkçe",
+    "kanal_url": "https://www.youtube.com/@R%C3%BC%C5%9Ft%C3%BCHocaileT%C3%BCrk%C3%A7e",
+    "sure": "15:29",
+    "yayin": "3 ay önce",
+    "etiket": "YKS Kampı",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "Rüştü Hoca türkçe anlatım bozuklu"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "Lxa2hIvGYCI",
+    "baslik": "52) Anlatım Bozukluğu | Aker KARTAL - 2027",
+    "kanal": "Retro Yayıncılık",
+    "kanal_url": null,
+    "sure": "17:20",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "4BA3ALah1tw",
+    "baslik": "Anlatım Bozuklukları 2027 TYT Türkçe Kampı | 21 Günde Dil Bilgisi 19. Gün",
+    "kanal": "Türkçenin Matematiği",
+    "kanal_url": null,
+    "sure": "18:55",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -2056,20 +4501,35 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe anlatım bozuklu"
+    },
+    "tur": "c"
+   },
+   {
+    "id": "IslC4lnCvQE",
+    "baslik": "ANLATIM BOZUKLUKLARI Soru Çözümü 📌 36 GÜNDE TÜRKÇE KAMPI | 32.Gün",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "18:58",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "XcsUpEr0M1Q",
-    "baslik": "9.GÜN | Anlatım Bozukluğu | Dil Bilgisinin Ritmi Kampı | +PDF | Rüştü Hoca",
-    "kanal": "Rüştü Hoca ile Türkçe",
-    "kanal_url": "https://www.youtube.com/@R%C3%BC%C5%9Ft%C3%BCHocaileT%C3%BCrk%C3%A7e",
-    "sure": "15:29",
-    "yayin": "3 ay önce",
-    "etiket": "YKS Kampı",
+    "id": "MuJrjR6oof4",
+    "baslik": "Anlatım Bozukluğu Soru Çözümü 📌46 Günde TYT TÜRKÇE Kampı 2024 +PDF📕(42.Gün) Deniz Hoca",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "19:17",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Rüştü Hoca türkçe anlatım bozuklu"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -2086,6 +4546,35 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe sözcükte anlam"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "tNYVryDOgDs",
+    "baslik": "39) TYT Türkçe - Sözcükte Anlam - Kadir GÜMÜŞ - 2026",
+    "kanal": "Benim Hocam",
+    "kanal_url": null,
+    "sure": "1:14:59",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "-y5OVO4u9rk",
+    "baslik": "54) Sözcükte Anlam - 1 | Aker KARTAL - 2027",
+    "kanal": "Retro Yayıncılık",
+    "kanal_url": null,
+    "sure": "29:03",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -2100,6 +4589,35 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe sözcükte anlam"
+    },
+    "tur": "c"
+   },
+   {
+    "id": "nDcLifBI-UM",
+    "baslik": "SÖZCÜKTE ANLAM Soru Çözümü 📌 36 GÜNDE TÜRKÇE KAMPI | 34.Gün",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "22:26",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "tRSsxLaDRk4",
+    "baslik": "SÖZCÜKTE ANLAM SORU ÇÖZÜMÜ (1-8.Testler) 2025 PARAGRAF SORU ÇÖZÜMÜ - / Deniz Hoca",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "1:41:31",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -2116,6 +4634,21 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe cümlede anlam"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "5FNTWh8F0uk",
+    "baslik": "57) Cümlede Anlam - 1 | Anlamlarına Göre Cümleler | Aker KARTAL - 2027",
+    "kanal": "Retro Yayıncılık",
+    "kanal_url": null,
+    "sure": "22:16",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -2130,10 +4663,67 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe cümlede anlam"
+    },
+    "tur": "c"
+   },
+   {
+    "id": "iuG80X8lZkM",
+    "baslik": "CÜMLEDE ANLAM Soru Çözümü 📌 36 GÜNDE TÜRKÇE KAMPI | 36.Gün",
+    "kanal": "Deniz Hoca",
+    "kanal_url": null,
+    "sure": "19:41",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "GOb9YvuXYFU",
+    "baslik": "10 ADIMDA PARAGRAF (Cümlede Anlam) SARI SERİ / Aker KARTAL",
+    "kanal": "Aker Kartal",
+    "kanal_url": null,
+    "sure": "12:54",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
   "411": [
+   {
+    "id": "9uVcQ25YJIU",
+    "baslik": "14) Paragrafta Anlam | Paragraf Oluşturma | Türkçe | Aker KARTAL - 2027",
+    "kanal": "Retro Yayıncılık",
+    "kanal_url": null,
+    "sure": "9:45",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "AJlah914Ybg",
+    "baslik": "63) Paragrafta Anlam | Akışı Bozan ve İkiye Bölme | Aker KARTAL - 2027",
+    "kanal": "Retro Yayıncılık",
+    "kanal_url": null,
+    "sure": "16:35",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
    {
     "id": "oRBKP9nH0Co",
     "baslik": "PARAGRAFTA SIRALAMA SORULARI /2027 Paragraf Kampı +Maarif Model (2028) TYT-MSÜ-KPSS-ALES-DGS",
@@ -2146,7 +4736,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe paragrafta yapı"
-    }
+    },
+    "tur": "c"
    },
    {
     "id": "kz5i2stzllo",
@@ -2160,50 +4751,51 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Deniz Hoca türkçe paragrafta yapı"
-    }
+    },
+    "tur": "c"
    },
    {
-    "id": "qVdpSA9DRqM",
-    "baslik": "1. PARAGRAFIN ALTIN KURALLARI - PARLA PARAGRAF (KADİR GÜMÜŞ) (2026)",
-    "kanal": "Kadir Gümüş",
-    "kanal_url": "https://www.youtube.com/@kadirgumust%C3%BCrk%C3%A7e",
-    "sure": "15:19",
-    "yayin": "9 ay önce",
-    "etiket": "YKS",
+    "id": "MFbsmDRfGdI",
+    "baslik": "PARAGRAFIN YAPISI (Akışı Bozan, İkiye Bölme, Sıralama) 🔥 | 2026 PARAGRAF KAMPI (HAMLE 1 - TEST 1)",
+    "kanal": "Emek TAŞTAN",
+    "kanal_url": null,
+    "sure": "53:22",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Kadir Gümüş türkçe paragrafta yapı"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
   "412": [
    {
-    "id": "0Q40HKKRr8c",
-    "baslik": "PARAGRAFTA ANA DÜŞÜNCE SORULARI / 2027 Paragraf Kampı +Maarif Model (2028) / TYT-MSÜ-KPSS-ALES-DGS",
-    "kanal": "Deniz Hoca",
-    "kanal_url": "https://www.youtube.com/@DenizHoca",
-    "sure": "1:03:45",
-    "yayin": "5 ay önce",
-    "etiket": "2028 Maarif Kampı",
+    "id": "yG38y_18gGQ",
+    "baslik": "66) Paragrafta Anlam | Yardımcı Düşünce | Aker KARTAL - 2027",
+    "kanal": "Retro Yayıncılık",
+    "kanal_url": null,
+    "sure": "16:43",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Deniz Hoca türkçe paragrafta anlam"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "MA35jjZ2pqE",
-    "baslik": "PARAGRAFTA ANA DÜŞÜNCE SORULARI / Paragraf Taktikleri Kampı 2026 📌 1.Gün TYT -KPSS-ALES-DGS",
-    "kanal": "Deniz Hoca",
-    "kanal_url": "https://www.youtube.com/@DenizHoca",
-    "sure": "34:21",
-    "yayin": "1 yıl önce",
-    "etiket": "TYT Kampı",
+    "id": "ZvbHOxlXioA",
+    "baslik": "Paragraf Yardımcı Düşünceler Konu Anlatımı | 20 GÜNDE ANLAM BİLGİSİ PARAGRAF KAMPI 2026 | 20",
+    "kanal": "Türkçe Saati",
+    "kanal_url": null,
+    "sure": "23:40",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Deniz Hoca türkçe paragrafta anlam"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -2218,6 +4810,66 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Kadir Gümüş türkçe paragrafta anlam"
+    },
+    "tur": "k",
+    "atla": "Yalnızca paragraf okuma ve olumsuz soru kökü taktiklerini dinle; başlangıç ve sondaki kamp düzeni ile süre sohbetini atla."
+   },
+   {
+    "id": "0Q40HKKRr8c",
+    "baslik": "PARAGRAFTA ANA DÜŞÜNCE SORULARI / 2027 Paragraf Kampı +Maarif Model (2028) / TYT-MSÜ-KPSS-ALES-DGS",
+    "kanal": "Deniz Hoca",
+    "kanal_url": "https://www.youtube.com/@DenizHoca",
+    "sure": "1:03:45",
+    "yayin": "5 ay önce",
+    "etiket": "2028 Maarif Kampı",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "Deniz Hoca türkçe paragrafta anlam"
+    },
+    "tur": "c"
+   },
+   {
+    "id": "MA35jjZ2pqE",
+    "baslik": "PARAGRAFTA ANA DÜŞÜNCE SORULARI / Paragraf Taktikleri Kampı 2026 📌 1.Gün TYT -KPSS-ALES-DGS",
+    "kanal": "Deniz Hoca",
+    "kanal_url": "https://www.youtube.com/@DenizHoca",
+    "sure": "34:21",
+    "yayin": "1 yıl önce",
+    "etiket": "TYT Kampı",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "Deniz Hoca türkçe paragrafta anlam"
+    },
+    "tur": "c"
+   },
+   {
+    "id": "WjD14S0l338",
+    "baslik": "Paragraf Yardımcı Düşünceler Soru Çözümü | 20 GÜNDE ZEMİN HAZIRLA PARAGRAF ANLAM KAMPI 2026 | 20",
+    "kanal": "Türkçe Saati",
+    "kanal_url": null,
+    "sure": "2:19:17",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "mAP4H9REHr0",
+    "baslik": "📌 46) Paragrafta Yardımcı Düşünceler | Soru Çözümü (Test - 1) | 3 Adımda Paragraf",
+    "kanal": "Eyüp Hoca'yla Türkçe ve Edebiyat",
+    "kanal_url": null,
+    "sure": "13:43",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -2234,7 +4886,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Coğrafyanın Kodları doğa ve insan"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "ndOsnbesIZ4",
@@ -2248,6 +4901,50 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Coğrafyanın Kodları coğrafyanın bölümleri"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "ujR3jTAPiq0",
+    "baslik": "9. SINIF MAARİF COĞRAFYA | COĞRAFYA BİLİMİNİN KONUSU VE BÖLÜMLERİ 🌍 | 1. GÜN",
+    "kanal": "Cemografya",
+    "kanal_url": null,
+    "sure": "36:54",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "ezlf0ob-S-4",
+    "baslik": "9. Sınıf Coğrafya 1. Ünite | Coğrafyanın Doğası Konu Anlatımı",
+    "kanal": "e akademi tv",
+    "kanal_url": null,
+    "sure": "22:51",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    },
+    "atla": "Bu videonun içeriğini denetleyemedik; konu dışına çıkarsa başka hocaya geç."
+   },
+   {
+    "id": "Zx6bArZ49Gg",
+    "baslik": "Doğa ve insan - Coğrafyanın Bölümleri Soru Çözümü | 39 GÜNDE AYRINTILI TYT COĞRAFYA KAMPI 2026 | 1",
+    "kanal": "Coğrafyanın Kodları",
+    "kanal_url": null,
+    "sure": "28:24",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -2264,20 +4961,49 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Coğrafyanın Kodları projeksiyon"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "lmFGwdkEURc",
+    "baslik": "2.ünite 📕 Harita okuryazarlığı | Mekanın sembolik dili harita 🔴 9.SINIF | 2026 YENİ MÜFREDAT",
+    "kanal": "Coğrafyanın Kodları",
+    "kanal_url": null,
+    "sure": "59:46",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "JuB53WCvhKI",
-    "baslik": "Coğrafya Türkiye haritası zemin hazırla | TYT COĞRAFYA KAMPI 2026-2027",
-    "kanal": "Coğrafyanın Kodları",
-    "kanal_url": "https://www.youtube.com/@cografyaninkodlari",
-    "sure": "21:56",
-    "yayin": "1 yıl önce",
-    "etiket": "TYT Kampı",
+    "id": "YQKEUSQDEog",
+    "baslik": "9. SINIF COĞRAFYA | MAARİF MODEL DERS 2 | MEKANSAL BİLGİ TEKNOLOJİLERİ / HARİTA OKUR YAZARLIĞI 1",
+    "kanal": "Coğrafya Cepte",
+    "kanal_url": null,
+    "sure": "30:57",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Coğrafyanın Kodları harita"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "k6pxsLHmJNk",
+    "baslik": "Coğrafya soru çözümü📕Harita okuryazarlığı  | Mekanın sembolik dili harita 🔴 9.SINIF | 2025",
+    "kanal": "Coğrafyanın Kodları",
+    "kanal_url": null,
+    "sure": "21:50",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -2294,7 +5020,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Coğrafyanın Kodları iklim"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "JkjPddhQnWA",
@@ -2308,24 +5035,82 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Coğrafyanın Kodları iklim"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "yuYTPw-yrpE",
+    "baslik": "İklim tipleri konu anlatımı 📕 3.ünite 🔴 9.sınıf coğrafya | 2025",
+    "kanal": "Coğrafyanın Kodları",
+    "kanal_url": null,
+    "sure": "43:10",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
+   },
+   {
+    "id": "3eykZ8cHe68",
+    "baslik": "10. SINIF COĞRAFYA | MAARİF MODEL DERS 5 | DOĞAL SİSTEMLER | TEKTONİK SÜREÇLER 3- LEVHA HAREKETLERİ",
+    "kanal": "Coğrafya Cepte",
+    "kanal_url": null,
+    "sure": "29:58",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "a9KRqXdyNIA",
+    "baslik": "COĞ.9.3.1 Hava Olayları ve Günlük Hayata Etkileri | 9. Sınıf Coğrafya (Maarif Modeli)",
+    "kanal": "ÖĞRETMEN İMECESİ",
+    "kanal_url": null,
+    "sure": "6:41",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "StHU_pUNcM8",
+    "baslik": "10. Sınıf Coğrafya Levha Hareketleri: Ayrılma, Kayma, Çarpışma Konu Anlatımı | 2027 Maarif Uyumlu",
+    "kanal": "HangiSoru",
+    "kanal_url": null,
+    "sure": "16:35",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "MJk12PwEdNA",
+    "baslik": "9. Sınıf Coğrafya 3. Ünite Soru Çözümü | Doğal Sistemler ve Süreçler | Ücretsiz PDF",
+    "kanal": "Bülent Hoca İle Coğrafya",
+    "kanal_url": null,
+    "sure": "16:39",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    },
+    "atla": "İlk yarıdaki yerel saat, uzaktan algılama ve CBS sorularını (yaklaşık ilk 8-9 dakika) atla; atmosfer ve iklim sorularından itibaren izle."
    }
   ],
   "416": [
-   {
-    "id": "u35uyn478Eo",
-    "baslik": "TYT Coğrafya kritik konular kampı | 2026 - 2027 | 12 GÜNDE ( GÜN4 Nüfus Soru çözüm )",
-    "kanal": "Coğrafyanın Kodları",
-    "kanal_url": "https://www.youtube.com/@cografyaninkodlari",
-    "sure": "1:15:21",
-    "yayin": "1 yıl önce",
-    "etiket": "TYT Kampı",
-    "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Coğrafyanın Kodları nüfus"
-    }
-   },
    {
     "id": "U22oGb3dJL8",
     "baslik": "Nüfus piramitleri konu + soru | 39 GÜNDE AYRINTILI TYT COĞRAFYA KAMPI 2026 | 29",
@@ -2338,6 +5123,120 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Coğrafyanın Kodları nüfus"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "h4zrcOLXlZM",
+    "baslik": "Demografik Dönüşüm Süreci ve Nüfus Piramitleri | 9. Sınıf Coğrafya #2026",
+    "kanal": "tonguç 9. SINIF",
+    "kanal_url": null,
+    "sure": "13:46",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "NQ1QXL62Lpc",
+    "baslik": "Nüfusun dağılışı ve hareketleri göçler📕 4.ünite nüfusun dinamikleri 🔴 9.sınıf coğrafya | 2025",
+    "kanal": "Coğrafyanın Kodları",
+    "kanal_url": null,
+    "sure": "34:01",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "mEyXyCMzono",
+    "baslik": "10.Sınıf I Yerleşmelerin Kuruluşu ve Gelişimi - Yerleşmelerin Fonksiyonları I  Maarif Modeli",
+    "kanal": "Enes Hoca Coğrafya",
+    "kanal_url": null,
+    "sure": "25:08",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "L61JqecYKKw",
+    "baslik": "10. Sınıf Coğrafya Yerleşmelerin Fonksiyonları Konu Anlatımı | 2027 Maarif Uyumlu",
+    "kanal": "HangiSoru",
+    "kanal_url": null,
+    "sure": "13:54",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "ESEC838w7Ks",
+    "baslik": "COĞ.10.4.1 Yerleşmelerin Kuruluşu ve Gelişimi | 10. Sınıf Coğrafya (Maarif Modeli)",
+    "kanal": "ÖĞRETMEN İMECESİ",
+    "kanal_url": null,
+    "sure": "5:47",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "u35uyn478Eo",
+    "baslik": "TYT Coğrafya kritik konular kampı | 2026 - 2027 | 12 GÜNDE ( GÜN4 Nüfus Soru çözüm )",
+    "kanal": "Coğrafyanın Kodları",
+    "kanal_url": "https://www.youtube.com/@cografyaninkodlari",
+    "sure": "1:15:21",
+    "yayin": "1 yıl önce",
+    "etiket": "TYT Kampı",
+    "dogrulama": {
+     "yontem": "youtube-oembed",
+     "tarih": "2026-12-13T18:49:02+03:00",
+     "arama": "Coğrafyanın Kodları nüfus"
+    },
+    "tur": "c"
+   },
+   {
+    "id": "EgJQjQD0u0o",
+    "baslik": "Nüfus Piramitleri Ayrıntılı Soru Çözümü",
+    "kanal": "Kısa ve Net Coğrafya",
+    "kanal_url": null,
+    "sure": "17:29",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "e8SarOq9ppQ",
+    "baslik": "4 .TEMA / TEST - 9 (Nüfus Piramitleri) #maarifmodelcoğrafya #maarifcoğrafya",
+    "kanal": "YAVUZ TUNA COĞRAFYA",
+    "kanal_url": null,
+    "sure": "16:52",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -2354,7 +5253,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Coğrafyanın Kodları ekonomik faaliyet"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "Zy_6Fgs84N4",
@@ -2368,6 +5268,63 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Coğrafyanın Kodları ekonomik faaliyet"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "-edaSl_DKhA",
+    "baslik": "Ekonomik Faaliyet Türleri – Gelişmişlik | Hız Akademi 10. Sınıf Coğrafya",
+    "kanal": "Hız Yayınları Lise",
+    "kanal_url": null,
+    "sure": "17:38",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "ZKa7ZcLAJoE",
+    "baslik": "Ekonomik sektörler ve gelişmişlik - Türkiye'de ekonomik sektörler | 10.sınıf coğrafya maarif model",
+    "kanal": "Coğrafyanın Kodları",
+    "kanal_url": null,
+    "sure": "19:01",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "mvIx94qOzFo",
+    "baslik": "5.TEMA / TEST 1 (EKONOMİK FAALİYETLERİ ETKİLEYEN COĞRAFİ FAKTÖRLER - 1) #maarifcoğrafyakampı",
+    "kanal": "YAVUZ TUNA COĞRAFYA",
+    "kanal_url": null,
+    "sure": "17:38",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "JIJt7r_YDkg",
+    "baslik": "5.TEMA / TEST - 10 (Ekonomik Faaliyetler) #maarifmodelicoğrafya #maarifcoğrafya",
+    "kanal": "YAVUZ TUNA COĞRAFYA",
+    "kanal_url": null,
+    "sure": "16:51",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -2384,6 +5341,35 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Coğrafyanın Kodları afet"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "_mp53y25Z9M",
+    "baslik": "COĞ.9.6.1 Tehlike, Risk ve Afet | 9. Sınıf Coğrafya (Maarif Modeli)",
+    "kanal": "ÖĞRETMEN İMECESİ",
+    "kanal_url": null,
+    "sure": "6:40",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "30RizkbgNdA",
+    "baslik": "Afetlerle Mücadele – Afet Bilinci | Hız Akademi 10. Sınıf Coğrafya",
+    "kanal": "Hız Yayınları Lise",
+    "kanal_url": null,
+    "sure": "16:29",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
@@ -2398,7 +5384,37 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Coğrafyanın Kodları afet"
+    },
+    "tur": "c"
+   },
+   {
+    "id": "LayXdXCXX6w",
+    "baslik": "ÖSYM SORAR-DOĞAL AFETLER SORU ÇÖZÜMÜ (TYT)",
+    "kanal": "İBRAHİM ÇETİNKAYA COĞRAFYA",
+    "kanal_url": null,
+    "sure": "13:12",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
+   },
+   {
+    "id": "-dCAX2EdqzI",
+    "baslik": "maarif model tyt coğrafya kampı | Doğal afetler ve bölge kavramı soru çözümü | 15.gün",
+    "kanal": "Bülent Hoca İle Coğrafya",
+    "kanal_url": null,
+    "sure": "21:54",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    },
+    "atla": "İlk yarıdaki afet ve afet yönetimi sorularını izle; ikinci yarıdaki bölge kavramı ve işlevsel bölge sorularını (419 konusu) atla."
    }
   ],
   "419": [
@@ -2414,20 +5430,92 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T18:49:02+03:00",
      "arama": "Coğrafyanın Kodları bölge"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "KaImNrWaZEo",
+    "baslik": "Bölge türleri ve bölge sınırları  konu anlatımı yeni müfredat 🔴 9.sınıf coğrafya | 2025",
+    "kanal": "Coğrafyanın Kodları",
+    "kanal_url": null,
+    "sure": "19:26",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    },
    {
-    "id": "I7s3iYnYYoE",
-    "baslik": "Milli Parklar - Serbest bölgeler - Turizm koridorları - Sınırlar | KPSS - AGS COĞRAFYA KAMPI 2026",
-    "kanal": "Coğrafyanın Kodları",
-    "kanal_url": "https://www.youtube.com/@cografyaninkodlari",
-    "sure": "39:55",
-    "yayin": "9 ay önce",
-    "etiket": "YKS Kampı",
+    "id": "tqwF7_0tkv0",
+    "baslik": "9. SINIF I Coğrafya I BÖLGELER, ÜLKELER VE KÜRESEL BAĞLANTILAR    I Maarif Modeli",
+    "kanal": "Enes Hoca Coğrafya",
+    "kanal_url": null,
+    "sure": "15:24",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
     "dogrulama": {
-     "yontem": "youtube-oembed",
-     "tarih": "2026-12-13T18:49:02+03:00",
-     "arama": "Coğrafyanın Kodları bölge"
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "nN8QfGa2Sok",
+    "baslik": "9. Sınıf Coğrafya | Bölgeler, Ülkeler Ve Küresel Bağlantılar | Konu Anlatımı",
+    "kanal": "TRAPİX",
+    "kanal_url": null,
+    "sure": "5:58",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    },
+    "atla": "Bu videonun içeriğini denetleyemedik; konu dışına çıkarsa başka hocaya geç."
+   },
+   {
+    "id": "Y2lk0wOKnH8",
+    "baslik": "TYT Coğrafya kritik konular kampı | 2026 - 2027 | 12 GÜNDE ( GÜN2 Bölgeler Soru çözüm )",
+    "kanal": "Coğrafyanın Kodları",
+    "kanal_url": null,
+    "sure": "24:19",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "tICdI8a0abI",
+    "baslik": "TYT COĞRAFYA TARAMA TESTİ 7 BÖLGELER VE ÜLKELER",
+    "kanal": "ÖZGÜN AKADEMİ",
+    "kanal_url": null,
+    "sure": "28:30",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "B2XUT8gZTeA",
+    "baslik": "BÖLGE VE BÖLGE TÜRLERİ TYT SORU ÇÖZÜM",
+    "kanal": "Coğrafyanın Şifreleri",
+    "kanal_url": null,
+    "sure": "15:59",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -2442,7 +5530,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T17:42:59+03:00",
      "arama": "9. sınıf tarih maarif konu anlatımı"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "zmnPyRKY3ns",
@@ -2454,6 +5543,91 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T17:42:59+03:00",
      "arama": "9. sınıf tarih maarif konu anlatımı"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "r7Sv4k6M_F8",
+    "baslik": "9. Sınıf Tarih - 2.1. Tarım Devrimi’nin Eski Çağ’a Etkileri /Maarif Model",
+    "kanal": "Ardıç Tarih",
+    "kanal_url": null,
+    "sure": "29:30",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "3fI2S3pMpmo",
+    "baslik": "Orta Çağdaki Kitlesel Göçler | 9. Sınıf Tarih Konu Anlatımı | 2025-2026",
+    "kanal": "Hocalara Geldik 9. Sınıf",
+    "kanal_url": null,
+    "sure": "12:05",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "BJMZ1cA5Mkk",
+    "baslik": "10. Sınıf Tarih | Yeni Maarif Modeli | 1. Ders: Türkistan'dan Türkiye'ye Askerî Gelişmeler (PDF👇)",
+    "kanal": "Murat Kesmen ile Tarih",
+    "kanal_url": null,
+    "sure": "37:53",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "_Pu2C_ut-SY",
+    "baslik": "10. Sınıf Tarih Osmanlı'nın Kuruluşuna Dair Görüşler Konu Anlatımı ve Soru Çözümü | 2027",
+    "kanal": "HangiSoru",
+    "kanal_url": null,
+    "sure": "17:44",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "ppGJ4bzeiAI",
+    "baslik": "9.Sınıf Tarih 1.Ünite Soru Çözüm Kampı - Full Tekrar - Yeni Müfredat",
+    "kanal": "#TARİHÇİ",
+    "kanal_url": null,
+    "sure": "15:01",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "WLp_cLK4JR0",
+    "baslik": "2026 TYT TARİH ÇIKMIŞ SORU ÇÖZÜMÜ #tyt2026",
+    "kanal": "Çılgın Profesör",
+    "kanal_url": null,
+    "sure": "11:02",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "c",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ],
@@ -2468,7 +5642,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T17:42:59+03:00",
      "arama": "10. sınıf felsefe maarif konu anlatımı"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "OpFnkSS8kWE",
@@ -2480,7 +5655,8 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T17:42:59+03:00",
      "arama": "10. sınıf felsefe maarif konu anlatımı"
-    }
+    },
+    "tur": "k"
    },
    {
     "id": "EW2vP_R5Tn4",
@@ -2492,6 +5668,63 @@
      "yontem": "youtube-oembed",
      "tarih": "2026-12-13T17:42:59+03:00",
      "arama": "10. sınıf felsefe maarif konu anlatımı"
+    },
+    "tur": "k"
+   },
+   {
+    "id": "g7sb1dPiCzA",
+    "baslik": "10. Sınıf | Felsefe, Mantık ve Argümantasyon #2026",
+    "kanal": "Ders Notlarım",
+    "kanal_url": null,
+    "sure": "9:28",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "XB4wJFDSG6c",
+    "baslik": "6) TYT Felsefe Kampı - Ahlak Felsefesi - Erdal Aydemir - 2027",
+    "kanal": "Benim Hocam",
+    "kanal_url": null,
+    "sure": "29:27",
+    "yayin": null,
+    "etiket": "TYT",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "JvqDAW5xzzo",
+    "baslik": "10. Sınıf Felsefe | 4. Ünite Bilgi Felsefesi | Ücretsiz PDF + Maarif Model (Tüm Ünite)",
+    "kanal": "Emre Yürük",
+    "kanal_url": null,
+    "sure": "23:07",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
+    }
+   },
+   {
+    "id": "5mZwqWscrl8",
+    "baslik": "10. Sınıf Felsefe 4. Ünite Konu Anlatımı | Maarif Modeli · Bilgi Felsefesi",
+    "kanal": "FELSEFEHANEM | Sınavlara Hazırlık",
+    "kanal_url": null,
+    "sure": "24:13",
+    "yayin": null,
+    "etiket": "Maarif",
+    "tur": "k",
+    "dogrulama": {
+     "yontem": "youtube-oembed + ders dökümü",
+     "tarih": "2026-12-28"
     }
    }
   ]

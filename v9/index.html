@@ -4,22 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#12151A">
+<meta name="theme-color" content="#0c0e12">
 <title>TAK · YKS Study OS</title>
 <meta name="description" content="TAK 2028 TYT soru bankası: QR testleri, 1–3–7–21 tekrar, video kampı, denemeler ve net takibi.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/okuma-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/onbir.css">
+<link rel="stylesheet" href="assets/us.css">
 <script>try{var t=localStorage.getItem('tak.os.theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('tak.os.rail')==='1')document.documentElement.classList.add('rail-collapsed')}catch(e){}</script>
 </head>
 <body>
 <div class="shell">
   <aside class="rail" aria-label="Ana menü">
     <a class="brand" href="#kokpit" aria-label="TAK ana sayfa">
-      <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true"><rect x=".5" y=".5" width="31" height="31" rx="8"/><path d="M16 8.98 21.07 7.42 28.29 6.25 24.58 12.29 20.68 10.93 18.24 12.1 17.66 20.29 16 25.75 14.34 20.29 13.76 12.1 11.32 10.93 7.42 12.29 3.71 6.25 10.93 7.42Z"/></svg>
+      <img class="emblem" src="assets/amblem.svg" alt="" width="56" height="56">
       <span class="brand-txt"><b>TAK</b><small>Study OS · 2028</small></span>
     </a>
     <nav class="nav" id="nav"></nav>
@@ -33,7 +32,7 @@
   <div class="stage">
     <header class="topbar">
       <a class="brand brand-m" href="#kokpit" aria-label="TAK ana sayfa">
-        <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true"><rect x=".5" y=".5" width="31" height="31" rx="8"/><path d="M16 8.98 21.07 7.42 28.29 6.25 24.58 12.29 20.68 10.93 18.24 12.1 17.66 20.29 16 25.75 14.34 20.29 13.76 12.1 11.32 10.93 7.42 12.29 3.71 6.25 10.93 7.42Z"/></svg>
+        <img class="emblem" src="assets/amblem.svg" alt="" width="56" height="56">
       </a>
       <div class="crumbs" id="crumbs"></div>
       <div class="top-actions">
@@ -46,6 +45,20 @@
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Alt menü"></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="assets/js/main.js"></script>
+<script type="module">
+// Tarayıcı eski bir kod dosyasını saklamış olabilir; yenileriyle karışınca ekran bozulur. data/surum.json (araclar/surum.py) dosya → özet:
+// değişen dosyalar açılıştan önce tazelenir. Liste alınamazsa (çevrimdışı) site eldekiyle açılır.
+const A = 'tak.surum'; let eski = {};
+try { eski = JSON.parse(localStorage.getItem(A)) || {}; } catch (e) { /* depo kapalı */ }
+try {
+  const yeni = await fetch('data/surum.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)), D = Object.keys(yeni || {}).filter((f) => yeni[f] !== eski[f]);
+  if (D.length) {
+    await Promise.all(D.map((f) => fetch(f, { cache: 'reload' })));
+    for (const l of document.querySelectorAll('link[rel=stylesheet]')) { const f = l.getAttribute('href'); if (D.includes(f)) l.href = f + '?' + yeni[f]; }
+    try { localStorage.setItem(A, JSON.stringify(yeni)); } catch (e) { /* depo kapalı */ }
+  }
+} catch (e) { console.warn('sürüm denetlenemedi', e); }
+await import('./assets/js/main.js');
+</script>
 </body>
 </html>

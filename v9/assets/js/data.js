@@ -18,8 +18,9 @@ export async function loadCore() {
     for (const s of b.sorular) D.q.set(qKey(b.no, s.id), { ch, s });
   }
 }
-let vp, op, kp, sp;
+let vp, op, kp, sp, np;
 export function loadS11() { return sp ||= j('data/sinif11.json').catch(() => { sp = null; return { konular: [] }; }); }
+export function loadNokta() { return np ||= j('data/nokta.json').catch(() => ({})); }
 export function loadK11() { return kp ||= j('data/konu_11.json').catch(() => ({ dersler: {} })); }
 export function loadVideos() { return vp ||= j('data/videos.json').then(v => (D.videos = v)).catch(() => (D.videos = { bolumler: {} })); }
 export function loadOzet() { return op ||= j('data/konu_ozet.json').then(v => (D.ozet = v)).catch(() => (D.ozet = { bolumler: {} })); }

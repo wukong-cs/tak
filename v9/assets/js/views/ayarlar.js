@@ -4,6 +4,7 @@ import { Store, COLS } from '../store.js';
 import { Cloud } from '../cloud.js';
 import { validKey } from '../data.js';
 import { setTheme } from '../main.js';
+import { mebAc, mebBilgi, mebYukle, mebSil } from '../meb.js';
 
 const ADLAR = { answers: 'Cevaplar', review: 'Tekrar kuyruğu', kazanim: 'Kazanımlar', videos: 'Eklenen videolar', watched: 'İzlenenler', notes: 'Notlar', hints: 'İlk hamle ipuçları', denemeler: 'Denemeler', activity: 'Etkinlik günleri', profile: 'Profil' };
 
@@ -21,6 +22,8 @@ export function ayarlar({ app, crumbs }) {
         <form class="row" id="goal"><input type="number" name="net" min="1" max="120" step="0.25" value="${+(Store.get('profile', 'hedef')?.net) || 115}" style="width:110px"><button class="btn" type="submit">Kaydet</button></form></div>
       <div class="set"><div><h3>JSON yedek</h3><p>Tüm cevaplar, tekrarlar, notlar, videolar ve denemeler tek dosyada. Eski v9 sayfasının <code class="inline">tak-v9-yedek.json</code> dosyası da yüklenebilir.</p></div>
         <div class="row"><button class="btn btn-p" id="dl" type="button">${I.down}Yedek indir</button><label class="btn">${I.up}Yedek yükle<input type="file" id="ul" accept=".json,application/json" hidden></label></div></div>
+      <div class="set"><div><h3>MEB paketi</h3><p>Ders kitaplarının şekilleri ve seçilmiş soruları. Kitaplar internette yayımlanmaya izin vermiyor, o yüzden paket bu siteyle gelmez: dosyayı bir kez seçersin, yalnız bu cihazda durur.</p></div>
+        <div class="stack" style="gap:10px">${mebKutu()}</div></div>
       <div class="set"><div><h3>Bulut senkron · Supabase</h3><p>supabase.com'da ücretsiz proje aç → SQL Editor'a <a href="supabase_schema.sql" target="_blank" rel="noopener">supabase_schema.sql</a> içeriğini yapıştırıp çalıştır → Project Settings › API'den URL ve anon key'i buraya gir. Aynı hesapla telefonda da giriş yap.</p></div>
         <div class="stack">${cloudBox(c, u)}</div></div>
       <div class="set"><div><h3>Bu cihazdaki veri</h3><p>Koleksiyon başına kayıt sayısı.</p></div>
@@ -30,6 +33,11 @@ export function ayarlar({ app, crumbs }) {
         <dl class="kv"><dt>Bölüm</dt><dd class="mono">…/tak/v9/#b101</dd><dt>Test</dt><dd class="mono">…/tak/v9/#b101t1</dd><dt>Cihaz</dt><dd class="mono">${esc(Store.device)}</dd></dl></div>
     </section>`;
   };
+  function mebKutu() {
+    const m = mebBilgi();
+    if (m?.tur === 'klasor') return '<p class="muted">Bu bilgisayarda hazır, bir şey yüklemen gerekmiyor.</p>';
+    return `${m ? `<p class="muted">Yüklü: ${esc(m.surum)}, ${Math.round(m.boy / 1e6)} MB.</p>` : ''}<div class="row"><label class="btn${m ? '' : ' btn-p'}">${I.up}${m ? 'Yenisini yükle' : 'Paket dosyasını seç'}<input type="file" id="mebUl" hidden></label>${m ? '<button class="btn btn-ghost" type="button" id="mebSil">Kaldır</button>' : ''}</div>`;
+  }
   function cloudBox(c, u) {
     if (!c) return `<form class="stack" id="cfg" style="gap:10px"><label class="f">SUPABASE_URL<input type="url" name="url" placeholder="https://xxxx.supabase.co" required></label>
       <label class="f">SUPABASE_ANON_KEY<input type="text" name="key" placeholder="eyJhbGciOi… / sb_publishable_…" required autocomplete="off" spellcheck="false"></label>
@@ -48,6 +56,7 @@ export function ayarlar({ app, crumbs }) {
     if (id === 'dl') {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([Store.exportJson()], { type: 'application/json' }));
       a.download = `tak-os-yedek-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    } else if (id === 'mebSil') { await mebSil(); await mebAc(); paint(); toast('MEB paketi kaldırıldı.');
     } else if (id === 'reset') {
       if (confirm('Bu cihazdaki bütün cevaplar, tekrarlar, notlar ve denemeler silinsin mi? (Bulut verisi silinmez.)')) { Store.reset(); toast('Sıfırlandı.'); paint(); }
     } else if (id === 'syncNow') { await Cloud.sync(); paint(); toast(Cloud.state === 'ok' ? 'Senkron tamam.' : 'Senkron hatası.'); }
@@ -55,7 +64,9 @@ export function ayarlar({ app, crumbs }) {
     else if (id === 'forget') { if (confirm('Supabase bağlantısı bu cihazdan kaldırılsın mı? Yerel verin kalır.')) { await Cloud.forget(); paint(); } }
   };
   const onChange = (e) => {
-    if (e.target.id !== 'ul') return; const f = e.target.files[0]; if (!f) return;
+    const f = e.target.files?.[0]; if (!f) return;
+    if (e.target.id === 'mebUl') { toast('Paket yükleniyor.'); mebYukle(f).then(() => { paint(); toast('MEB paketi hazır.'); }).catch((err) => toast(err.name === 'QuotaExceededError' ? 'Bu cihazda yeterli yer yok.' : err.message)); return; }
+    if (e.target.id !== 'ul') return;
     f.text().then(t => { try { const n = Store.importJson(t, validKey); toast(`Yedek yüklendi · ${n} kayıt güncellendi.`); paint(); } catch (err) { toast(err.message || 'Bu dosya bir TAK yedeği değil.'); } });
   };
   const onSubmit = async (e) => {

@@ -3,7 +3,7 @@ import { esc, relDays, I } from '../util.js';
 import { Store } from '../store.js';
 import { D, grupKisa } from '../data.js';
 import { qRow, bindQuestions } from '../questions.js';
-import { tekrar11, due11, dersDokum } from './onbir.js';
+import { tekrar11, due11, dersDokum, yaziliDonemi } from './onbir.js';
 
 export function tekrar({ app, crumbs }) {
   crumbs.innerHTML = '<b>Tekrar</b>';
@@ -17,9 +17,9 @@ export function tekrar({ app, crumbs }) {
 
   app.innerHTML = `
   <div class="page-head"><div><div class="kicker">Aralıklı tekrar</div><h1>Bugünkü tekrar${n ? ` · ${n} soru` : ''}</h1>
-    <p>Kitap sorusunu kitapta bul, 11. sınıf sorusunu sitede çöz. İlk denemede doğruysa bir dahaki gelişi uzar, yanlışsa yarın yeniden gelir. YKS’ye kadar unutmayacağın soru listeden çıkar.</p></div>
+    <p>Kitap sorusunu kitapta bul, 11. sınıf ve MEB sorularını sitede çöz. İlk denemede doğruysa bir dahaki gelişi uzar, yanlışsa yarın yeniden gelir. YKS’ye kadar unutmayacağın soru listeden çıkar.</p>${yaziliDonemi() ? '<p>Yazılılar bitene kadar 11. sınıftan yalnız üç gün içinde yazılısı olan derslerin soruları gelir, günde en çok 10. Kalanlar yerinde bekler.</p>' : ''}</div>
     <div class="row"><span class="tag">bekleyen ${all.length}</span>${next ? `<span class="tag">sıradaki ${relDays(next.vade)}</span>` : ''}</div></div>
-  ${d11.length ? `<section class="card" data-t11><div class="card-h"><h2>11. sınıf</h2><span class="tag">${d11.length} soru</span></div>
+  ${d11.length ? `<section class="card" data-t11><div class="card-h"><h2>Sitede çözülecekler</h2><span class="tag">${d11.length} soru</span></div>
       <div class="row"><span class="muted">${esc(dersDokum(d11))}</span><span class="spacer"></span><a class="btn btn-p" href="#11/coz/tekrar">Çözmeye başla${I.arrow}</a></div></section>` : ''}
   ${due.length ? [...groups.values()].map(g => `<section class="card" style="--acc:${g.ch.renk}">
       <div class="card-h"><h2><a href="#b${g.ch.no}" style="text-decoration:none">${esc(grupKisa[g.ch.grup] || g.ch.dersObj.kisa)} ${esc(g.ch.sira)} · ${esc(g.ch.ad)}</a></h2><span class="tag tag-acc">${g.ks.length} soru</span></div>

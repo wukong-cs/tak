@@ -40,9 +40,9 @@ function hintSlot(k) {
   return `<div class="hint-row"><button class="btn btn-ghost btn-s" data-act="hint" type="button">+ İlk hamle ipucu yaz</button></div>`;
 }
 
-// "Zorlandım": doğru cevap kendiliğinden Normal sayılır; bu düğme aynı tekrarı Zor olarak yeniden hesaplar, ikinci dokunuş geri alır.
+// "Emin değildim" (zorlandım ya da tahmin ettim): doğru cevap kendiliğinden Normal sayılır; bu düğme aynı tekrarı Zor olarak yeniden hesaplar, ikinci dokunuş geri alır.
 const ZOR = new Map();                              // soru → { once: cevaptan önceki review belgesi, secili }
-export const zorHtml = (secili, yazi, oznitelik) => `<div class="zor-satir"><button class="btn btn-s" type="button" ${oznitelik} aria-pressed="${!!secili}">Zorlandım</button><span class="src">${yazi}</span></div>`;
+export const zorHtml = (secili, yazi, oznitelik) => `<div class="zor-satir"><button class="btn btn-s" type="button" ${oznitelik} aria-pressed="${!!secili}">Emin değildim</button><span class="src">${yazi}</span></div>`;
 export const planYazi = (y) => (y.bitti ? 'YKS’ye kadar yeniden gelmesi gerekmiyor.' : `Sıradaki tekrar ${relDays(y.v)}.`);
 const zorSatiri = (k, y) => zorHtml(ZOR.get(k).secili, y ? planYazi(y) : 'Basarsan tekrar listene girer.', 'data-act="zor"');
 function zorDokun(q, k) {

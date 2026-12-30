@@ -1,4 +1,7 @@
 // Bölüm: [Konu & Özet] [Video Kampı] [Kitap Testleri (QR)] [Notlarım]
+import { hocalarYukle, hocaKime, duzeltmeHtml, atlaHtml } from '../hocalar.js';
+import { anlaKayit, sekilKarti } from './anla.js';
+import { bolumKarti } from './onbir.js';
 import { $, $$, esc, I, fmtNet, pct, debounce, mdReady, mdToHtml, parseYouTube, embedUrl, toast, kaydir, fmtDate } from '../util.js';
 import { Store, Local } from '../store.js';
 import { D, qKey, grupKisa, loadVideos, loadOzet } from '../data.js';
@@ -64,6 +67,8 @@ function sum(ch, test, rows, meta) {
 // ── Konu & Özet ────────────────────────────────────────────────────────
 // v2 (Faz 2): MEB ders kitabı kesitleri, kısa formül şeridi, 2–3 maddelik sınav tuzağı, tıklanır çözümlü örnekler.
 // Düz AI konu anlatımı yok: metin yalnız formül/tuzak maddeleri ve örneklerin tek satırlık notu.
+let dersP = null;
+const dersler_ = () => dersP ||= fetch('data/anla/bolum.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));   // konu anlatımı olan bölümler
 function konuTab(el, ch) {
   const kz = ch.kazanim || [];
   const kzCard = () => `<section class="card"><div class="card-h"><h2>Resmî kazanım listesi</h2><span class="label" id="kzc"></span></div>
@@ -79,13 +84,15 @@ function konuTab(el, ch) {
     if (cb.checked) Store.put('kazanim', cb.dataset.kod, Date.now()); else Store.del('kazanim', cb.dataset.kod);
     cb.closest('.check').classList.toggle('done', cb.checked); paintCount(); $('#chstats').innerHTML = heroStats(ch);
   });
-  Promise.all([loadOzet(), mdReady().catch(() => null)]).then(() => {
-    const oz = D.ozet?.bolumler?.[ch.no];
+  Promise.all([loadOzet(), mdReady().catch(() => null), dersler_()]).then(([, , dl]) => {
+    const oz = D.ozet?.bolumler?.[ch.no], ders = dl[ch.no], bit = ders ? anlaKayit('b' + ch.no).g : [];
     const md = (t) => (window.katex ? mdToHtml(t) : esc(t));
     if (oz && !oz.kartlar) {                                    // v2: kartlar[] yok
       el.innerHTML = `<div class="kz2">
         <div class="stack">
-          ${oz.gorseller?.length ? `<section class="card"><div class="card-h"><h2>Resimli özet</h2><span class="label">${oz.gorseller.length} kesit</span></div>
+          <section class="card kt" id="kt" hidden></section><div id="mk" hidden></div>
+          ${ders ? `<section class="card"><div class="card-h"><h2>Konu anlatımı</h2><span class="label">${bit.length} / ${ders.adim.length} bitti</span></div><ol class="al-l">${ders.adim.map(([no, a], n) => `<li class="${bit.includes(no) ? 'bitti' : ''}"><a href="#anla/b${ch.no}/${n + 1}">${esc(a)}</a></li>`).join('')}</ol></section>` : ''}
+          ${oz.gorseller?.length ? `<section class="card" id="ro"><div class="card-h"><h2>Resimli özet</h2><span class="label">${oz.gorseller.length} kesit</span></div>
             <div class="fig-grid">${oz.gorseller.map((g, n) => `<figure class="fig"><button type="button" class="fig-img" data-zoom="${n}" aria-label="Büyüt: ${esc(g.baslik)}">
               <img loading="lazy" src="${esc(g.src)}" width="${g.w}" height="${g.h}" alt="${esc(g.alt || g.baslik)}"></button>
               <figcaption><b>${esc(g.baslik)}</b><span class="src">${esc(g.kaynak)}${(g.kazanim || []).length ? ' · ' + g.kazanim.map(esc).join(' · ') : ''}</span></figcaption></figure>`).join('')}</div></section>` : ''}
@@ -101,7 +108,7 @@ function konuTab(el, ch) {
           ${oz.kaynaklar?.length ? `<p class="src">Kesitler: ${oz.kaynaklar.map(k => `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.kitap)}</a>`).join(' · ')} — MEB ders kitabı, ücretsiz eğitim amaçlı; kesitler değiştirilmeden alınmıştır.</p>` : ''}
         </div></div>
         <dialog class="zoom" id="zoom"><form method="dialog"><button class="icon-btn" aria-label="Kapat">✕</button></form><img alt=""><p class="src"></p></dialog>`;
-      paintCount();
+      paintCount(); ekKartlar(el, ch.no);
       const zoom = (src, alt, cap) => { const d = $('#zoom', el); $('img', d).src = src; $('img', d).alt = alt; $('p', d).textContent = cap; d.showModal(); };
       el.addEventListener('click', (e) => {
         const z = e.target.closest('[data-zoom]');
@@ -131,6 +138,11 @@ function konuTab(el, ch) {
     paintCount();
   });
 }
+// MEB paketi varsa: kitabın şekilleri ve ölçücü soruları
+function ekKartlar(el, no) {
+  sekilKarti($('#kt', el), 'b' + no).then((var_) => { if (var_) $('#ro', el)?.remove(); });   // yeni kesitler varsa eski, yarım kesilmiş olanlar gösterilmez
+  bolumKarti(no).then((h) => { const m = $('#mk', el); if (m && h) { m.hidden = false; m.innerHTML = h; } });
+}
 function exCard(ch, o, n) {
   const prev = Local.get(`ex.${ch.no}.${n}`);
   return `<article class="ex" data-n="${n}"><div class="ex-h"><span class="tag tag-acc">Örnek ${n + 1}</span><span class="src">${esc(o.kaynak)}</span>
@@ -144,10 +156,10 @@ function exCard(ch, o, n) {
 // ── Video Kampı ────────────────────────────────────────────────────────
 function videoTab(el, ch) {
   el.innerHTML = '<div class="skeleton" style="height:320px"></div>';
-  loadVideos().then(() => paint());
+  Promise.all([loadVideos(), hocalarYukle()]).then(() => paint());
   let cur = null, playing = false;
   function list() {
-    const ver = (D.videos.bolumler?.[ch.no] || []).map(v => ({ key: v.id, vid: v.id, title: v.baslik, kanal: v.kanal, sure: v.sure, etiket: v.etiket, yayin: v.yayin, src: 'ver' }));
+    const ver = (D.videos.bolumler?.[ch.no] || []).map(v => ({ key: v.id, vid: v.id, title: v.baslik, kanal: v.kanal, sure: v.sure, etiket: v.etiket, tur: v.tur, atla: v.atla, yayin: v.yayin, src: 'ver' }));
     const own = Store.all('videos').filter(([, v]) => v.bolum === ch.no).sort((a, b) => a[1].t - b[1].t)
       .map(([id, v]) => ({ key: v.vid || v.list, id, vid: v.vid, list: v.list, title: v.title || (v.list ? 'Oynatma listesi' : 'Video'), kanal: 'senin eklediğin', src: 'own' }));
     return [...ver, ...own];
@@ -163,7 +175,7 @@ function videoTab(el, ch) {
           : `<button class="facade" type="button" data-play style="background-image:url('${cur.vid ? `https://i.ytimg.com/vi/${cur.vid}/hqdefault.jpg` : ''}')" aria-label="Oynat: ${esc(cur.title)}"><span></span></button>`)
           : '<div class="empty" style="color:#aaa;padding-top:18%">Bu bölüm için henüz video yok. Sağdan kendi videonu ya da oynatma listeni ekle.</div>'}</div>
         ${cur ? `<div class="row"><div style="min-width:0;flex:1"><b>${esc(cur.title)}</b><div class="src">${esc(cur.kanal || '')}${cur.sure ? ' · ' + esc(cur.sure) : ''}${cur.src === 'ver' ? ' · doğrulandı ✓' : ''}</div></div>
-          <button class="btn ${watched(cur) ? '' : 'btn-p'}" data-watch="${esc(cur.key)}" type="button">${watched(cur) ? 'İzlendi ✓' : 'İzledim'}</button></div>` : ''}
+          <button class="btn ${watched(cur) ? '' : 'btn-p'}" data-watch="${esc(cur.key)}" type="button">${watched(cur) ? 'İzlendi ✓' : 'İzledim'}</button></div>${atlaHtml(cur)}${hocaKime(cur.kanal)}${duzeltmeHtml(cur.vid)}` : ''}
         <p class="src">Oynatıcı youtube-nocookie üzerinden, önerisiz (rel=0) açılır; ana sayfa ve Shorts akışı yoktur.</p>
       </div>
       <section class="card">
@@ -172,7 +184,7 @@ function videoTab(el, ch) {
         <div class="vidlist">${items.map(it => `<div class="vitem${it === cur ? ' cur' : ''}${watched(it) ? ' done' : ''}" data-key="${esc(it.key)}">
             <label class="check" title="İzlendi"><input type="checkbox" data-watch="${esc(it.key)}" ${watched(it) ? 'checked' : ''} aria-label="İzlendi"></label>
             ${it.vid ? `<img loading="lazy" src="https://i.ytimg.com/vi/${it.vid}/mqdefault.jpg" alt="">` : '<img alt="">'}
-            <div style="min-width:0"><div class="vt">${esc(it.title)}</div><div class="vm">${it.etiket ? `<span class="tag tag-acc" style="height:18px">${esc(it.etiket)}</span> ` : ''}${esc(it.kanal || '')}${it.sure ? ' · ' + esc(it.sure) : ''}${it.yayin ? ' · ' + esc(it.yayin) : ''}${it.src === 'ver' ? ' <span class="tag tag-ok" style="height:18px">✓</span>' : ` <button class="rm" data-rm="${esc(it.id)}" type="button">kaldır</button>`}</div></div></div>`).join('')
+            <div style="min-width:0"><div class="vt">${esc(it.title)}</div><div class="vm">${it.tur === 'c' ? '<span class="tag tag-acc" style="height:18px">Çözüm</span> ' : it.tur === 'k' ? '<span class="tag" style="height:18px">Konu</span> ' : ''}${esc(it.kanal || '')}${it.sure ? ' · ' + esc(it.sure) : ''}${it.yayin ? ' · ' + esc(it.yayin) : ''}${it.src === 'ver' ? ' <span class="tag tag-ok" style="height:18px">✓</span>' : ` <button class="rm" data-rm="${esc(it.id)}" type="button">kaldır</button>`}</div></div></div>`).join('')
           || '<p class="muted" style="font-size:var(--y2)">Doğrulanmış video bulunamadı; uydurma bağlantı eklemiyoruz.</p>'}</div>
         <hr class="sep">
         <form class="stack" id="addv" style="gap:8px"><label class="f">Kendi YouTube videon / oynatma listen<input type="url" name="u" placeholder="https://www.youtube.com/watch?v=… veya playlist?list=…" required></label>

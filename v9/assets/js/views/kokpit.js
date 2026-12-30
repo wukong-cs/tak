@@ -1,152 +1,86 @@
-// Ana kokpit: hedef net, bugünkü tekrar, ilerleme, ısı haritası, zayıf konu radarı
-import { esc, fmtNet, pct, dayKey, today0, DAY, I, fmtDate } from '../util.js';
-import { Store, SEBEP } from '../store.js';
-import { ARAL } from '../tekrar-plan.js';
+// Kokpit: tek sahne. Bugünün tek işi büyük, yanında takıldığın noktalar ve yaklaşan yazılılar, altında yatık yıl planı.
+// Sıra: vakti gelen tekrar varsa o; yoksa hiç bakılmamış noktalardan tarama. İlerleme ayrıntısı en altta kapalı durur.
+import { $, esc, fmtNet, pct, today0, I, fmtDate } from '../util.js';
+import { Store, SEBEP, Local } from '../store.js';
 import { D, denemeNet, grupKisa } from '../data.js';
 import { tumYanlislar } from '../yanlis.js';
-import { due11, dersDokum } from './onbir.js';
+import { due11, usVerisi } from './onbir.js';
+import { SG } from '../simge.js';
+import { planHtml, planTik } from '../plan.js';
+
 const kisa = (ch) => `${grupKisa[ch.grup] || ch.dersObj.kisa} ${ch.sira}`;
+const cetele = (y, b) => `<span class="cet" aria-hidden="true">${'<i></i>'.repeat(Math.min(5, y))}${'<i class="b"></i>'.repeat(Math.min(5 - Math.min(5, y), b))}</span>`;
+let takvimP = null;
+const takvim = () => takvimP ||= fetch('data/takvim.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { yazili: [] })).catch(() => ({ yazili: [] }));
 
 export function kokpit({ app, crumbs }) {
-  crumbs.innerHTML = '<b>Kokpit</b>';
-  const ans = Store.map('answers');
-  const hedef = +(Store.get('profile', 'hedef')?.net) || 115;
-  const tyt = Store.all('denemeler').map(([id, d]) => ({ id, ...d, ...denemeNet(d) })).filter(d => d.tur === 'TYT').sort((a, b) => a.tarih.localeCompare(b.tarih));
-  const last = tyt.at(-1), prev = tyt.at(-2);
-  const due = Store.due(), d11 = due11(), dueN = due.length + d11.length;
-  const act = Store.activityByDay();
-  const todayN = act[dayKey()] || 0;
-  let streak = 0; const sd = new Date(today0());
-  if (!act[dayKey(sd)]) sd.setDate(sd.getDate() - 1);          // bugün henüz çalışılmadıysa seri dünden sayılır
-  while (act[dayKey(sd)]) { streak++; sd.setDate(sd.getDate() - 1); }
-  const totals = { D: 0, Y: 0, B: 0 }; for (const a of Object.values(ans)) totals[a.r] = (totals[a.r] || 0) + 1;
-  const solved = totals.D + totals.Y + totals.B;
-  const hour = new Date().getHours();
-  const selam = hour < 6 ? 'İyi geceler' : hour < 12 ? 'Günaydın' : hour < 18 ? 'İyi çalışmalar' : 'İyi akşamlar';
-
-  const asis = Store.get('profile', 'asistan');
-  const sinav = asis?.sinav || '2028-06-17';
-  const kalan = Math.max(0, Math.round((new Date(sinav + 'T00:00:00') - today0()) / DAY));
-  const bugunBitti = asis ? Object.keys(asis.bitti || {}).filter(k => k.startsWith(dayKey() + '|')).length : 0;
-  const odak = asis?.odak?.[dayKey()] || 0;
-
-  app.innerHTML = `
-  <header class="mast"><div><div class="kicker">${esc(fmtDate(Date.now(), { weekday: 'long', day: 'numeric', month: 'long' }))}</div><h1>${selam}.</h1>
-    <p>${dueN ? `Bugün <b>${dueN}</b> soru tekrar bekliyor. Önce onları bitir, sonra yeni teste geç.` : 'Bugün tekrar borcun yok. Yeni bir test açmanın tam zamanı.'}</p>
-    <div class="row"><a class="btn btn-p" href="${dueN ? '#tekrar' : '#dersler'}">${dueN ? 'Tekrara başla' : 'Derslere git'}${I.arrow}</a><a class="btn" href="#denemeler">${I.plus}Deneme ekle</a></div></div>
-    <div class="count"><span class="big num">${kalan}</span><span class="label">gün kaldı · YKS 2028</span><small>${esc(fmtDate(sinav + 'T00:00:00', { day: 'numeric', month: 'long', year: 'numeric' }))}${asis?.sinav ? '' : ' · tahmini'}</small></div></header>
-
-  <a class="today-strip" href="#11">${I.onbir}<span class="tx"><b>11. sınıf: konular, Tak tak çöz, deneme gecesi</b><span>Yıllık plana göre konular; yapamadığın soruda gerçek hoca videosu açılır.</span></span>${I.arrow}</a>
-  <a class="today-strip" href="#asistan">${I.asistan}<span class="tx">${asis
-    ? `<b>Kamp planın hazır · bugün ${bugunBitti} görev tamamlandı${odak ? ` · ${odak} dk odak` : ''}</b><span>Asistan'da bugünkü görevlerin, geride kalanlar ve odak sayacı seni bekliyor.</span>`
-    : `<b>Asistanla 5 adımda kampını kur</b><span>Eksik konularını bulur, sınava kalan süreye göre gün gün plan çıkarır.</span>`}</span>${I.arrow}</a>
-
-  <div class="grid g-kpi">
-    <section class="card goal">
-      <div class="card-h"><h2>Hedef ${hedef} net · TYT</h2><span class="label">${last ? esc(last.yayin || 'deneme') + ' · ' + fmtDate(last.tarih) : 'henüz deneme yok'}</span></div>
-      <div class="row"><span class="big num">${last ? fmtNet(last.net) : '—'}</span><span class="muted" style="margin-bottom:4px">/ 120</span>
-        ${last && prev ? `<span class="delta ${last.net >= prev.net ? 'up' : 'down'}" style="margin-bottom:6px">${last.net >= prev.net ? '▲' : '▼'} ${fmtNet(Math.abs(last.net - prev.net))}</span>` : ''}
-        <span class="spacer"></span><span class="mono muted" style="margin-bottom:6px">${last ? (last.net >= hedef ? 'hedefin üstünde' : `hedefe ${fmtNet(hedef - last.net)} net`) : ''}</span></div>
-      <div class="goal-meter" aria-hidden="true"><i style="width:${last ? Math.min(100, (last.net / 120) * 100) : 0}%"></i><b style="left:${(hedef / 120) * 100}%"></b></div>
-      ${tyt.length > 1 ? spark(tyt.slice(-12).map(d => d.net), hedef) : `<p class="muted" style="font-size:var(--y2)">${last ? 'İkinci denemeden sonra burada trend çizgisi belirir.' : '<a href="#denemeler">Denemelerim</a> sekmesinden ilk TYT denemeni ekle; net ve hedef açığı burada izlenir.'}</p>`}
-    </section>
-    <section class="card">
-      <div class="card-h"><h2>Bugün tekrar et</h2></div>
-      <div class="row"><span class="big num">${dueN}</span><span class="muted">soru</span></div>
-      <div class="stages">${ARAL.map((g, i) => `<div><b>${due.filter(([, v]) => v.asama === i).length + d11.filter(v => v.asama === i).length}</b><span>${['1–2', '3–6', '7–20', '21+'][i]} gün</span></div>`).join('')}</div>
-      <div class="due-list">${d11.length ? `<a href="#11/coz/tekrar" style="--acc:var(--text)"><i class="sw"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">11. sınıf · ${esc(dersDokum(d11))}</span><span class="mono muted">${d11.length}</span></a>` : ''}${dueGroups(due).slice(0, 3).map(g => `<a href="#tekrar" style="--acc:${g.ch.renk}"><i class="sw"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(kisa(g.ch))} · ${esc(g.ch.ad)}</span><span class="mono muted">${g.n}</span></a>`).join('')}</div>
-    </section>
-    <section class="card">
-      <div class="card-h"><h2>Çalışma</h2><span class="label">bugün</span></div>
-      <div class="row"><span class="big num">${todayN}</span><span class="muted">işlem</span></div>
-      <div class="stages" style="grid-template-columns:repeat(2,1fr)"><div><b>${streak}</b><span>gün seri</span></div><div><b>${solved}</b><span>çözülen</span></div></div>
-      <div class="bar" style="margin-top:14px;height:8px" title="Doğru / yanlış / boş">${solved ? `<i class="ok" style="width:${pct(totals.D, solved)}%"></i><i class="bad" style="width:${pct(totals.Y, solved)}%"></i><i style="width:${pct(totals.B, solved)}%;background:var(--warn)"></i>` : ''}</div>
-      <div class="legend" style="margin-top:8px"><span><i style="background:var(--ok)"></i>D ${totals.D}</span><span><i style="background:var(--bad)"></i>Y ${totals.Y}</span><span><i style="background:var(--warn)"></i>B ${totals.B}</span></div>
-    </section>
-  </div>
-
-  <div class="grid g-21" style="align-items:start">
-    <div class="stack">
-      <section class="card"><div class="card-h"><h2>Kitap ilerlemesi</h2><span class="label">${solved} / ${D.q.size} soru</span></div>${subjects(ans)}</section>
-      <section class="card">
-        <div class="card-h"><h2>Çalışma ısı haritası</h2><div class="heat-legend">az <i></i><i style="background:color-mix(in srgb,var(--text) 22%,var(--heat-0))"></i><i style="background:color-mix(in srgb,var(--text) 45%,var(--heat-0))"></i><i style="background:color-mix(in srgb,var(--text) 70%,var(--heat-0))"></i><i style="background:var(--text)"></i> çok</div></div>
-        ${heatmap(act)}
-      </section>
-    </div>
-    <section class="card"><div class="card-h"><h2>En zayıf konular radarı</h2><span class="label">hata sebebi</span></div>${radar(ans)}</section>
-  </div>`;
-  const hw = app.querySelector('.heat-wrap'); if (hw) hw.scrollLeft = hw.scrollWidth;
+  let dead = false; crumbs.innerHTML = '<b>Kokpit</b>';
+  const ans = Store.map('answers'), due = Store.due().filter(([k]) => D.q.has(k));
+  app.innerHTML = `<div class="us"><div class="us-sol"><div class="skeleton" style="height:64px;max-width:520px"></div></div><aside class="us-sag"></aside></div><div id="pmy"></div>${ilerleme(ans)}`;
+  Promise.all([usVerisi().catch((e) => { console.error(e); return null; }), takvim()]).then(([U, T]) => {
+    if (dead) return;
+    const d11 = due11(), bugun = new Date(today0()), gelen = T.yazili.filter(([t]) => new Date(t + 'T23:59:59') >= bugun);
+    $('.us-sol', app).innerHTML = sahne(U, d11, due); $('.us-sag', app).innerHTML = bolmeler(U, gelen, ans);
+    if (U) $('#pmy', app).innerHTML = planHtml({ konular: U.konular, H: U.hafta, dik: new Set(U.kayip.map((g) => g.k)), yazili: T.yazili, DERS: U.DERS });
+  });
+  const click = (e) => {
+    if (planTik(e, app)) return;
+    const t = e.target.closest('[data-tara]'); if (t) Local.set('depo', { ...Local.get('depo', {}), kapsam: 'simdi', ders: t.dataset.tara });
+  };
+  app.addEventListener('click', click);
+  return () => { dead = true; app.removeEventListener('click', click); };
 }
 
-function dueGroups(due) {
-  const m = new Map();
-  for (const [k] of due) { const q = D.q.get(k); if (!q) continue; const g = m.get(q.ch.no) || { ch: q.ch, n: 0 }; g.n++; m.set(q.ch.no, g); }
-  return [...m.values()].sort((a, b) => b.n - a.n);
-}
-
-function spark(vals, hedef) {
-  const W = 300, H = 44, lo = Math.min(...vals, hedef) - 4, hi = Math.max(...vals, hedef) + 4;
-  const x = (i) => (i / (vals.length - 1)) * W, y = (v) => H - ((v - lo) / (hi - lo)) * H;
-  const d = vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="TYT net trendi"><line x1="0" x2="${W}" y1="${y(hedef)}" y2="${y(hedef)}"/><path class="a" d="${d}L${W} ${H}L0 ${H}Z"/><path class="l" d="${d}" vector-effect="non-scaling-stroke"/></svg>`;
-}
-
-function subjects(ans) {
-  return D.dersler.map(d => {
-    let n = 0, c = { D: 0, Y: 0, B: 0 };
-    for (const no of d.bolumler) { const ch = D.ch.get(no); n += ch.sorular.length; for (const s of ch.sorular) { const a = ans[`b${no}.${s.id}`]; if (a) c[a.r]++; } }
-    const done = c.D + c.Y + c.B;
-    return `<a class="subj" href="#dersler/${d.key}" style="--acc:${d.renk}"><span class="nm"><i></i><span>${d.kitap} · ${esc(d.ad)}</span></span>
-      <span class="bar" style="height:8px"><i style="width:${(100 * c.D) / n}%"></i><i class="bad" style="width:${(100 * c.Y) / n}%;opacity:.8"></i><i style="width:${(100 * c.B) / n}%;background:var(--warn);opacity:.8"></i></span>
-      <span class="st">%${pct(done, n)} · ${done ? '%' + pct(c.D, done) + ' isabet' : n + ' soru'}</span></a>`;
-  }).join('');
-}
-
-function radar(ans) {
-  const keys = Object.keys(SEBEP), cnt = Object.fromEntries(keys.map(k => [k, 0])); let untag = 0;
-  const per = new Map();
-  for (const [k, a] of Object.entries(ans)) {
-    const q = D.q.get(k); if (!q) continue;
-    const p = per.get(q.ch.no) || { ch: q.ch, n: 0, bad: 0, s: {} }; p.n++;
-    if (a.r !== 'D') { p.bad++; if (a.sebep) p.s[a.sebep] = (p.s[a.sebep] || 0) + 1; }
-    per.set(q.ch.no, p);
+const plaka = (h, ic, ad, n, ek = '') => `<a href="${h}" ${ek}>${ic}<span>${esc(ad)}</span><b>${n}</b></a>`;
+function sahne(U, d11, due) {
+  const Z = U?.yazili?.gunler[0], HL = U?.yazili?.hatirla || [], n = d11.length + due.length, DE = U?.DERS || {}, anahtar = (ad) => Object.keys(DE).find((k) => DE[k][0] === ad);
+  if (Z?.is.length || Z?.prova.length || HL.length || Z?.dolu) return yaziliSahne(U, Z, HL, d11.length);   // yazılı döneminde planın sırası tekrardan önce
+  if (n) {
+    const g = {}; for (const v of d11) g[v.ders] = (g[v.ders] || 0) + 1;
+    const nere = d11.length && due.length ? `${d11.length} soruyu burada çözeceksin, ${due.length} soru kitabında.` : d11.length ? 'Hepsi burada çözülüyor.' : 'Hepsi kitabında, cevabını buraya işaretle.';
+    return `<h1>Bugünün <b>${n}</b> tekrar sorusu</h1><p class="us-a">${nere} Unutmaya en yakın olduğun gün geldiler.</p>
+      <div class="us-p">${Object.entries(g).map(([ad, m]) => plaka('#11/coz/tekrar', SG[anahtar(ad)] || SG.tyt, ad, m)).join('')}${due.length ? plaka('#tekrar', SG.tyt, 'Kitap', due.length) : ''}</div>
+      <div class="row"><a class="btn btn-p on-basla" href="${d11.length ? '#11/coz/tekrar' : '#tekrar'}">Tekrara başla</a><a class="btn us-i" href="#11/depo">Eksik taraması</a></div>`;
   }
-  for (const y of tumYanlislar()) if (y.acik && (y.kaynak === '11' || D.q.has(y.id))) { if (y.sebep in cnt) cnt[y.sebep]++; else untag++; }
-  const total = keys.reduce((s, k) => s + cnt[k], 0);
-  const max = Math.max(1, ...keys.map(k => cnt[k]));
-  const R = 92, C = 130, ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / keys.length;
-  const pt = (i, r) => [C + Math.cos(ang(i)) * r, C + Math.sin(ang(i)) * r];
-  const rings = [0.25, 0.5, 0.75, 1].map(f => `<polygon class="grid-l" points="${keys.map((_, i) => pt(i, R * f).join(',')).join(' ')}"/>`).join('');
-  const axes = keys.map((_, i) => `<line class="ax" x1="${C}" y1="${C}" x2="${pt(i, R)[0]}" y2="${pt(i, R)[1]}"/>`).join('');
-  const poly = `<polygon class="poly" points="${keys.map((k, i) => pt(i, Math.max(6, (cnt[k] / max) * R)).join(',')).join(' ')}"/>`;
-  const labels = keys.map((k, i) => { const c = Math.cos(ang(i)), [x, y] = pt(i, Math.abs(c) < 0.1 ? R + 20 : R + 10), an = Math.abs(c) < 0.1 ? 'middle' : c > 0 ? 'start' : 'end'; return `<text x="${x}" y="${y - 2}" text-anchor="${an}">${SEBEP[k]}</text><text class="v" x="${x}" y="${y + 12}" text-anchor="${an}">${cnt[k]}</text>`; }).join('');
-  const weak = [...per.values()].filter(p => p.n >= 5 && p.bad).map(p => ({ ...p, score: p.bad / p.n })).sort((a, b) => b.score - a.score).slice(0, 5);
-  return `<svg class="radar" viewBox="-18 -8 296 276" role="img" aria-label="Hata sebebi dağılımı">${rings}${axes}${total ? poly : ''}${labels}</svg>
-    ${!total ? `<p class="muted" style="text-align:center;font-size:var(--y2);margin-top:4px">${untag ? `${untag} yanlış/boş sorunun sebebi etiketlenmemiş. Testlerde yanlışın altındaki <b>${Object.values(SEBEP).join(' · ')}</b> etiketleri radarı besler.` : 'Yanlış ve boşlarını etiketledikçe radar şekillenir.'}</p>` : untag ? `<p class="src" style="text-align:center">+${untag} etiketsiz yanlış/boş</p>` : ''}
-    <hr class="sep">
-    ${weak.length ? `<div class="weak">${weak.map((p, i) => `<a href="#b${p.ch.no}" style="--acc:${p.ch.renk}"><span class="rk">${i + 1}</span><span class="t"><b>${esc(kisa(p.ch))} · ${esc(p.ch.ad)}</b>
-      <span class="stack-bar">${keys.map(k => p.s[k] ? `<i class="c-${k}" style="width:${(100 * p.s[k]) / p.bad}%"></i>` : '').join('')}<i class="c-yok" style="flex:1"></i></span></span><span class="mono muted" style="font-size:var(--y1)">%${Math.round(p.score * 100)} hata</span></a>`).join('')}</div>
-      <div class="legend" style="margin-top:10px">${keys.map(k => `<span><i class="c-${k}"></i>${SEBEP[k]}</span>`).join('')}</div>`
-      : '<p class="muted" style="font-size:var(--y2)">Bir bölümde en az 5 soru çözünce en zayıf konuların burada sıralanır.</p>'}`;
+  if (!U) return '<h1>Kokpit</h1><p class="us-a">11. sınıf verisi yüklenemedi. İnternetini kontrol edip sayfayı yenile.</p>';
+  const yok = U.noktalar.filter((x) => x.durum === 'yok'), g = {}; for (const x of yok) g[x.ders] = (g[x.ders] || 0) + 1;
+  if (yok.length) {
+    return `<h1>Bugün <b>${Math.min(15, yok.length)}</b> noktaya bak</h1><p class="us-a">Tekrar borcun yok. Bu haftaya kadar işlenen konularda hiç bakmadığın ${yok.length} nokta duruyor; her birinden bir soru, hangisinde eksiğin olduğunu gösterir.</p>
+      <div class="us-p">${Object.entries(g).map(([d, m]) => plaka('#11/depo', SG[d], DE[d][0], m, `data-tara="${d}"`)).join('')}</div>
+      <div class="row"><a class="btn btn-p on-basla" href="#11/depo/tara" data-tara="hepsi">Taramayı başlat</a><a class="btn us-i" href="#11/coz">Tak tak çöz</a></div>`;
+  }
+  return `<h1>Bugün borcun yok</h1><p class="us-a">Tekrarların bitti, bu haftaya kadarki bütün noktalara da baktın. İstersen yeni konuya geç ya da karışık bir tur çöz.</p><div class="row"><a class="btn btn-p on-basla" href="#11/coz">Tak tak çöz</a><a class="btn us-i" href="#11">Konulara git</a></div>`;
 }
 
-function heatmap(act) {
-  const weeks = 53, end = new Date(today0());
-  const dow = (end.getDay() + 6) % 7;                        // Pazartesi = 0
-  const start = new Date(end); start.setDate(end.getDate() - dow - (weeks - 1) * 7);
-  const lvl = (n) => !n ? 0 : n < 6 ? 1 : n < 16 ? 2 : n < 31 ? 3 : 4;
-  let cells = '', months = '', lastM = -1, total = 0, days = 0;
-  for (let w = 0; w < weeks; w++) {
-    const wd = new Date(start); wd.setDate(start.getDate() + w * 7);
-    months += `<span>${wd.getMonth() !== lastM && wd.getDate() <= 7 ? wd.toLocaleDateString('tr-TR', { month: 'short' }) : ''}</span>`;
-    if (wd.getDate() <= 7) lastM = wd.getMonth();
-    for (let d = 0; d < 7; d++) {
-      const day = new Date(start); day.setDate(start.getDate() + w * 7 + d);
-      if (day > end) { cells += '<i class="fut"></i>'; continue; }
-      const n = act[dayKey(day)] || 0; total += n; if (n) days++;
-      cells += `<i data-l="${lvl(n)}" title="${day.toLocaleDateString('tr-TR')} · ${n} işlem"></i>`;
-    }
-  }
-  return `<div class="heat-wrap"><div class="heat-months">${months}</div><div class="heat">${cells}</div></div>
-    <p class="src" style="margin-top:10px">Son 12 ayda ${days} çalışma günü · ${total} işlem (soru işaretleme, tekrar, video)</p>`;
+function yaziliSahne(U, Z, HL, tekrar) {
+  const DE = U.DERS, P = U.yazili, son = P.gunler.find((x) => x.sinav.length), kac = son && Math.round((Date.parse(son.gun) - Date.parse(Z.gun)) / 864e5), ad = (d) => DE[d]?.[0] || 'Din Kültürü', K = new Map(U.konular.map((k) => [k.id, k]));
+  const git = (k) => (k.anla ? `#11/${k.id}/anla-1` : `#11/${k.id}`), ilk = Z.is[0] ? git(K.get(Z.is[0].k)) : HL[0] ? `#11/yazili/hatirla-${HL[0].k}` : Z.prova[0] ? `#11/yazili/${Z.prova[0]}-prova` : '#11/yazili';
+  const bas = Z.is.length ? `Bugün <b>${Z.is.length}</b> konu` : Z.prova.length ? 'Bugün prova günü' : HL.length ? 'Bugün kısa bir hatırlama' : 'Bugün dolu gün', ne = son ? `${son.sinav.map(ad).join(' ve ')} yazılısı ${kac === 0 ? 'bugün' : kac === 1 ? 'yarın' : `${kac} gün sonra`}.` : '';
+  return `<h1>${bas}</h1><p class="us-a">${Z.dolu && P.dolu.get(Z.gun) ? `${esc(P.dolu.get(Z.gun))}. ` : ''}${ne}${Z.is.length ? ' Sıradaki konular, senaryolarda en çok çıkanlar.' : ''}</p>
+    <div class="us-p us-py">${Z.is.map((x) => { const k = K.get(x.k); return plaka(git(k), SG[x.ders], k.ad, ''); }).join('')}${Z.prova.map((d) => plaka(`#11/yazili/${d}-prova`, SG[d] || SG.tyt, `${ad(d)} provası`, '')).join('')}${HL.map((x) => plaka(`#11/yazili/hatirla-${x.k}`, SG[x.ders], `Hatırla: ${K.get(x.k).ad}`, '')).join('')}${tekrar ? plaka('#11/coz/tekrar', SG.tyt, `${tekrar} tekrar sorusu`, '') : ''}</div>
+    <div class="row"><a class="btn btn-p on-basla" href="${ilk}">Başla</a><a class="btn us-i" href="#11/yazili">Bütün plan</a><a class="btn us-i" href="#11/depo">Eksik taraması</a></div>`;
+}
+function bolmeler(U, gelen, ans) {
+  const bol = (ad, ic) => `<details class="us-b" open><summary>${ad}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.500 8 4.500 4.500L14.500 8"/></svg></summary>${ic}</details>`, g = (t) => fmtDate(t + 'T00:00:00', { day: 'numeric', month: 'long' });
+  const kayip = (U?.kayip || []).slice(0, 5), tyt = Store.all('denemeler').map(([, d]) => ({ ...d, ...denemeNet(d) })).filter((d) => d.tur === 'TYT').sort((a, b) => a.tarih.localeCompare(b.tarih)), son = tyt.at(-1), hedef = +(Store.get('profile', 'hedef')?.net) || 115;
+  return `${bol('Takıldığın noktalar', kayip.length ? `<div class="us-k">${kayip.map((x) => `<a href="#11/nokta/${x.b}" title="${x.yanlis} yanlış, ${x.bos} boş"><b>${esc(x.ad)}</b>${cetele(x.yanlis, x.bos)}</a>`).join('')}</div>` : '<p class="us-y">Henüz açık yanlışın yok. Yanlış yaptığın her sorunun noktası burada birikir, başka bir gün doğru yapınca silinir.</p>')}
+    ${gelen.length && U ? bol('Yaklaşan yazılılar', `<ul class="us-z">${gelen.slice(0, 5).map(([t, d]) => `<li><span>${g(t)}</span><span>${d.map((x) => `<a href="#11/yazili/${x}">${U.DERS[x][0]}</a>`).join(', ')}</span></li>`).join('')}</ul><a class="us-zp" href="#11/yazili">Gün gün plan</a>`) : ''}
+    ${son ? bol('Son TYT denemen', `<a class="us-n" href="#denemeler"><b>${fmtNet(son.net)}</b><span>${son.net >= hedef ? `hedefin ${fmtNet(son.net - hedef)} net üstünde` : `hedefe ${fmtNet(hedef - son.net)} net`}</span></a>`) : ''}`;
+}
+
+// ── İlerleme: kapalı durur, isteyen açar ──
+function ilerleme(ans) {
+  const t = Object.values(ans).length, per = new Map(), cnt = {};
+  for (const [k, a] of Object.entries(ans)) { const q = D.q.get(k); if (!q) continue; const p = per.get(q.ch.no) || { ch: q.ch, n: 0, bad: 0 }; p.n++; if (a.r !== 'D') p.bad++; per.set(q.ch.no, p); }
+  for (const y of tumYanlislar()) if (y.acik && y.sebep in SEBEP) cnt[y.sebep] = (cnt[y.sebep] || 0) + 1;
+  const zayif = [...per.values()].filter((p) => p.n >= 5 && p.bad).sort((a, b) => b.bad / b.n - a.bad / a.n).slice(0, 5), seb = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  return `<details class="card us-g"><summary><h2>İlerleme</h2><span class="label">9–10 kitaplarında ${t} / ${D.q.size} soru</span></summary>${D.dersler.map((d) => subj(d, ans)).join('')}
+    ${zayif.length ? `<h3>En çok zorlandığın kitap bölümleri</h3><div class="weak">${zayif.map((p) => `<a href="#b${p.ch.no}" style="--acc:${p.ch.renk}"><span class="t"><b>${esc(kisa(p.ch))} · ${esc(p.ch.ad)}</b></span><span class="mono muted">${p.bad} / ${p.n} yanlış ya da boş</span></a>`).join('')}</div>` : ''}
+    ${seb.length ? `<h3>Yanlışlarının sebebi</h3><p class="muted">${seb.map(([k, n]) => `${SEBEP[k]} ${n}`).join(', ')}.</p>` : ''}</details>`;
+}
+function subj(d, ans) {
+  let n = 0; const c = { D: 0, Y: 0, B: 0 };
+  for (const no of d.bolumler) { const ch = D.ch.get(no); n += ch.sorular.length; for (const s of ch.sorular) { const a = ans[`b${no}.${s.id}`]; if (a) c[a.r]++; } }
+  const done = c.D + c.Y + c.B;
+  return `<a class="subj" href="#dersler/${d.key}" style="--acc:${d.renk}"><span class="nm"><span>${esc(d.ad)}</span></span><span class="bar" style="height:6px"><i style="width:${(100 * c.D) / n}%"></i><i class="bad" style="width:${(100 * c.Y) / n}%"></i></span><span class="st">${done ? `%${pct(done, n)} · %${pct(c.D, done)} isabet` : `${n} soru`}</span></a>`;
 }

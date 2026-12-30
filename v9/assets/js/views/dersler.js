@@ -16,7 +16,7 @@ export function dersler({ app, crumbs, route }) {
 
   app.innerHTML = `
   <div class="page-head"><div><div class="kicker">Kitap ${cur.kitap} · ${chs.length} bölüm · ${total} soru</div><h1>Ders stüdyosu</h1>
-    <p>Bölüm seç; içinde konu özeti, video kampı, kitap testleri ve notların seni bekliyor. Kitaptaki QR kodları da doğrudan buraya açılır.</p></div></div>
+    <p>Bölüm seç; içinde konu özeti, video kampı, kitap testleri ve notların seni bekliyor. Kitaptaki QR kodları da doğrudan buraya açılır.</p></div><a class="btn" href="#11/depo">Soru deposu</a></div>
   <nav class="seg" aria-label="Dersler">${D.dersler.map(d => `<a href="#dersler/${d.key}" style="--acc:${d.renk}" ${d.key === cur.key ? 'aria-current="page"' : ''}><i class="sw"></i>${esc(d.ad)}</a>`).join('')}</nav>
   <div class="row" style="margin-top:14px;gap:16px;font-size:var(--y2)"><span class="mono muted">%${pct(done, total)} çözüldü</span><span class="mono muted">${done ? '%' + pct(dog, done) + ' isabet' : ''}</span></div>
   ${groups.map(g => `${groups.length > 1 ? `<div class="sub-head">${esc(g.ad)}</div>` : ''}<div class="ch-grid">${g.items.map(card).join('')}</div>`).join('')}`;

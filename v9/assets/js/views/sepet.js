@@ -6,6 +6,7 @@ import { sepet, sepetle, sepetBosalt, duzenle, konusu, rozet } from '../sepet.js
 import { mebUrl, mebVar } from '../meb.js';
 import { kitapSekilleri, dersAl } from './anla.js';
 import { D } from '../data.js';
+const yazBul = (A, id) => A.get(id.split('#')[0])?.yazili?.find((y) => y.id === id);
 
 const TUR = { q: 'Soru', y: 'Yazılı sorusu', d: 'Ders', o: 'Özet ve formül', g: 'Şekil', n: 'Nokta notu', c: 'Kartlar' };
 
@@ -23,7 +24,7 @@ export function sepetSayfa(app, X) {
   function ad({ a }, { A }) {
     const x = a.slice(2), k = konusu(a), t = a[0];
     if (t === 'q') { const q = X.QM.get(x).q; return q.meb ? esc(q.kay) : X.mdi(q.s.split('\n')[0]); }
-    if (t === 'y') return X.mdi((A.get(k)?.yazili?.[+x.split('#')[1]]?.s || konu(k).ad).split('\n')[0]);
+    if (t === 'y') return X.mdi((yazBul(A, x)?.s || konu(k).ad).split('\n')[0]);
     if (t === 'd') { const n = +x.split('.')[1]; return esc(n ? A.get(k)?.adim?.[n - 1]?.ad || konu(k).ad : `${konu(k).ad}, bütün ders`); }
     return esc((t === 'n' && X.ad(x.split('@')[0])) || konu(k).ad);
   }
@@ -51,7 +52,7 @@ export function sepetSayfa(app, X) {
   const testHtml = (id, n) => { const { q } = X.QM.get(id); return `<article class="kg-s"><b class="kg-n">${n}</b><div>${q.meb ? mebRes(q) : `${X.md(q.s)}${q.sek ? `<figure class="sk">${q.sek}</figure>` : ''}<ol class="kg-si ${q.o.every((x) => x.length < 26) ? 'kisa' : ''}">${q.o.map((x, i) => `<li><b>${HARF[i]}</b>${X.mdi(x)}</li>`).join('')}</ol>`}</div></article>`; };
   const cizgi = (n) => (st.yer ? `<div class="kg-c">${'<i></i>'.repeat(n)}</div>` : '');
   const acikHtml = (id, n) => { const { q } = X.QM.get(id); return `<article class="kg-s"><b class="kg-n">${n}</b><div>${mebRes(q)}${cizgi(Math.min(8, 3 + (q.c.match(/[b-hçğ]\) /g) || []).length))}</div></article>`; };
-  const yaziliHtml = (id, n, A) => { const [k, i] = id.split('#'), y = A.get(k)?.yazili?.[+i]; return y ? `<article class="kg-s"><b class="kg-n">${n}</b><div>${X.md(y.s)}<small>${y.puan} puan</small>${cizgi(Math.min(12, 4 + 2 * y.olcut.length))}</div></article>` : ''; };
+  const yaziliHtml = (id, n, A) => { const y = yazBul(A, id); return y ? `<article class="kg-s"><b class="kg-n">${n}</b><div>${X.md(y.s)}<small>${y.puan} puan</small>${cizgi(Math.min(12, 4 + 2 * y.olcut.length))}</div></article>` : ''; };
   const cevapHtml = (id, n) => { const { q } = X.QM.get(id); return `<article class="kg-v"><b class="kg-n">${n}</b><div><p><b>${q.meb && !q.t ? '' : 'Cevap '}${X.mdi(q.c)}</b></p>${q.yol ? `<ol>${q.yol.map((x) => `<li>${X.mdi(x)}</li>`).join('')}</ol>` : `<p>${X.mdi(q.z || '')}</p>`}</div></article>`; };
   function kagit(V) {
     const { S, A } = V, no = { n: 1 }, sor = [...S.test, ...S.acik], ilkY = sor.length + 1, F = S.formul.map((k) => [k, konu(k).bolum ? (D.ozet?.bolumler?.[konu(k).bolum]?.formul || []).map((f) => [f.baslik, f.tex]) : konu(k).tam ? [] : konu(k).formul]).filter(([, f]) => f?.length);
@@ -63,7 +64,7 @@ export function sepetSayfa(app, X) {
       ${S.acik.length ? basla('Açık uçlu sorular', S.test.length ? '' : 'yeni') + sorular(S.acik, no, acikHtml) : ''}
       ${S.yazili.length ? basla('Yazılı soruları', sor.length ? '' : 'yeni') + S.yazili.map((id) => yaziliHtml(id, no.n++, A)).join('') : ''}
       ${S.kart.length ? basla('Kartlar', S.kart.reduce((a, k) => a + konu(k).kart.length, 0) > 8 ? 'yeni' : '') + '<p class="kg-a">Kâğıdı ortadaki çizgiden katla: solda soru, sağda cevap.</p>' + S.kart.map((k) => `<h3 class="kg-sk"><span>${esc(dersAd(k))}</span>${esc(konu(k).ad)}</h3><div class="kg-ka">${konu(k).kart.map(([a, b]) => `<div><span>${X.mdi(a)}</span><span>${X.mdi(b)}</span></div>`).join('')}</div>`).join('') : ''}
-      ${st.cevap && (sor.length || S.yazili.length) ? basla('Cevaplar ve çözümler', 'yeni') + (anahtar ? `<div class="kg-an">${anahtar}</div>` : '') + `<div class="kg-2">${sor.map((id, i) => cevapHtml(id, i + 1)).join('')}${S.yazili.map((id, i) => { const [k, j] = id.split('#'), y = A.get(k)?.yazili?.[+j]; return y ? `<article class="kg-v"><b class="kg-n">${ilkY + i}</b><div><ul>${y.olcut.map(([p, t]) => `<li>${p} puan: ${X.mdi(t)}</li>`).join('')}</ul>${X.md(y.ornek)}</div></article>` : ''; }).join('')}</div>` : ''}`;
+      ${st.cevap && (sor.length || S.yazili.length) ? basla('Cevaplar ve çözümler', 'yeni') + (anahtar ? `<div class="kg-an">${anahtar}</div>` : '') + `<div class="kg-2">${sor.map((id, i) => cevapHtml(id, i + 1)).join('')}${S.yazili.map((id, i) => { const y = yazBul(A, id); return y ? `<article class="kg-v"><b class="kg-n">${ilkY + i}</b><div><ul>${y.olcut.map(([p, t]) => `<li>${p} puan: ${X.mdi(t)}</li>`).join('')}</ul>${X.md(y.ornek)}</div></article>` : ''; }).join('')}</div>` : ''}`;
   }
 
   async function ciz() {

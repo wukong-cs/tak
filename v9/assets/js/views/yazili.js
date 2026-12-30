@@ -70,8 +70,8 @@ function hatirla(app, kid, X, V) {
   const k = X.konu(kid); let dead = false, S = null; if (!k?.anla) { app.innerHTML = '<div class="card empty"><h3>Bu konunun dersi yok</h3></div>'; return null; }
   const son = V.ders[k.ders]?.gun >= dayKey() ? V.ders[k.ders].gun : null, bitir = (r) => X.yz.yaz('h', { ...X.yz.oku('h'), [kid]: hatirlaSonuc(X.yz.oku('h')[kid], r, { bugun: dayKey(), son }) });
   dersAl(kid).then((A) => {
-    if (dead) return; const r = X.yz.oku(k.ders), g = r.g || [], i = (A.yazili || []).findIndex((_, n) => !g.includes(`${kid}#${n}`)), a = A.anlatsana?.[(X.yz.oku('h')[kid]?.n || 0) % (A.anlatsana?.length || 1)];
-    S = i >= 0 ? { s: A.yazili[i].s, ol: A.yazili[i].olcut.map(([p, t]) => `${p} puan: ${t}`), ornek: A.yazili[i].ornek, id: `${kid}#${i}` } : { s: a.s, ol: a.olcut, ornek: a.ornek };
+    if (dead) return; const r = X.yz.oku(k.ders), g = r.g || [], i = (A.yazili || []).findIndex((y) => !g.includes(y.id)), a = A.anlatsana?.[(X.yz.oku('h')[kid]?.n || 0) % (A.anlatsana?.length || 1)];
+    S = i >= 0 ? { s: A.yazili[i].s, ol: A.yazili[i].olcut.map(([p, t]) => `${p} puan: ${t}`), ornek: A.yazili[i].ornek, id: A.yazili[i].id } : { s: a.s, ol: a.olcut, ornek: a.ornek };
     app.innerHTML = `<section class="card yz-k yz-h"><p class="yz-hk">${SG[k.ders] || ''}<a href="#11/${kid}">${esc(k.ad)}</a></p><h1>Hatırla</h1><p>Kitap ve ders kapalı. Cevabını kâğıda yaz, sonra ölçütle karşılaştır. Beş dakika yeter.</p><div class="md yz-q">${X.md(S.s)}</div>
       <div class="row"><button class="btn btn-p on-basla" type="button" data-olc>Ölçütü göster</button><button class="btn" type="button" data-r="gec">Bugün değil</button></div></section>`;
   });

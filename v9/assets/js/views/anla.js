@@ -20,7 +20,8 @@ const yukle = (k) => {
   return veri.get(k);
 };
 
-export const dersAl = (k) => yukle(k).then(([D]) => D);
+// Yazılı sorusunun kimliği: ders sorusu <konu>#<sıra>, havuz sorusu <konu>#h<havuzdaki sıra>. Derse soru eklenince havuz kayıtları kaymaz.
+export const dersAl = (k) => yukle(k).then(([D]) => { (D.yazili || []).forEach((y, i) => { y.id ||= `${k}#${y.h ? 'h' + y.h : i}`; }); return D; });
 
 // ── görsel ──
 const sekil = (src, w, h, alt, y, kaynak, sinif = '', dur = '') => `<figure class="al-gr ${sinif}"><div>${dur ? `<picture><source media="(prefers-reduced-motion:reduce)" srcset="${dur}">` : ''}<img src="${src}" width="${w}" height="${h}" loading="lazy" alt="${esc(alt.replace(/[*$\\]/g, ''))}">${dur ? '</picture>' : ''}</div><figcaption class="md">${mdi(y)}<small>${kaynak}</small></figcaption></figure>`;

@@ -1,13 +1,13 @@
 // Yazılı soru havuzu: öğrenme çıktısına göre bütün açık uçlu sorular, tek tek kendini puanlama (#11/yazili/<ders>-havuz).
-// Sorular data/anla/<konu>.json içindeki yazili listesinden: ders sonundakiler ve icerik/yazili/ havuzu (derle.py birleştirir, h: 1 işaretli).
+// Sorular data/anla/<konu>.json içindeki yazili listesinden: ders sonundakiler ve icerik/yazili/ havuzu (derle.py birleştirir, h: ile sıralı; dersi olmayan konuda K.yh = 1).
 // Kayıt: '11:z:<ders>'.h { soru kimliği: yüzde }. ort: yazili.js'in ders, senaryo ve kayıt işlevleri.
 import { $, $$, esc, I } from '../util.js';
 import { dersAl } from './anla.js';
 
 const GUC = { 1: 'kolay', 2: 'orta', 3: 'zor' };
 export const yaziliSorulari = async (X, D) => {
-  const H = [], K = [...new Set(D.cikti.flatMap((c) => c.k || []))].filter((k) => X.konu(k)?.anla);
-  await Promise.all(K.map((k) => dersAl(k).then((A) => (A.yazili || []).forEach((y, i) => H.push({ id: `${k}#${i}`, kod: y.kod, k, y }))).catch(() => null)));
+  const H = [], K = [...new Set(D.cikti.flatMap((c) => c.k || []))].filter((k) => X.konu(k)?.anla || X.konu(k)?.yh);
+  await Promise.all(K.map((k) => dersAl(k).then((A) => (A.yazili || []).forEach((y) => H.push({ id: y.id, kod: y.kod, k, y }))).catch(() => null)));
   return H;
 };
 

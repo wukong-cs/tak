@@ -16,16 +16,19 @@ const mebHtml = (s) => (mebVar()
   ? s.g.map((g, i) => `<figure class="sh-f" style="--o:${(g.w / g.h).toFixed(4)}">${s.yazi ? `<figcaption>${esc(s.yazi[i])}</figcaption>` : ''}<div class="sh-m" style="--o:${(g.w / g.h).toFixed(4)}"><img src="${esc(mebUrl('k/' + g.s))}" width="${g.w}" height="${g.h}" alt="${esc(g.b)}">${s.ort?.[i] ? `<b style="${yuzde(s.ort[i])}"></b>` : ''}<i></i></div></figure>`).join('')
   : `<p class="al-kit">Bu sahnenin görseli kitabında: ${s.g.map((g) => esc(g.k)).join(' ve ')}. Ayarlar'dan MEB paketini yüklersen burada açılır.</p>`);
 
+// Hesaplanan şemanın üstünde adıma göre değişen kitap görseli (s.foto). Paket yoksa yalnız şema kalır.
+const fotoHtml = (s) => (s.foto && mebVar() ? `<div class="sh-ft">${s.foto.map((g) => `<figure><img src="${esc(mebUrl('k/' + g.s))}" width="${g.w}" height="${g.h}" alt="${esc(g.b)}"><figcaption>${esc(g.b)}</figcaption></figure>`).join('')}</div>` : '');
+
 export const resimHtml = (q) => `<figure class="mq"><button type="button" data-buyut style="background:${esc(q.zm || '#fff')}" aria-pressed="false" aria-label="Soruyu büyüt ya da küçült"><img src="${esc(mebUrl(q.g))}" width="${q.w}" height="${q.h}" alt="Soru, kitaptaki hâliyle"></button><figcaption>${esc(q.kay)}<span class="mq-i">. Büyütmek için soruya dokun.</span></figcaption></figure>`;
 // soru: kontrol sorusunun şıkları, tıklaması anla.js içinde
 export function sahneHtml(S, soru, resim) {
   const s = S.sekil, n = S.adim.length, hes = s.svg || s.ciz, cr = s.ciz ? cizRenk(s.ciz) : [], renk = Object.entries(s.renk || {}).map(([k, v]) => `--rk-${k}:${v}`).join(';');
   return `${cr.length ? `<style>${cr.map(([k, r]) => `.sh .r-${k}{color:var(--rk-${r})}`).join('')}</style>` : ''}<div class="sh">
-    <div class="sh-p ${hes ? '' : mebVar() ? 'ak' : 'yok'} ${s.g?.length > 1 ? 'iki' : ''} ${s.g?.length === 2 && mebVar() && s.g[0].w / s.g[0].h + s.g[1].w / s.g[1].h < 3 ? 'yan' : ''}" style="${renk}">${s.ciz ? cizHtml(s) : s.svg ? cemberHtml(s) : mebHtml(s)}${S.baginti ? `<div class="sh-b">${S.baginti.map(tex).join('')}</div>` : ''}</div>
+    <div class="sh-p ${hes ? '' : mebVar() ? 'ak' : 'yok'} ${s.g?.length > 1 ? 'iki' : ''} ${s.foto && mebVar() ? 'fotolu' : ''} ${s.g?.length === 2 && mebVar() && s.g[0].w / s.g[0].h + s.g[1].w / s.g[1].h < 3 ? 'yan' : ''}" style="${renk}">${fotoHtml(s)}${s.ciz ? cizHtml(s) : s.svg ? cemberHtml(s) : mebHtml(s)}${S.baginti ? `<div class="sh-b">${S.baginti.map(tex).join('')}</div>` : ''}</div>
     <div class="sh-y"><div class="sh-a" aria-live="polite">${S.adim.map((a) => `<div class="md">${renkli(a.m)}</div>`).join('')}</div>
       <div class="sh-g"><button type="button" class="btn" data-git="-1" aria-label="Önceki adım">Geri</button><span>${S.adim.map((_, i) => `<button type="button" data-ad="${i}" aria-label="${i + 1}. adım, toplam ${n}"></button>`).join('')}</span><button type="button" class="btn btn-p" data-git="1" >İleri</button></div>
       ${hes ? `<div class="sh-k">${s.ciz ? cizKontrol(s) : cemberKontrol(s)}</div>` : ''}
-      ${S.not || s.g && mebVar() ? `<p class="sh-n">${S.not ? esc(S.not) + ' ' : ''}<small>${(s.g || []).map((g) => esc(g.k)).join('<br>')}</small></p>` : ''}</div></div>
+      ${S.not || (s.g || s.foto) && mebVar() ? `<p class="sh-n">${S.not ? esc(S.not) + ' ' : ''}<small>${[...new Set((s.g || s.foto || []).map((g) => esc(g.k)))].join('<br>')}</small></p>` : ''}</div></div>
     <section class="al-kart al-kon sh-s"><h2>Kendini yokla</h2>${resim ? resimHtml(resim) : `<div class="md al-s">${md(S.yokla.s)}</div>`}${soru}</section>`;
 }
 
@@ -36,7 +39,7 @@ export function sahneKur(app, S, git) {
     n = i; soruda = false; const a = S.adim[n];
     $$('.sh-a>div', el).forEach((d, j) => d.classList.toggle('on', j === n)); $$('[data-ad]', el).forEach((b, j) => (j === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
     $('[data-git="-1"]', el).disabled = !n; $('[data-git="1"]', el).textContent = n === N - 1 ? 'Soruya geç' : 'İleri';
-    C?.adim(a, n);
+    C?.adim(a, n); $$('.sh-ft figure', el).forEach((f, j) => f.classList.toggle('on', j === a.foto));
     $$('.sh-m', el).forEach((m, j) => {
       const k = a.odak && (a.g || 0) === j ? a.odak : null, p = $('i', m); m.classList.toggle('kara', !!a.odak);
       const [x, y, w, h] = k || (a.odak ? [50, 50, 0, 0] : [0, 0, 100, 100]);

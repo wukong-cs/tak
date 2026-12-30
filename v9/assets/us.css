@@ -328,6 +328,7 @@ dialog.zoom{border-radius:var(--rp);border-color:var(--kc);background:var(--surf
 .sh-m{position:relative;width:min(100%,calc(var(--bh)*var(--o)));aspect-ratio:var(--o);margin:0 auto;overflow:hidden;border-radius:4px}.iki{--bh:240px}.iki .sh-m{margin:0}
 .sh-m img{display:block;width:100%;height:100%}.sh-m b{position:absolute;background:#fff}
 .sh-m i{position:absolute;inset:0;background:rgba(12,14,18,.66);transition:clip-path .22s cubic-bezier(.77,0,.175,1)}
+.sh-ft{display:grid;margin-bottom:8px}.sh-ft figure{grid-area:1/1;margin:0;visibility:hidden}.sh-ft .on{visibility:visible}.sh-ft img{display:block;width:100%;height:min(31vh,340px);object-fit:contain;border-radius:10px}.sh-ft figcaption{margin-top:8px;color:var(--muted);font-size:14px;text-align:center}
 .sh-b{margin-top:12px;overflow-x:auto;overflow-y:hidden}.sh-b .katex-display{margin:0;padding:4px 0}.sh-b .katex{font-size:1.12em}
 .sh-a{display:grid;max-width:65ch}.sh-a>div{grid-area:1/1;visibility:hidden}.sh-a>.on{visibility:visible}.sh-y .sh-a>.md,.sh-y .sh-a p{margin:0;font-size:17px;line-height:1.6}
 .sh-g{display:flex;align-items:center;gap:10px;margin-top:18px}.sh-g span{display:flex;flex:1;justify-content:center}.sh-g .btn:disabled{opacity:.4;cursor:default}
@@ -357,5 +358,5 @@ dialog.zoom{border-radius:var(--rp);border-color:var(--kc);background:var(--surf
 .cz svg{max-height:none}.cz ellipse{fill:none;stroke:currentColor;stroke-width:4}.cz .cz-n{fill:currentColor}.cz text{font-size:22px}.cz line,.cz path{stroke-linejoin:round}
 .cz .cz-d :is(path,ellipse){fill:color-mix(in srgb,currentColor 20%,transparent)}.cz .cz-kk :is(line,path,ellipse){stroke-dasharray:3 9}.cz .cz-ince :is(line,path,ellipse){stroke-width:2}
 .cz .cz-i{stroke:var(--line);stroke-width:1}.cz .cz-k{stroke:var(--line-3);stroke-width:1.75}.cz .cz-s{font:400 17px var(--font);fill:var(--muted);font-variant-numeric:tabular-nums}.cz .cz-sy,.cz .cz-ax{text-anchor:end}.cz .cz-a{font:500 18px var(--font);fill:var(--muted)}.cz .cz-ay{text-anchor:start}
-@media (max-width:900px){.cz svg{max-height:var(--bh)}.cz text{font-size:27px}.cz .cz-s{font-size:21px}.cz .cz-a{font-size:22px}}
+@media (max-width:900px){.sh-ft img{height:min(21vh,180px)}.sh-ft figcaption{display:none}.fotolu{--bh:min(15vh,130px)}.cz svg{max-height:var(--bh)}.cz text{font-size:27px}.cz .cz-s{font-size:21px}.cz .cz-a{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.sh-m i,.cm :is(g[data-p],g[data-ok]){transition:none}}

@@ -24,7 +24,7 @@ export const resimHtml = (q) => `<figure class="mq"><button type="button" data-b
 export function sahneHtml(S, soru, resim) {
   const s = S.sekil, n = S.adim.length, hes = s.svg || s.ciz, cr = s.ciz ? cizRenk(s.ciz) : [], renk = Object.entries(s.renk || {}).map(([k, v]) => `--rk-${k}:${v}`).join(';');
   return `${cr.length ? `<style>${cr.map(([k, r]) => `.sh .r-${k}{color:var(--rk-${r})}`).join('')}</style>` : ''}<div class="sh">
-    <div class="sh-p ${hes ? '' : mebVar() ? 'ak' : 'yok'} ${s.g?.length > 1 ? 'iki' : ''} ${s.foto && mebVar() ? 'fotolu' : ''} ${s.g?.length === 2 && mebVar() && s.g[0].w / s.g[0].h + s.g[1].w / s.g[1].h < 3 ? 'yan' : ''}" style="${renk}">${fotoHtml(s)}${s.ciz ? cizHtml(s) : s.svg ? cemberHtml(s) : mebHtml(s)}${S.baginti ? `<div class="sh-b">${S.baginti.map(tex).join('')}</div>` : ''}</div>
+    <div class="sh-p ${hes ? '' : mebVar() ? 'ak' : 'yok'} ${s.g?.length > 1 ? (s.tek && mebVar() ? 'tek' : 'iki') : ''} ${s.foto && mebVar() ? 'fotolu' : ''} ${s.g?.length === 2 && !s.tek && mebVar() && s.g[0].w / s.g[0].h + s.g[1].w / s.g[1].h < 3 ? 'yan' : ''}" style="${renk}">${fotoHtml(s)}${s.ciz ? cizHtml(s) : s.svg ? cemberHtml(s) : mebHtml(s)}${S.baginti ? `<div class="sh-b">${S.baginti.map(tex).join('')}</div>` : ''}</div>
     <div class="sh-y"><div class="sh-a" aria-live="polite">${S.adim.map((a) => `<div class="md">${renkli(a.m)}</div>`).join('')}</div>
       <div class="sh-g"><button type="button" class="btn" data-git="-1" aria-label="Önceki adım">Geri</button><span>${S.adim.map((_, i) => `<button type="button" data-ad="${i}" aria-label="${i + 1}. adım, toplam ${n}"></button>`).join('')}</span><button type="button" class="btn btn-p" data-git="1" >İleri</button></div>
       ${hes ? `<div class="sh-k">${s.ciz ? cizKontrol(s) : cemberKontrol(s)}</div>` : ''}
@@ -40,6 +40,7 @@ export function sahneKur(app, S, git) {
     $$('.sh-a>div', el).forEach((d, j) => d.classList.toggle('on', j === n)); $$('[data-ad]', el).forEach((b, j) => (j === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
     $('[data-git="-1"]', el).disabled = !n; $('[data-git="1"]', el).textContent = n === N - 1 ? 'Soruya geç' : 'İleri';
     C?.adim(a, n); $$('.sh-ft figure', el).forEach((f, j) => f.classList.toggle('on', j === a.foto));
+    $$('.tek .sh-f', el).forEach((f, j) => f.classList.toggle('on', j === (a.g || 0)));   // tek: yalnız anlatılan görsel, tam boyda
     $$('.sh-m', el).forEach((m, j) => {
       const k = a.odak && (a.g || 0) === j ? a.odak : null, p = $('i', m); m.classList.toggle('kara', !!a.odak);
       const [x, y, w, h] = k || (a.odak ? [50, 50, 0, 0] : [0, 0, 100, 100]);

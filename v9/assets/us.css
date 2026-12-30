@@ -329,6 +329,7 @@ dialog.zoom{border-radius:var(--rp);border-color:var(--kc);background:var(--surf
 .sh-m img{display:block;width:100%;height:100%}.sh-m b{position:absolute;background:#fff}
 .sh-m i{position:absolute;inset:0;background:rgba(12,14,18,.66);transition:clip-path .22s cubic-bezier(.77,0,.175,1)}
 .sh-ft{display:grid;margin-bottom:8px}.sh-ft figure{grid-area:1/1;margin:0;visibility:hidden}.sh-ft .on{visibility:visible}.sh-ft img{display:block;width:100%;height:min(31vh,340px);object-fit:contain;border-radius:10px}.sh-ft figcaption{margin-top:8px;color:var(--muted);font-size:14px;text-align:center}
+.tek{display:grid;align-items:center}.tek .sh-f{grid-area:1/1;visibility:hidden}.tek .sh-f+.sh-f{margin-top:0}.tek .on{visibility:visible}.tek .sh-b{grid-area:2/1}
 .sh-b{margin-top:12px;overflow-x:auto;overflow-y:hidden}.sh-b .katex-display{margin:0;padding:4px 0}.sh-b .katex{font-size:1.12em}
 .sh-a{display:grid;max-width:65ch}.sh-a>div{grid-area:1/1;visibility:hidden}.sh-a>.on{visibility:visible}.sh-y .sh-a>.md,.sh-y .sh-a p{margin:0;font-size:17px;line-height:1.6}
 .sh-g{display:flex;align-items:center;gap:10px;margin-top:18px}.sh-g span{display:flex;flex:1;justify-content:center}.sh-g .btn:disabled{opacity:.4;cursor:default}

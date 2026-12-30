@@ -4,7 +4,7 @@ import { $, $$, esc, I, fmtDate, toast, dayKey, kaydir } from '../util.js';
 import { Local } from '../store.js';
 import { ac, satirlar, konuSirasi, planla, provaSec, yuzluk, gunNo, hatirlat, hatirlaSonuc, tekrarSec } from '../yazili.js';
 import { noktalar, tara } from '../nokta.js';
-import { mebVar } from '../meb.js';
+import { mebVar, mebJson, mebUrl } from '../meb.js';
 import { SG } from '../simge.js';
 import { sonuc } from './depo.js';
 import { dersAl, anlaKayit } from './anla.js';
@@ -124,13 +124,16 @@ function dersSayfa(app, d, X, V) {
       <section class="card"><div class="card-h"><h2>${sen == null ? 'Çıkma ihtimaline göre konular' : `${senAdi(sen)} konuları`}</h2><span class="label">${sen == null ? 'senaryolardaki soru sayısı' : `${D.toplam[sen]} soru`}</span></div>
         <div class="yz-l">${L.map((c) => `<div class="yz-r${sen == null && c.p === 1 ? ' hep' : ''}"><div><b>${esc(c.ad)}</b><p>${(c.k || []).map(konu).join('') || '<span>Bu konunun sayfası henüz yok.</span>'}</p></div>${sen == null ? `<div class="yz-t" role="img" aria-label="${c.s.length} senaryonun ${c.kac} tanesinde var">${c.s.map((n) => `<i class="${n ? 'v' : ''}">${n || ''}</i>`).join('')}</div>` : `<strong>${c.n} soru</strong>`}</div>`).join('')}</div>
         ${sen == null ? '<p class="src">Her kutu bir senaryo, içindeki rakam o senaryodaki soru sayısı. Sarı satırlar hangi senaryo gelirse gelsin çıkıyor.</p>' : ''}</section>
+      <section class="card yr" id="yr" hidden></section>
       ${konular.length ? `<div class="yz-i"><section class="card"><h2>Önce eksiğini gör</h2><p class="muted">${nk.length ? `${yok === nk.length ? `Bu konularda ${nk.length} nokta var, hiçbirine bakmadın` : `Bu konulardaki ${nk.length} noktanın ${yok ? `${yok} tanesine hiç bakmadın` : 'hepsine baktın'}${eksik ? `, ${eksik} tanesinde eksiğin var` : ''}`}. Her noktadan bir soru, turda en çok 20 soru gelir.` : 'Bu konularda nokta sorusu yok.'}</p><button class="btn${nk.length ? ' btn-p' : ''}" type="button" data-tara ${nk.length ? '' : 'disabled'}>Taramayı başlat${I.arrow}</button></section>
         <section class="card"><h2>Sonra sınavı prova et</h2><p class="muted">Açık uçlu kâğıt, süre tutulur, puanlama ölçütüne göre kendin puanlarsın.${r.p?.length ? ` Önceki provaların: ${r.p.slice(-4).map((x) => `${x.y} (${tarih(dayKey(new Date(x.t)), { day: 'numeric', month: 'short' })})`).join(', ')}.` : ''}</p><a class="btn" href="#11/yazili/${d}-prova">Provaya geç${I.arrow}</a></section></div>` : ''}`;
+    resmi($('#yr', app), d, D, sen);
   }
   const click = (e) => {
     const s = e.target.closest('[data-sen]'), t = e.target.closest('[data-tur]'), { r } = dersi(X, V, d);
     if (s) { X.yz.yaz(d, { ...r, s: s.dataset.sen === '' ? null : +s.dataset.sen }); return ciz(); }
     if (t) { X.yz.yaz(d, { ...r, tur: t.dataset.tur, s: null }); return ciz(); }
+    const by = e.target.closest('[data-buyut]'); if (by) { by.setAttribute('aria-pressed', String(by.getAttribute('aria-pressed') !== 'true')); return; }
     if (e.target.closest('[data-tara]')) {
       const { D, sen } = dersi(X, V, d), K = new Set(konuSirasi(D, sen).map((c) => c.k)), ids = tara(X.sorular().filter((q) => K.has(q.k)), X.kayit, X.acikNoktalar(), 20); if (!ids.length) return;
       app.innerHTML = '<section class="card" id="pl"></section>'; box = $('#pl', app); X.seri(box, ids, { bitince: sonuc(X, '#11/yazili/' + d, 'Yazılı sayfasına dön'), yeni: ciz }); window.scrollTo(0, 0);
@@ -139,6 +142,17 @@ function dersSayfa(app, d, X, V) {
   ciz(); app.addEventListener('click', click); return () => { app.removeEventListener('click', click); box?._off?.(); };
 }
 
+// MEB'in bu yazılı için yayımladığı örnek sorular ve puanlama anahtarı (paket: yazili.json, araclar/kitap/meb_yazili.py). Senaryodaki çıktılar önde.
+const sayfa = ([y, w, h]) => `<figure class="mq"><button type="button" data-buyut aria-pressed="false" aria-label="Sayfayı büyüt ya da küçült"><img src="${esc(mebUrl(y))}" width="${w}" height="${h}" loading="lazy" alt="MEB örnek yazılısından sayfa"></button></figure>`;
+function resmi(el, d, D, sen) {
+  mebJson('yazili.json').then((J) => {
+    if (!J?.[d] || !el.isConnected) return;
+    const c = (q) => D.cikti?.find((x) => x.kod === q.kod), var_ = (q) => sen != null && !!c(q)?.s[sen], S = [...J[d]].sort((a, b) => var_(b) - var_(a) || a.no - b.no), n = S.filter(var_).length;
+    el.innerHTML = `<div class="card-h"><h2>MEB’in örnek yazılısı</h2><span class="label">${n ? `${n} / ${S.length} soru senaryonda` : `${S.length} soru`}</span></div><p class="muted">Kâğıda çöz, sonra puanlama anahtarını açıp kendini puanla. Tam puan ve kısmi puan orada yazıyor.</p>
+      ${S.map((q) => `<details class="yp-d"><summary><b>${q.no}. soru</b><span>${esc(c(q)?.ad || '')}</span>${var_(q) ? '<em>senaryonda</em>' : ''}</summary>${q.s.map(sayfa).join('')}<details class="yr-c"><summary class="btn">Puanlama anahtarını gör</summary>${q.c.map(sayfa).join('')}</details></details>`).join('')}<p class="src">MEB Ortaöğretim Genel Müdürlüğü, Yazılıya Hazırlanıyorum, 1. dönem 2. yazılı. Bir sayfada birden çok soru olabilir.</p>`;
+    el.hidden = false;
+  });
+}
 // ── Prova: kâğıt, süre, kendi puanlaman ──
 const MEBP = 10;   // kitap sorusunun puanı: ölçütü yok, tam / yarım / olmadı
 function prova(app, d, X, V) {

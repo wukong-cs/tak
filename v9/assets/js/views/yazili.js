@@ -8,6 +8,7 @@ import { mebVar, mebJson, mebUrl } from '../meb.js';
 import { SG } from '../simge.js';
 import { sonuc } from './depo.js';
 import { dersAl, anlaKayit } from './anla.js';
+import { havuz, havuzKarti, yaziliSorulari } from './havuz.js';
 import { mmss } from '../oynatici.js';
 import { sepBtn } from '../sepet.js';
 
@@ -52,7 +53,7 @@ export function plan(X, V, bugun = dayKey()) {
 export function yazili(app, arg, X) {
   let off = null, dead = false; const [d, alt] = (arg || '').split('-');
   app.innerHTML = '<div class="skeleton" style="height:260px"></div>';
-  yaziliVeri().then((V) => { if (!dead) off = d === 'hatirla' ? hatirla(app, arg.slice(8), X, V) : V.ders[d] ? (alt === 'prova' ? prova(app, d, X, V) : dersSayfa(app, d, X, V)) : ana(app, X, V); })
+  yaziliVeri().then((V) => { if (!dead) off = d === 'hatirla' ? hatirla(app, arg.slice(8), X, V) : V.ders[d] ? (alt === 'prova' ? prova(app, d, X, V) : alt === 'havuz' ? havuz(app, d, X, { ...dersi(X, V, d), ad: adi(X, d), senaryo: senAdi(dersi(X, V, d).sen), oku: () => kayit(X, d) }) : dersSayfa(app, d, X, V)) : ana(app, X, V); })
     .catch((e) => { console.error(e); if (!dead) app.innerHTML = '<div class="card empty"><h3>Yazılı tablosu yüklenemedi</h3><p>İnternetini kontrol edip sayfayı yenile.</p></div>'; });
   return () => { dead = true; off?.(); };
 }
@@ -76,7 +77,7 @@ function hatirla(app, kid, X, V) {
   });
   const click = (e) => {
     if (e.target.closest('[data-olc]')) {
-      if (S.id) { const r = X.yz.oku(k.ders); X.yz.yaz(k.ders, { ...r, g: [S.id, ...(r.g || [])].slice(0, 80) }); }
+      if (S.id) { const r = X.yz.oku(k.ders); X.yz.yaz(k.ders, { ...r, g: [S.id, ...(r.g || [])].slice(0, 400) }); }
       $('.yz-h .row', app).outerHTML = `<ul class="yz-ol md">${S.ol.map((o) => `<li>${X.mdi(o)}</li>`).join('')}</ul><details class="yz-or"><summary>Tam puanlık cevap</summary><blockquote class="md">${X.md(S.ornek)}</blockquote></details><p class="yz-hs">Kâğıdındaki cevap bu ölçütlerin hepsini karşılıyor mu?</p><div class="row"><button class="btn btn-p" type="button" data-r="tam">Tam</button><button class="btn" type="button" data-r="eksik">Eksik</button></div>`; return;
     }
     const r = e.target.closest('[data-r]')?.dataset.r; if (!r) return; bitir(r);
@@ -126,7 +127,7 @@ function dersSayfa(app, d, X, V) {
         ${sen == null ? '<p class="src">Her kutu bir senaryo, içindeki rakam o senaryodaki soru sayısı. Sarı satırlar hangi senaryo gelirse gelsin çıkıyor.</p>' : ''}</section>
       <section class="card yr" id="yr" hidden></section>
       ${konular.length ? `<div class="yz-i"><section class="card"><h2>Önce eksiğini gör</h2><p class="muted">${nk.length ? `${yok === nk.length ? `Bu konularda ${nk.length} nokta var, hiçbirine bakmadın` : `Bu konulardaki ${nk.length} noktanın ${yok ? `${yok} tanesine hiç bakmadın` : 'hepsine baktın'}${eksik ? `, ${eksik} tanesinde eksiğin var` : ''}`}. Her noktadan bir soru, turda en çok 20 soru gelir.` : 'Bu konularda nokta sorusu yok.'}</p><button class="btn${nk.length ? ' btn-p' : ''}" type="button" data-tara ${nk.length ? '' : 'disabled'}>Taramayı başlat${I.arrow}</button></section>
-        <section class="card"><h2>Sonra sınavı prova et</h2><p class="muted">Açık uçlu kâğıt, süre tutulur, puanlama ölçütüne göre kendin puanlarsın.${r.p?.length ? ` Önceki provaların: ${r.p.slice(-4).map((x) => `${x.y} (${tarih(dayKey(new Date(x.t)), { day: 'numeric', month: 'short' })})`).join(', ')}.` : ''}</p><a class="btn" href="#11/yazili/${d}-prova">Provaya geç${I.arrow}</a></section></div>` : ''}`;
+        <section class="card"><h2>Sonra sınavı prova et</h2><p class="muted">Açık uçlu kâğıt, süre tutulur, puanlama ölçütüne göre kendin puanlarsın.${r.p?.length ? ` Önceki provaların: ${r.p.slice(-4).map((x) => `${x.y} (${tarih(dayKey(new Date(x.t)), { day: 'numeric', month: 'short' })})`).join(', ')}.` : ''}</p><a class="btn" href="#11/yazili/${d}-prova">Provaya geç${I.arrow}</a></section></div>${havuzKarti(d)}` : ''}`;
     resmi($('#yr', app), d, D, sen);
   }
   const click = (e) => {
@@ -159,8 +160,7 @@ function prova(app, d, X, V) {
   let iv = null, dead = false, S = null; const geri = '#11/yazili/' + d, AN = 'prova-' + d;
   const { D, sen, r } = dersi(X, V, d);
   const kur = async () => {
-    const K = [...new Set(D.cikti.flatMap((c) => c.k || []))].filter((k) => X.konu(k)), H = [];
-    await Promise.all(K.filter((k) => X.konu(k).anla).map((k) => dersAl(k).then((A) => (A.yazili || []).forEach((y, i) => H.push({ id: `${k}#${i}`, kod: y.kod, k, y }))).catch(() => null)));
+    const K = [...new Set(D.cikti.flatMap((c) => c.k || []))].filter((k) => X.konu(k)), H = await yaziliSorulari(X, D);
     if (mebVar()) for (const q of X.sorular()) if (q.meb && K.includes(q.k) && !X.QM.get(q.id).q.t) H.push({ id: q.id, k: q.k, m: X.QM.get(q.id).q });
     return H;
   };
@@ -189,7 +189,7 @@ function prova(app, d, X, V) {
   const alinan = () => S.L.map((q, i) => { const a = $(`[data-q="${i}"]`, app); return [q.y ? $$('.yz-o input:checked', a).reduce((t, x) => t + +x.value, 0) : MEBP * +($('[data-ver][aria-pressed="true"]', a)?.dataset.ver || 0), puani(q)]; });
   function bitir() {
     const A = alinan(), yuz = yuzluk(A), zayif = new Map(); S.L.forEach((q, i) => { if (A[i][0] / A[i][1] < .6) zayif.set(q.k, (zayif.get(q.k) || 0) + 1); if (q.m) X.kaydet(q.id, A[i][0] === MEBP ? 'D' : 'Y', A[i][0] === MEBP ? 'D' : 'Y'); });
-    const once = r.p?.at(-1); X.yz.yaz(d, { ...kayit(X, d), p: [...(r.p || []), { t: Date.now(), y: yuz, s: sen }].slice(-12), g: [...new Set([...S.L.map((q) => q.id), ...(r.g || [])])].slice(0, 80) }); Local.set(AN, null);
+    const once = r.p?.at(-1); X.yz.yaz(d, { ...kayit(X, d), p: [...(r.p || []), { t: Date.now(), y: yuz, s: sen }].slice(-12), g: [...new Set([...S.L.map((q) => q.id), ...(r.g || [])])].slice(0, 400) }); Local.set(AN, null);
     app.innerHTML = `<section class="card yz-k"><h1>${yuz} puan</h1><p>${once ? `Bir önceki provan ${once.y} puandı. ` : ''}${zayif.size ? 'Puanın çoğunu şu konularda bıraktın. Dersi oku, sonra yeni bir kâğıtla yeniden dene; sorular değişir.' : 'Her soruda puanın yarısından çoğunu topladın.'}</p>
       ${zayif.size ? `<div class="yz-z">${[...zayif].map(([k, n]) => `<a href="${X.konu(k).anla ? `#11/${k}/anla-1` : `#11/${k}`}"><b>${esc(X.konu(k).ad)}</b><span>${n} soru</span></a>`).join('')}</div>` : ''}<div class="row"><a class="btn btn-p" href="${geri}">${adi(X, d)} yazılısına dön</a><a class="btn" href="#11/yazili">Bütün yazılılar</a></div></section>`; window.scrollTo(0, 0); S = null;
   }

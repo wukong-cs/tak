@@ -87,7 +87,7 @@ export function anla(app, k, no, renk) {
     app.innerHTML = `<div class="al ${SH && !son ? 'al-sh' : ''}" style="--acc:${renk || 'var(--v-yz)'}">
       <nav class="al-n" aria-label="Dersin adımları">${T.map((a, i) => `<a href="${k.yol(i + 1)}" ${i + 1 === Math.min(no, T.length) ? 'aria-current="step"' : ''} class="${a.no && kay.g.includes(a.no) ? 'bitti' : ''}" title="${esc(a.ad)}" aria-label="${i + 1}. ${esc(a.ad)}"></a>`).join('')}</nav>
       <header class="al-b"><p class="al-ust"><span class="al-no">${Math.min(no, T.length)} / ${T.length}</span><a href="${k.geri}">${esc(k.ad)}</a>${son || SH ? '' : sepBtn(`d:${k.id}.${no}`, 'Bu adımı sepete ekle')}</p><h1>${son ? 'Şimdi sen anlat' : esc(A.ad)}</h1></header>
-      ${son ? sonHtml(D) : SH ? sahneHtml(A, soruHtml(Y, true), Y.g) : `${A.govde.map((b) => blok(b, M)).join('')}
+      ${son ? sonHtml(D, k) : SH ? sahneHtml(A, soruHtml(Y, true), Y.g) : `${A.govde.map((b) => blok(b, M)).join('')}
       <dl class="al-uy"><dt>Yanlış</dt><dd class="md">${mdi(A.yanlis)}</dd><dt>Doğrusu</dt><dd class="md">${mdi(A.dogru)}</dd></dl>
       ${an ? `<section class="al-kart al-vid"><h2>Hocadan dinle</h2>${anHtml(an)}</section>` : ''}
       <section class="al-kart al-kon"><h2>Anladın mı?</h2><div class="md al-s">${md(A.kontrol.s)}</div>${soruHtml(A.kontrol)}</section>`}
@@ -109,10 +109,11 @@ export function anla(app, k, no, renk) {
   }).catch((e) => { console.error(e); if (!dead) app.innerHTML = `<div class="card empty"><h3>Ders yüklenemedi</h3><p>İnternetini kontrol edip sayfayı yenile.</p><p style="margin-top:12px"><a class="btn" href="${k.geri}">Konuya dön</a></p></div>`; });
   return () => { dead = true; app.onclick = null; kapat?.(); };
 }
-function sonHtml(D) {
+function sonHtml(D, k) {
+  const Y = (D.yazili || []).filter((y) => !y.h), n = (D.yazili || []).length - Y.length;   // h: havuz sorusu, yazılı sayfasında çözülür
   return `<p class="al-gir">Bir konuyu gerçekten anlayıp anlamadığını, kitaba bakmadan anlatırken görürsün. Yaz ya da sesli söyle, sonra örnekle karşılaştır. Yazdığın kaydedilmez.</p>
   ${(D.anlatsana || []).map((a) => `<section class="al-kart"><div class="md al-s">${md(a.s)}</div><textarea rows="4" aria-label="Senin anlatımın"></textarea>
     <button type="button" class="btn al-gb" data-gor>Karşılaştır</button><div class="al-orn" hidden><ul class="al-ol">${a.olcut.map((o) => `<li><label><input type="checkbox"><span class="md">${mdi(o)}</span></label></li>`).join('')}</ul><blockquote class="md">${md(a.ornek)}</blockquote></div></section>`).join('')}
-  ${D.yazili?.length ? `<h2 class="al-yb">Yazılıda böyle sorulur</h2>${D.yazili.map((y, i) => `<section class="al-kart yz"><h2>${i + 1}. soru, ${y.puan} puan</h2><div class="md al-s">${md(y.s)}</div>
-    <button type="button" class="btn al-gb" data-gor>Cevabı ve puanlamayı gör</button><div class="al-orn" hidden><ul class="al-ol yz-o">${y.olcut.map(([p, t]) => `<li><label><input type="checkbox" value="${p}"><b class="mono">${p}</b><span class="md">${mdi(t)}</span></label></li>`).join('')}</ul><p class="yz-top">Kendine verdiğin puan: <b><span class="yz-t">0</span> / ${y.puan}</b></p><blockquote class="md">${md(y.ornek)}</blockquote></div></section>`).join('')}` : ''}`;
+  ${Y.length ? `<h2 class="al-yb">Yazılıda böyle sorulur</h2>${Y.map((y, i) => `<section class="al-kart yz"><h2>${i + 1}. soru, ${y.puan} puan</h2><div class="md al-s">${md(y.s)}</div>
+    <button type="button" class="btn al-gb" data-gor>Cevabı ve puanlamayı gör</button><div class="al-orn" hidden><ul class="al-ol yz-o">${y.olcut.map(([p, t]) => `<li><label><input type="checkbox" value="${p}"><b class="mono">${p}</b><span class="md">${mdi(t)}</span></label></li>`).join('')}</ul><p class="yz-top">Kendine verdiğin puan: <b><span class="yz-t">0</span> / ${y.puan}</b></p><blockquote class="md">${md(y.ornek)}</blockquote></div></section>`).join('')}` : ''}${n ? `<p class="row"><a class="btn" href="#11/yazili/${k.id.split('-')[0]}-havuz">Havuzda bu konudan ${n} soru daha${I.arrow}</a></p>` : ''}`;
 }

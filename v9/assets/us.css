@@ -348,6 +348,9 @@ dialog.zoom{border-radius:var(--rp);border-color:var(--kc);background:var(--surf
 }
 /* resmî örnek yazılı (views/yazili.js) */
 .yr .mq{margin:14px 0 0}.yr .mq img{max-width:860px}.yr .yp-d>summary em{font-style:normal;font-size:13px;font-weight:600;color:var(--v-yz);white-space:nowrap}.yr-c{margin:16px 0 8px}.yr .yp-d>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}.yr .yp-d>summary>b{min-width:62px}.yr .yp-d>summary>span{flex:1 1 150px}.yr .yr-c>summary{display:inline-flex;width:auto;white-space:nowrap;list-style:none;cursor:pointer;padding:10px 18px}.yr-c>summary::-webkit-details-marker{display:none}.yr-c>summary::after,.yr-c>summary::before{content:none}
+/* soru havuzu (views/havuz.js) */
+.yh .btn[data-ac]{margin:20px 0 6px}.yh .btn[hidden]{display:none}.yh-t{font-style:normal}.yh .yz-or>summary{display:block;padding:6px 0}.yh .yz-q{margin-top:10px}.yh .yz-q table{display:block;overflow-x:auto;max-width:100%}.yh .al-ol{margin-top:16px;max-width:72ch}
+.yh-k{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--dolgu);max-width:72ch}.yr .yp-d>summary em.iyi{color:var(--ok)}.yr .yp-d>summary em.orta{color:var(--v-yz)}.yr .yp-d>summary em.az{color:var(--bad)}
 /* iki dar görsel yan yana, boyları eşit */
 .yan{display:flex;flex-wrap:wrap;gap:12px 18px}.yan .sh-f{flex:var(--o) 1 0;min-width:0}.yan .sh-f+.sh-f{margin-top:0}.yan .sh-m{width:100%}.yan .sh-b{flex:0 0 100%}
 /* sekil/ciz.js */

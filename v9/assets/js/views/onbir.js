@@ -14,6 +14,8 @@ import { resimHtml } from './sahne.js';
 import { mebJson, mebUrl, mebVar } from '../meb.js';
 import { depo, noktaSayfa } from './depo.js';
 import { tyt } from './tyt.js';
+import { yanlislar } from './yanlislar.js';
+import { defterAc, defterKayit, defterUrl } from '../defter.js';
 import { sepetSayfa } from './sepet.js';
 import { sepBtn } from '../sepet.js';
 import { yazili, yaziliVeri, sinirla, plan as yaziliPlan } from './yazili.js';
@@ -35,11 +37,11 @@ const get = (s) => Store.get('hints', key(s));
 const put = (s, v, silent = true) => Store.put('hints', key(s), v, { silent });
 const allBy = (p) => Store.all('hints').filter(([id]) => id.startsWith('11:' + p));
 
-let S = null, QM = new Map();
+let S = null, QM = new Map(), SON = [];
 const cikmis = () => mebJson('cikmis.json');
 // N: data/nokta.json { nokta: [ad, konu, fikir, yanlış] }. M: MEB paketinin sorular.json'u (yayında yoktur), 9–10 bölümleri de onunla gelir.
 function ready(d, N, M, C) {
-  S = d; QM = new Map(); S.temel ||= d.beceri; S.nokta = N || {}; S.bk = {}; S.sekil = M?.sekil || {};
+  SON = [d, N, M, C]; S = d; QM = new Map(); S.temel ||= d.beceri; S.nokta = N || {}; S.bk = {}; S.sekil = M?.sekil || {};
   S.beceri = { ...S.temel }; for (const [b, n] of Object.entries(S.nokta)) S.beceri[b] ||= [n[0], n[1]];
   for (const k of d.konular) k.soru.forEach(q => { if (!q.an && k.ny?.[q.b]) q.an = k.ny[q.b]; QM.set(q.id, { q, k }); });   // k.ny: nokta → onu öğreten ders adımı
   for (const [id, k] of Object.entries(M?.konu || {})) S.bk[id] = { id, ders: k.ders, ad: k.ad, bolum: +id.slice(1), hafta: [0, 0], soru: [], video: [], kod: [] };
@@ -49,11 +51,18 @@ function ready(d, N, M, C) {
   for (const [id, [ders, ad]] of Object.entries(C?.yok || {})) S.bk[id] = { id, ders, ad, bolum: 0, yok: 1, hafta: [0, 0], soru: [], video: [], kod: [] };
   for (const r of C?.soru || []) {
     const v = QM.get(r.id); if (v) { v.q.vid = r.v; continue; }
-    const ch = /^b\d{3}$/.test(r.k) && D.ch.get(+r.k.slice(1)); if (ch) S.bk[r.k] ||= { id: r.k, ders: ch.grup, ad: ch.ad, bolum: ch.no, hafta: [0, 0], soru: [], video: [], kod: [] };
-    const k = konuBul(r.k); if (!k) continue; const q = { id: r.id, k: r.k, c: r.c, g: r.g, w: r.w, h: r.h, t: 1, meb: 1, cs: 1, vid: r.v, kay: `${r.y} TYT`, o: ['', '', '', '', ''], z: '' }; QM.set(q.id, { q, k }); k.res?.push(q);
+    const k = bolumAc(r.k); if (!k) continue; const q = { id: r.id, k: r.k, c: r.c, g: r.g, w: r.w, h: r.h, t: 1, meb: 1, cs: 1, vid: r.v, kay: `${r.y} TYT`, o: ['', '', '', '', ''], z: '' }; QM.set(q.id, { q, k }); k.res?.push(q);
+  }
+  // Yanlış defteri: kâğıt denemeden eklenen sorular. Metni yazılmışsa metinle, yoksa fotoğrafıyla sorulur.
+  for (const r of defterKayit()) {
+    const k = bolumAc(r.k); if (!k) continue; const u = defterUrl(r.id + ':s'), q = { id: r.id, k: r.k, b: S.beceri[r.b] ? r.b : undefined, an: k.ny?.[r.b], c: r.c, foto: 1, cs: 1, kay: [r.d, r.no && `${r.no}. soru`].filter(Boolean).join(' · ') || 'Deneme sorusu', yol: r.yol, kt: r.kt, n: r.n, kural: r.kural, z: '', w: r.w, h: r.h, src: defterUrl(r.id) };
+    Object.assign(q, r.m ? { s: r.m, o: r.o, ...(u && { sek: `<img src="${u}" alt="Sorunun şekli">` }) } : { s: '', o: ['', '', '', '', ''], t: 1, meb: 1 }); QM.set(q.id, { q, k }); k.res?.push(q);
+    if (r.iz) QM.set(r.id + '-i', { q: { id: r.id + '-i', s: r.iz[0], o: r.iz[1], c: r.iz[2], z: r.iz[3], b: q.b, uret: 1 }, k });
   }
   for (const { q, k: kid } of uretecYanlislari()) { const k = konuBul(kid); if (k) QM.set(q.id, { q, k }); }
 }
+// 9–10 bölümü MEB paketi olmadan da konu olarak kullanılabilsin
+const bolumAc = (id) => { const ch = /^b\d{3}$/.test(id) && D.ch.get(+id.slice(1)); if (ch) S.bk[id] ||= { id, ders: ch.grup, ad: ch.ad, bolum: ch.no, hafta: [0, 0], soru: [], video: [], kod: [] }; return konuBul(id); };
 const konuBul = (id) => S.konular.find(x => x.id === id) || S.bk[id];
 const kYol = (k) => (k.yok ? '#11/tyt' : k.bolum ? `#b${k.bolum}/konu` : `#11/${k.id}`);
 const sorular = (k) => [...(k.res || []), ...k.soru];   // önce resimli test soruları, sonra yazılı olanlar
@@ -66,6 +75,7 @@ const X = {
   taze: (b) => { const ids = []; if (ikiziVar(b)) while (ids.length < 3) { const id = ikizUret(b, ids.map(i => QM.get(i).q)); if (!id) break; ids.push(id); } return ids; },
   seri: (...a) => seri(...a), videoBox: (...a) => videoBox(...a), md: (t) => md(t), mdi: (t) => mdi(t), hafta: () => haftaNo(),
   konuSirasi: () => Object.keys(DERS).flatMap(d => S.konular.filter(k => k.ders === d).map(k => k.id)), acikYanlis: () => [...new Set(tumYanlislar().filter(y => y.kaynak === '11' && y.acik && QM.has(y.id) && !QM.get(y.id).q.uret).map(y => y.id))],
+  konular: () => S.konular, konuAc: (id) => bolumAc(id), noktalari: (k) => Object.entries(S.beceri).filter(([, x]) => x[1] === k).map(([b, x]) => [b, x[0]]), ikizi: (q) => (ikiziVar(q.b) ? ikizUret(q.b, [q]) : kardes(q, [q.id])), cozum: (q, s) => cozumHtml(q, s), yenile: () => ready(...SON),
   mebHtml: (q) => mebHtml(q), cevapHtml: (q) => cevapHtml(q), kaydet: (id, r, s, opt) => soruKaydet(id, r, s, opt), yz: { oku: (d) => get('z:' + d) || {}, yaz: (d, v) => put('z:' + d, v) },
 };
 const beceriAdi = (b) => S.beceri?.[b]?.[0];
@@ -133,7 +143,7 @@ export function onbir({ app, crumbs, route }) {
   const sub = route.sub || '';
   crumbs.innerHTML = sub ? '<a href="#11">11. Sınıf</a><span class="sep">/</span><b id="cr11"></b>' : '<b>11. Sınıf</b>';
   app.innerHTML = '<div class="skeleton" style="height:260px"></div>';
-  Promise.all([loadS11(), loadNokta(), mebJson('sorular.json'), mdReady().catch(() => null), hocalarYukle(), cikmis()]).then(([d, N, M, , , C]) => {
+  Promise.all([loadS11(), loadNokta(), mebJson('sorular.json'), mdReady().catch(() => null), hocalarYukle(), cikmis(), defterAc()]).then(([d, N, M, , , C]) => {
     if (dead) return;
     if (!d.konular.length) { app.innerHTML = '<div class="card empty"><h3>11. sınıf verisi yüklenemedi</h3><p>İnternetini kontrol edip sayfayı yenile.</p></div>'; return; }
     ready(d, N, M, C);
@@ -141,6 +151,7 @@ export function onbir({ app, crumbs, route }) {
     if (!sub) off = hub(app);
     else if (sub === 'coz') { cr('Tak tak çöz'); off = coz(app, route.arg); }
     else if (sub === 'tyt') { crumbs.innerHTML = `<a href="#denemeler">Denemeler</a><span class="sep">/</span>${route.arg ? '<a href="#11/tyt">Çıkmış TYT’ler</a>' : '<b>Çıkmış TYT’ler</b>'}`; off = tyt(app, route.arg, X, C); }
+    else if (sub === 'yanlis') { crumbs.innerHTML = '<a href="#denemeler">Denemeler</a><span class="sep">/</span><b>Yanlışlarım</b>'; off = yanlislar(app, X, route.arg); }
     else if (sub === 'deneme') { cr('Deneme gecesi'); off = deneme(app); }
     else if (sub === 'sonbakis') { cr('Son bakış'); off = sonbakis(app); }
     else if (sub === 'depo') { const k = konuBul(route.arg); crumbs.innerHTML = k ? `<a href="#11/depo">Soru deposu</a><span class="sep">/</span><b>${esc(k.ad)}</b>` : '<a href="#11">11. Sınıf</a><span class="sep">/</span><b>Soru deposu</b>'; off = depo(app, route.arg, X); }
@@ -170,7 +181,7 @@ function hub(app) {
   app.innerHTML = `
   <header class="mast on-mast"><div><div class="kicker">Maarif Modeli · ${h}. hafta</div><h1>11. Sınıf</h1>
     <p>Bugüne kadar işlenen <b>${kap.length} konu</b> hazır: kısa özet, formül, tuzak, kart, soru ve gerçek hoca videosu.</p>
-    <div class="row"><a class="btn btn-p" href="#11/coz">Tak tak çöz${I.arrow}</a><a class="btn" href="#11/yazili">Yazılılar</a><a class="btn" href="#11/depo">Soru deposu</a><a class="btn" href="#11/tyt">Çıkmış TYT’ler</a><a class="btn" href="#11/deneme">Deneme gecesi</a><a class="btn" href="#11/sonbakis">Son bakış</a><a class="btn" href="#hocalar">Hocalar</a></div></div>
+    <div class="row"><a class="btn btn-p" href="#11/coz">Tak tak çöz${I.arrow}</a><a class="btn" href="#11/yazili">Yazılılar</a><a class="btn" href="#11/depo">Soru deposu</a><a class="btn" href="#11/tyt">Çıkmış TYT’ler</a><a class="btn" href="#11/yanlis">Yanlışlarım</a><a class="btn" href="#11/deneme">Deneme gecesi</a><a class="btn" href="#11/sonbakis">Son bakış</a><a class="btn" href="#hocalar">Hocalar</a></div></div>
     <div class="count"><span class="big num">${tot.D}</span><span class="label">doğru / ${tot.n} soru</span><small>${tot.D + tot.Y ? `isabet %${pct(tot.D, tot.D + tot.Y)}` : 'henüz başlamadın'}</small></div></header>
   ${dq || dc ? `<a class="today-strip" href="#11/coz/tekrar">${I.tekrar}<span class="tx"><b>Bugün 11. sınıftan ${dq} soru${dc ? ` ve ${dc} kart` : ''} tekrar bekliyor</b><span>Yapamadıkların, unutmaya yakın olduğun gün yeniden gelir.</span></span>${I.arrow}</a>` : ''}
   ${beceriHtml()}
@@ -304,23 +315,24 @@ function soruKaydet(id, r, s, opt = {}) {
 }
 const cevapHtml = (q) => (elle(q) ? `<div class="cz-c cz-ac md"><b>Cevap</b>${q.c.split(/\s+(?=[b-hçğ]\)\s)/).map(x => `<p>${mdi(x)}</p>`).join('')}</div>` : `<p class="cz-c"><b>Cevap ${q.c}</b></p>`);
 const mebHtml = resimHtml;
+// Sözlü çözümü olan soruda: seçtiğin şıkkın yanılgısı, adımlar, kontrol satırı, öteki şıklar. Olmayanda tek satırlık çözüm.
+const cozumHtml = (q, s) => {
+  const k = QM.get(q.id).k, fikir = q.an && k.anla?.[q.an - 1] ? `<a class="cz-a" href="#11/${k.id}/anla-${q.an}">Bu sorunun fikri: ${esc(k.anla[q.an - 1][1])}</a>` : '';
+  const vid = q.vid ? `<a class="btn on-vid" href="https://meb.ai/${esc(q.vid)}" target="_blank" rel="noopener">MEB’in video çözümü</a>` : '';
+  const kural = q.kural ? `<p class="cz-k md"><b>Aklında kalsın:</b> ${mdi(q.kural)}</p>` : '';
+  if (!q.yol) return `<div class="on-coz md"><b>Cevap ${q.c}.</b> ${q.z ? mdi(q.z) : ''}</div>${kural}${vid}${fikir}`;
+  const oteki = Object.entries(q.n || {}).filter(([L]) => L !== s);
+  return `<div class="cz">${s && q.n?.[s] ? `<div class="cz-t md"><b>${s} dedin.</b> ${mdi(q.n[s])}</div>` : ''}
+    ${cevapHtml(q)}<ol class="cz-y md">${q.yol.map(x => `<li>${mdi(x)}</li>`).join('')}</ol><p class="cz-k md"><b>Kontrol:</b> ${mdi(q.kt)}</p>${q.y ? `<p class="cz-k md"><b>En sık yanlış:</b> ${mdi(q.y)}</p>` : ''}${kural}
+    ${oteki.length ? `<details class="cz-o"><summary>Öteki şıklar neden olmaz?</summary>${oteki.map(([L, t]) => `<p class="md"><b>${L}</b> ${mdi(t)}</p>`).join('')}</details>` : ''}
+    ${vid}${fikir}</div>`;
+};
 function seri(box, ids, opt = {}) {
   let i = 0; const cev = {}, ikizler = new Set(); let iv = null, kalan = opt.dk ? opt.dk * 60 : 0; const t0 = Date.now(); let bitti = false;
   const yeniU = () => { const u = uret(opt.gen); QM.set(u.q.id, { q: u.q, k: S.konular.find(x => x.id === u.k) }); return u.q.id; };
   if (opt.gen) ids = [yeniU()];
   const planYaz = soruPlanYaz;
   const kaydet = (id, r, s) => soruKaydet(id, r, s, opt);
-  // Sözlü çözümü olan soruda: seçtiğin şıkkın yanılgısı, adımlar, kontrol satırı, öteki şıklar. Olmayanda tek satırlık çözüm.
-  const cozumHtml = (q, s) => {
-    const k = QM.get(q.id).k, fikir = q.an && k.anla?.[q.an - 1] ? `<a class="cz-a" href="#11/${k.id}/anla-${q.an}">Bu sorunun fikri: ${esc(k.anla[q.an - 1][1])}</a>` : '';
-    const vid = q.vid ? `<a class="btn on-vid" href="https://meb.ai/${esc(q.vid)}" target="_blank" rel="noopener">MEB’in video çözümü</a>` : '';
-    if (!q.yol) return `<div class="on-coz md"><b>Cevap ${q.c}.</b> ${q.z ? mdi(q.z) : ''}</div>${vid}${fikir}`;
-    const oteki = Object.entries(q.n || {}).filter(([L]) => L !== s);
-    return `<div class="cz">${s && q.n?.[s] ? `<div class="cz-t md"><b>${s} dedin.</b> ${mdi(q.n[s])}</div>` : ''}
-      ${cevapHtml(q)}<ol class="cz-y md">${q.yol.map(x => `<li>${mdi(x)}</li>`).join('')}</ol><p class="cz-k md"><b>Kontrol:</b> ${mdi(q.kt)}</p>${q.y ? `<p class="cz-k md"><b>En sık yanlış:</b> ${mdi(q.y)}</p>` : ''}
-      ${oteki.length ? `<details class="cz-o"><summary>Öteki şıklar neden olmaz?</summary>${oteki.map(([L, t]) => `<p class="md"><b>${L}</b> ${mdi(t)}</p>`).join('')}</details>` : ''}
-      ${vid}${fikir}</div>`;
-  };
   const noktaHtml = (q) => (q.b && beceriAdi(q.b) && !location.hash.includes('/nokta/') ? `<a class="cz-a" href="#11/nokta/${esc(q.b)}">Bu noktaya çalış: ${esc(beceriAdi(q.b))}</a>` : '');
   // "Emin değildim": cevaptan önceki kayıttan yeniden hesaplanır, ikinci dokunuş geri alır
   function zorla(id) {

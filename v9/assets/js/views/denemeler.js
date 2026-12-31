@@ -20,6 +20,7 @@ export function denemeler({ app, crumbs }) {
     <div class="page-head"><div><div class="kicker">Net radarı</div><h1>Denemelerim</h1><p>Her denemeden sonra ders bazında doğru ve yanlışlarını gir; net (D − Y/4), trend ve en çok net kaybettiğin dersler otomatik hesaplanır.</p></div>
       <div class="seg" role="group" aria-label="Sınav türü">${['TYT', 'AYT'].map(t => `<button type="button" data-tur="${t}" aria-pressed="${t === tur}">${t}</button>`).join('')}</div></div>
     <a class="today-strip" href="#11/tyt">${I.denemeler}<span class="tx"><b>Gerçek TYT çöz: 2018-2026</b><span>Dokuz çıkmış sınav, tam ya da bölüm bölüm. Tam sınavın sonucu buraya kendiliğinden yazılır.</span></span>${I.arrow}</a>
+    <a class="today-strip" href="#11/yanlis">${I.tekrar}<span class="tx"><b>Yanlışlarım</b><span>Denemede yapamadığın sorunun fotoğrafını ekle. Neden kaçtığını ve hangi konuya çalışacağını burada gör.</span></span>${I.arrow}</a>
     <div class="grid g-kpi">
       <section class="card"><div class="card-h"><h2>Son ${tur} neti</h2><span class="label">${last ? esc(last.yayin || '') + ' · ' + fmtDate(last.tarih) : '—'}</span></div>
         <div class="row"><span class="big num">${last ? fmtNet(last.net) : '—'}</span><span class="muted">/ ${max}</span>${tur === 'TYT' ? `<span class="spacer"></span><span class="tag tag-warn">hedef ${hedef()}</span>` : ''}</div></section>

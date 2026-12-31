@@ -19,7 +19,7 @@ const mebHtml = (s) => (mebVar()
 // Hesaplanan şemanın üstünde adıma göre değişen kitap görseli (s.foto). Paket yoksa yalnız şema kalır.
 const fotoHtml = (s) => (s.foto && mebVar() ? `<div class="sh-ft">${s.foto.map((g) => `<figure><img src="${esc(mebUrl('k/' + g.s))}" width="${g.w}" height="${g.h}" alt="${esc(g.b)}"><figcaption>${esc(g.b)}</figcaption></figure>`).join('')}</div>` : '');
 
-export const resimHtml = (q) => `<figure class="mq"><button type="button" data-buyut style="background:${esc(q.zm || '#fff')}" aria-pressed="false" aria-label="Soruyu büyüt ya da küçült"><img src="${esc(mebUrl(q.g))}" width="${q.w}" height="${q.h}" alt="Soru, kitaptaki hâliyle"></button><figcaption>${esc(q.kay)}<span class="mq-i">. Büyütmek için soruya dokun.</span></figcaption></figure>`;
+export const resimHtml = (q) => `<figure class="mq"><button type="button" data-buyut style="background:${esc(q.zm || '#fff')}" aria-pressed="false" aria-label="Soruyu büyüt ya da küçült"><img src="${esc(q.src || mebUrl(q.g))}" width="${q.w}" height="${q.h}" alt="Soru, kitaptaki hâliyle"></button><figcaption>${esc(q.kay)}<span class="mq-i">. Büyütmek için soruya dokun.</span></figcaption></figure>`;
 // soru: kontrol sorusunun şıkları, tıklaması anla.js içinde
 export function sahneHtml(S, soru, resim) {
   const s = S.sekil, n = S.adim.length, hes = s.svg || s.ciz, cr = s.ciz ? cizRenk(s.ciz) : [], renk = Object.entries(s.renk || {}).map(([k, v]) => `--rk-${k}:${v}`).join(';');

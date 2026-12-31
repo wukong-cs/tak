@@ -13,13 +13,14 @@ import { anla, anlaKayit, anlarHtml, anTik, sekilKarti } from './anla.js';
 import { resimHtml } from './sahne.js';
 import { mebJson, mebUrl, mebVar } from '../meb.js';
 import { depo, noktaSayfa } from './depo.js';
+import { tyt } from './tyt.js';
 import { sepetSayfa } from './sepet.js';
 import { sepBtn } from '../sepet.js';
 import { yazili, yaziliVeri, sinirla, plan as yaziliPlan } from './yazili.js';
 import { noktalar } from '../nokta.js';
 
 const DERS = { mat: ['Matematik', 'var(--mat)', 'MAT'], fiz: ['Fizik', 'var(--fen)', 'FİZ'], kim: ['Kimya', 'var(--fen)', 'KİM'], bio: ['Biyoloji', 'var(--fen)', 'BİY'],
-  tar: ['Tarih', 'var(--ts)', 'TAR'], cog: ['Coğrafya', 'var(--ts)', 'COĞ'], fel: ['Felsefe', 'var(--ts)', 'FEL'], tde: ['Edebiyat', 'var(--ts)', 'EDB'], geo: ['Geometri', 'var(--geo)', 'GEO'] };
+  tar: ['Tarih', 'var(--ts)', 'TAR'], cog: ['Coğrafya', 'var(--ts)', 'COĞ'], fel: ['Felsefe', 'var(--ts)', 'FEL'], tde: ['Edebiyat', 'var(--ts)', 'EDB'], geo: ['Geometri', 'var(--geo)', 'GEO'], tr: ['Türkçe', 'var(--ts)', 'TÜR'] };
 const HARF = 'ABCDE';
 const T0 = new Date(2026, 8, 14);
 // MEB 2026–2027 takvimi: ara tatiller hafta sayısına girmez
@@ -35,18 +36,26 @@ const put = (s, v, silent = true) => Store.put('hints', key(s), v, { silent });
 const allBy = (p) => Store.all('hints').filter(([id]) => id.startsWith('11:' + p));
 
 let S = null, QM = new Map();
+const cikmis = () => mebJson('cikmis.json');
 // N: data/nokta.json { nokta: [ad, konu, fikir, yanlış] }. M: MEB paketinin sorular.json'u (yayında yoktur), 9–10 bölümleri de onunla gelir.
-function ready(d, N, M) {
+function ready(d, N, M, C) {
   S = d; QM = new Map(); S.temel ||= d.beceri; S.nokta = N || {}; S.bk = {}; S.sekil = M?.sekil || {};
   S.beceri = { ...S.temel }; for (const [b, n] of Object.entries(S.nokta)) S.beceri[b] ||= [n[0], n[1]];
   for (const k of d.konular) k.soru.forEach(q => { if (!q.an && k.ny?.[q.b]) q.an = k.ny[q.b]; QM.set(q.id, { q, k }); });   // k.ny: nokta → onu öğreten ders adımı
   for (const [id, k] of Object.entries(M?.konu || {})) S.bk[id] = { id, ders: k.ders, ad: k.ad, bolum: +id.slice(1), hafta: [0, 0], soru: [], video: [], kod: [] };
   for (const k of d.konular) k.res = [];
   for (const r of M?.soru || []) { const k = konuBul(r.k); if (!k) continue; const q = { ...r, an: k.ny?.[r.b], meb: 1, o: r.t ? ['', '', '', '', ''] : null }; QM.set(q.id, { q, k }); if (q.t) k.res?.push(q); }
+  // Çıkmış TYT soruları: noktası yok, konusu var. Nokta deposunda çözümüyle duranlar yalnız video bağlantısı alır.
+  for (const [id, [ders, ad]] of Object.entries(C?.yok || {})) S.bk[id] = { id, ders, ad, bolum: 0, yok: 1, hafta: [0, 0], soru: [], video: [], kod: [] };
+  for (const r of C?.soru || []) {
+    const v = QM.get(r.id); if (v) { v.q.vid = r.v; continue; }
+    const ch = /^b\d{3}$/.test(r.k) && D.ch.get(+r.k.slice(1)); if (ch) S.bk[r.k] ||= { id: r.k, ders: ch.grup, ad: ch.ad, bolum: ch.no, hafta: [0, 0], soru: [], video: [], kod: [] };
+    const k = konuBul(r.k); if (!k) continue; const q = { id: r.id, k: r.k, c: r.c, g: r.g, w: r.w, h: r.h, t: 1, meb: 1, cs: 1, vid: r.v, kay: `${r.y} TYT`, o: ['', '', '', '', ''], z: '' }; QM.set(q.id, { q, k }); k.res?.push(q);
+  }
   for (const { q, k: kid } of uretecYanlislari()) { const k = konuBul(kid); if (k) QM.set(q.id, { q, k }); }
 }
 const konuBul = (id) => S.konular.find(x => x.id === id) || S.bk[id];
-const kYol = (k) => (k.bolum ? `#b${k.bolum}/konu` : `#11/${k.id}`);
+const kYol = (k) => (k.yok ? '#11/tyt' : k.bolum ? `#b${k.bolum}/konu` : `#11/${k.id}`);
 const sorular = (k) => [...(k.res || []), ...k.soru];   // önce resimli test soruları, sonra yazılı olanlar
 const elle = (q) => q.meb && !q.t;                 // açık uçlu: öğrenci cevabını kendi karşılaştırır
 // depo.js'in gördüğü yüz
@@ -57,7 +66,7 @@ const X = {
   taze: (b) => { const ids = []; if (ikiziVar(b)) while (ids.length < 3) { const id = ikizUret(b, ids.map(i => QM.get(i).q)); if (!id) break; ids.push(id); } return ids; },
   seri: (...a) => seri(...a), videoBox: (...a) => videoBox(...a), md: (t) => md(t), mdi: (t) => mdi(t), hafta: () => haftaNo(),
   konuSirasi: () => Object.keys(DERS).flatMap(d => S.konular.filter(k => k.ders === d).map(k => k.id)), acikYanlis: () => [...new Set(tumYanlislar().filter(y => y.kaynak === '11' && y.acik && QM.has(y.id) && !QM.get(y.id).q.uret).map(y => y.id))],
-  mebHtml: (q) => mebHtml(q), cevapHtml: (q) => cevapHtml(q), kaydet: (id, r, s) => soruKaydet(id, r, s), yz: { oku: (d) => get('z:' + d) || {}, yaz: (d, v) => put('z:' + d, v) },
+  mebHtml: (q) => mebHtml(q), cevapHtml: (q) => cevapHtml(q), kaydet: (id, r, s, opt) => soruKaydet(id, r, s, opt), yz: { oku: (d) => get('z:' + d) || {}, yaz: (d, v) => put('z:' + d, v) },
 };
 const beceriAdi = (b) => S.beceri?.[b]?.[0];
 // Aynı beceriden taze üreteç sorusu; asıl sorunun ya da eldekilerin sayılarını tekrarlamaz
@@ -79,7 +88,7 @@ function kaybettirenler() {
   for (const [id, r] of allBy('q:')) if (r && r.r !== 'D' && !depoda.has(id.slice(5))) L.push({ id: id.slice(5), tur: r.s ? 'yanlis' : 'bos', t: r.t });
   for (const y of L) {
     const b = QM.get(y.id)?.q.b; if (!QM.has(y.id)) continue;
-    if (!beceriAdi(b)) { etiketsiz++; continue; }
+    if (!beceriAdi(b)) { if (!QM.get(y.id).q.cs) etiketsiz++; continue; }
     const g = o.get(b) || { b, yanlis: 0, bos: 0, t: 0 }; g[y.tur]++; g.t = Math.max(g.t, y.t || 0); o.set(b, g);
   }
   return { liste: [...o.values()].sort((x, y) => y.yanlis + y.bos - x.yanlis - x.bos || y.t - x.t), etiketsiz };
@@ -114,8 +123,8 @@ export const yaziliDonemi = () => sinirli().donem;
 export const dersDokum = (l) => Object.entries(l.reduce((o, v) => ({ ...o, [v.ders]: (o[v.ders] || 0) + 1 }), {})).map(([d, n]) => `${d} ${n}`).join(' · ');
 
 // Kokpit için: 11. sınıf verisi, açık yanlışlı noktalar ve bu haftaya kadarki noktaların durumu. Veri yoksa null.
-export const usVerisi = () => Promise.all([loadS11(), loadNokta(), mebJson('sorular.json'), yaziliVeri().catch(() => null)]).then(([d, N, M, V]) => {
-  if (!d.konular.length) return null; ready(d, N, M); const h = haftaNo(), islenen = (q) => { const k = konuBul(q.k); return X.ad(q.b) && !k.bolum && k.hafta[0] <= h; };
+export const usVerisi = () => Promise.all([loadS11(), loadNokta(), mebJson('sorular.json'), yaziliVeri().catch(() => null), cikmis()]).then(([d, N, M, V, C]) => {
+  if (!d.konular.length) return null; ready(d, N, M, C); const h = haftaNo(), islenen = (q) => { const k = konuBul(q.k); return X.ad(q.b) && !k.bolum && k.hafta[0] <= h; };
   return { konular: d.konular, hafta: h, DERS, yazili: V && yaziliPlan(X, V), kayip: kaybettirenler().liste.map(g => ({ ...g, ad: beceriAdi(g.b), k: S.beceri[g.b][1] })), noktalar: [...noktalar(X.sorular().filter(islenen), X.kayit, X.acikNoktalar()).values()] };
 });
 
@@ -124,13 +133,14 @@ export function onbir({ app, crumbs, route }) {
   const sub = route.sub || '';
   crumbs.innerHTML = sub ? '<a href="#11">11. Sınıf</a><span class="sep">/</span><b id="cr11"></b>' : '<b>11. Sınıf</b>';
   app.innerHTML = '<div class="skeleton" style="height:260px"></div>';
-  Promise.all([loadS11(), loadNokta(), mebJson('sorular.json'), mdReady().catch(() => null), hocalarYukle()]).then(([d, N, M]) => {
+  Promise.all([loadS11(), loadNokta(), mebJson('sorular.json'), mdReady().catch(() => null), hocalarYukle(), cikmis()]).then(([d, N, M, , , C]) => {
     if (dead) return;
     if (!d.konular.length) { app.innerHTML = '<div class="card empty"><h3>11. sınıf verisi yüklenemedi</h3><p>İnternetini kontrol edip sayfayı yenile.</p></div>'; return; }
-    ready(d, N, M);
+    ready(d, N, M, C);
     const cr = (t) => { const e = $('#cr11'); if (e) e.textContent = t; };
     if (!sub) off = hub(app);
     else if (sub === 'coz') { cr('Tak tak çöz'); off = coz(app, route.arg); }
+    else if (sub === 'tyt') { crumbs.innerHTML = `<a href="#denemeler">Denemeler</a><span class="sep">/</span>${route.arg ? '<a href="#11/tyt">Çıkmış TYT’ler</a>' : '<b>Çıkmış TYT’ler</b>'}`; off = tyt(app, route.arg, X, C); }
     else if (sub === 'deneme') { cr('Deneme gecesi'); off = deneme(app); }
     else if (sub === 'sonbakis') { cr('Son bakış'); off = sonbakis(app); }
     else if (sub === 'depo') { const k = konuBul(route.arg); crumbs.innerHTML = k ? `<a href="#11/depo">Soru deposu</a><span class="sep">/</span><b>${esc(k.ad)}</b>` : '<a href="#11">11. Sınıf</a><span class="sep">/</span><b>Soru deposu</b>'; off = depo(app, route.arg, X); }
@@ -160,7 +170,7 @@ function hub(app) {
   app.innerHTML = `
   <header class="mast on-mast"><div><div class="kicker">Maarif Modeli · ${h}. hafta</div><h1>11. Sınıf</h1>
     <p>Bugüne kadar işlenen <b>${kap.length} konu</b> hazır: kısa özet, formül, tuzak, kart, soru ve gerçek hoca videosu.</p>
-    <div class="row"><a class="btn btn-p" href="#11/coz">Tak tak çöz${I.arrow}</a><a class="btn" href="#11/yazili">Yazılılar</a><a class="btn" href="#11/depo">Soru deposu</a><a class="btn" href="#11/deneme">Deneme gecesi</a><a class="btn" href="#11/sonbakis">Son bakış</a><a class="btn" href="#hocalar">Hocalar</a></div></div>
+    <div class="row"><a class="btn btn-p" href="#11/coz">Tak tak çöz${I.arrow}</a><a class="btn" href="#11/yazili">Yazılılar</a><a class="btn" href="#11/depo">Soru deposu</a><a class="btn" href="#11/tyt">Çıkmış TYT’ler</a><a class="btn" href="#11/deneme">Deneme gecesi</a><a class="btn" href="#11/sonbakis">Son bakış</a><a class="btn" href="#hocalar">Hocalar</a></div></div>
     <div class="count"><span class="big num">${tot.D}</span><span class="label">doğru / ${tot.n} soru</span><small>${tot.D + tot.Y ? `isabet %${pct(tot.D, tot.D + tot.Y)}` : 'henüz başlamadın'}</small></div></header>
   ${dq || dc ? `<a class="today-strip" href="#11/coz/tekrar">${I.tekrar}<span class="tx"><b>Bugün 11. sınıftan ${dq} soru${dc ? ` ve ${dc} kart` : ''} tekrar bekliyor</b><span>Yapamadıkların, unutmaya yakın olduğun gün yeniden gelir.</span></span>${I.arrow}</a>` : ''}
   ${beceriHtml()}
@@ -231,10 +241,10 @@ function konu(app, k) {
 function mebKarti(kid) {
   const acik = kid[0] !== 'b', L = X.sorular().filter(q => q.meb && q.k === kid && !(acik && QM.get(q.id).q.t)); if (!L.length) return '';
   const D_ = L.filter(q => get('q:' + q.id)?.r === 'D').length, n = L.filter(q => get('q:' + q.id)).length;
-  return `<section class="card mk"><div class="card-h"><h2>${acik ? 'Kâğıda yazarak çöz' : 'MEB’in sorduğu'}</h2><span class="label">${n ? `${D_} doğru / ${L.length} soru` : `${L.length} soru`}</span>${sepBtn(L.map(q => 'q:' + q.id).join('|'), 'Hepsini sepete ekle')}</div><p class="muted">${acik ? 'Ders kitabının açık uçlu soruları, yazılıdaki gibi. Cevabını yaz, sonra karşılaştır.' : 'Ders kitabının ve çıkmış sınavların en ölçücü soruları. Her biri ayrı bir noktayı yoklar, bitince eksiğin çıkar.'}</p><div class="row"><a class="btn btn-p" href="#11/depo/${kid}">${n && n < L.length ? 'Kaldığın yerden çöz' : 'Çözmeye başla'}${I.arrow}</a></div></section>`;
+  return `<section class="card mk"><div class="card-h"><h2>${acik ? 'Kâğıda yazarak çöz' : 'MEB’in sorduğu'}</h2><span class="label">${n ? `${D_} doğru / ${L.length} soru` : `${L.length} soru`}</span>${sepBtn(L.map(q => 'q:' + q.id).join('|'), 'Hepsini sepete ekle')}</div><p class="muted">${acik ? 'Ders kitabının açık uçlu soruları, yazılıdaki gibi. Cevabını yaz, sonra karşılaştır.' : 'Ders kitabının ve çıkmış sınavların en ölçücü soruları, 2018-2026 TYT’leri içinde. Bitince eksiğin çıkar.'}</p><div class="row"><a class="btn btn-p" href="#11/depo/${kid}">${n && n < L.length ? 'Kaldığın yerden çöz' : 'Çözmeye başla'}${I.arrow}</a></div></section>`;
 }
 // 9–10 bölüm sayfası için: veri gerekiyorsa yükler, kartı döndürür
-export const bolumKarti = (no) => (mebVar() ? Promise.all([loadS11(), loadNokta(), mebJson('sorular.json')]).then(([d, N, M]) => { if (!M || !d.konular.length) return ''; ready(d, N, M); return mebKarti('b' + no); }).catch(() => '') : Promise.resolve(''));
+export const bolumKarti = (no) => (mebVar() ? Promise.all([loadS11(), loadNokta(), mebJson('sorular.json'), cikmis()]).then(([d, N, M, C]) => { if (!M || !d.konular.length) return ''; ready(d, N, M, C); return mebKarti('b' + no); }).catch(() => '') : Promise.resolve(''));
 const ciktiRow = (z) => `<label class="check${Store.get('kazanim', z.kod) ? ' done' : ''}"><input type="checkbox" data-kod="${esc(z.kod)}" ${Store.get('kazanim', z.kod) ? 'checked' : ''}>
   <span class="txt"><span class="code">${esc(z.kod)}</span>${esc(z.metin)}${z.alt?.length ? `<details><summary>${z.alt.length} alt madde</summary><ul>${z.alt.map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>` : ''}</span></label>`;
 function kazanimChange(e) {
@@ -303,12 +313,13 @@ function seri(box, ids, opt = {}) {
   // Sözlü çözümü olan soruda: seçtiğin şıkkın yanılgısı, adımlar, kontrol satırı, öteki şıklar. Olmayanda tek satırlık çözüm.
   const cozumHtml = (q, s) => {
     const k = QM.get(q.id).k, fikir = q.an && k.anla?.[q.an - 1] ? `<a class="cz-a" href="#11/${k.id}/anla-${q.an}">Bu sorunun fikri: ${esc(k.anla[q.an - 1][1])}</a>` : '';
-    if (!q.yol) return `<div class="on-coz md"><b>Cevap ${q.c}.</b> ${mdi(q.z)}</div>${fikir}`;
+    const vid = q.vid ? `<a class="btn on-vid" href="https://meb.ai/${esc(q.vid)}" target="_blank" rel="noopener">MEB’in video çözümü</a>` : '';
+    if (!q.yol) return `<div class="on-coz md"><b>Cevap ${q.c}.</b> ${q.z ? mdi(q.z) : ''}</div>${vid}${fikir}`;
     const oteki = Object.entries(q.n || {}).filter(([L]) => L !== s);
     return `<div class="cz">${s && q.n?.[s] ? `<div class="cz-t md"><b>${s} dedin.</b> ${mdi(q.n[s])}</div>` : ''}
       ${cevapHtml(q)}<ol class="cz-y md">${q.yol.map(x => `<li>${mdi(x)}</li>`).join('')}</ol><p class="cz-k md"><b>Kontrol:</b> ${mdi(q.kt)}</p>${q.y ? `<p class="cz-k md"><b>En sık yanlış:</b> ${mdi(q.y)}</p>` : ''}
       ${oteki.length ? `<details class="cz-o"><summary>Öteki şıklar neden olmaz?</summary>${oteki.map(([L, t]) => `<p class="md"><b>${L}</b> ${mdi(t)}</p>`).join('')}</details>` : ''}
-      ${fikir}</div>`;
+      ${vid}${fikir}</div>`;
   };
   const noktaHtml = (q) => (q.b && beceriAdi(q.b) && !location.hash.includes('/nokta/') ? `<a class="cz-a" href="#11/nokta/${esc(q.b)}">Bu noktaya çalış: ${esc(beceriAdi(q.b))}</a>` : '');
   // "Emin değildim": cevaptan önceki kayıttan yeniden hesaplanır, ikinci dokunuş geri alır
@@ -366,7 +377,7 @@ function seri(box, ids, opt = {}) {
     box.innerHTML = `<div class="on-bit"><div class="row" style="align-items:flex-end"><span class="big num">${fmtNet(D - Y / 4)}</span><span class="muted" style="margin-bottom:6px">net / ${ids.length} · ${mmss(Math.round((Date.now() - t0) / 1000))}</span></div>
       <p class="muted" style="margin:8px 0 18px">${D} doğru, ${Y} yanlış, ${B} boş. ${yan.length ? 'Aşağıdakileri şimdi çöz, yarın unutmazsın.' : 'Hepsi doğru, bu konular tamam.'}</p>
       <div class="on-g">${[...g.values()].sort((a, b) => a.D / a.n - b.D / b.n).map(o => `<a href="${kYol(o.k)}" style="--acc:${DERS[o.k.ders][1]}"><i></i><span>${esc(o.k.ad)}</span><b class="mono">${o.D}/${o.n}</b></a>`).join('')}</div>
-      ${opt.dk && yan.length ? `<div class="on-yan">${yan.map(id => { const { q, k } = QM.get(id); return `<details><summary><span class="md">${mdi(q.s.split('\n')[0])}</span></summary><p class="src">Senin cevabın: ${cev[id]?.s || 'boş'}</p>${cozumHtml(q, cev[id]?.s)}${sebepHtml(id)}${ikizHtml(q)}<button class="btn btn-s" type="button" data-yv="${esc(id)}">Hocadan dinle</button><div></div><div class="on-mini"></div></details>`; }).join('')}</div>` : ''}
+      ${opt.dk && yan.length ? `<div class="on-yan">${yan.map(id => { const { q, k } = QM.get(id); return `<details><summary><span class="md">${q.meb ? esc(q.kay) : mdi(q.s.split('\n')[0])}</span></summary>${q.meb ? mebHtml(q) : ''}<p class="src">Senin cevabın: ${cev[id]?.s || 'boş'}</p>${cozumHtml(q, cev[id]?.s)}${sebepHtml(id)}${ikizHtml(q)}<button class="btn btn-s" type="button" data-yv="${esc(id)}">Hocadan dinle</button><div></div><div class="on-mini"></div></details>`; }).join('')}</div>` : ''}
       <div class="row" style="margin-top:20px">${yan.length ? `<button class="btn btn-p" type="button" data-tek>Yapamadıklarımı tekrar çöz (${yan.length})</button>` : ''}<a class="btn" href="#11/coz" data-yeni>Yeni tur</a><a class="btn" href="#11">Konulara dön</a></div></div>`;
     box._yan = yan;
   }
@@ -403,7 +414,7 @@ function seri(box, ids, opt = {}) {
   const git = (n) => { if (opt.gen && n > 0 && i === ids.length - 1) { if (cev[ids[i]]) ids.push(yeniU()); else { ids[i] = yeniU(); paint(); return; } } i = Math.max(0, Math.min(ids.length - 1, i + n)); paint(); ust(); };
   const ust = () => { const r = box.getBoundingClientRect(); if (r.top < 50 || r.top > innerHeight * 0.6) window.scrollTo({ top: scrollY + r.top - 76 }); };
   const kd = (e) => {
-    if (bitti || opt.tekKonu || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (bitti || (opt.tekKonu && !opt.tus) || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
     const L = e.key.toUpperCase(); if (HARF.includes(L) && L.length === 1) sec(L);
     else if (e.key === 'ArrowRight' || (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON')) { if (opt.gen || i < ids.length - 1) git(1); else if (cev[ids[i]]) bitir(); }
     else if (e.key === 'ArrowLeft' && i) { i--; paint(); ust(); }

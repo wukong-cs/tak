@@ -12,7 +12,7 @@ export function bul(liste, q, en = 30) {
   return liste.filter((x) => t.every((y) => x.a.includes(y))).map((x) => [puan(x), x]).sort((a, b) => a[0] - b[0] || a[1].ad.length - b[1].ad.length).slice(0, en).map((x) => x[1]);
 }
 const GIT = [['Kokpit', '#kokpit', I.kokpit], ['Eksik taraması', '#11/depo', I.konu], ['Yazılılar', '#11/yazili', I.onbir], ['Sepet', '#sepet', I.down], ['Tak tak çöz', '#11/coz', I.onbir], ['Bugünkü tekrar', '#tekrar', I.tekrar], ['11. sınıf konuları', '#11', I.onbir], ['9–10 kitapları', '#dersler', I.dersler], ['Son bakış: formül ve tuzaklar', '#11/sonbakis', I.eye], ['Deneme gecesi', '#11/deneme', I.moon], ['Hocaları karşılaştır', '#hocalar', I.video],
-  ['Denemelerim', '#denemeler', I.denemeler], ['Asistan ve çalışma planı', '#asistan', I.asistan], ['Resmî program, öğrenme çıktıları', '#11/program', I.konu], ['Ayarlar, yedek ve MEB paketi', '#ayarlar', I.ayarlar]];
+  ['Denemelerim', '#denemeler', I.denemeler], ['Çıkmış TYT’ler (2018-2026)', '#11/tyt', I.denemeler], ['Asistan ve çalışma planı', '#asistan', I.asistan], ['Resmî program, öğrenme çıktıları', '#11/program', I.konu], ['Ayarlar, yedek ve MEB paketi', '#ayarlar', I.ayarlar]];
 let L = null, bulunan = [], sec = 0, kutu = null;
 async function yukle() {
   const [d, N] = await Promise.all([loadS11(), loadNokta()]), K = new Map(d.konular.map((k) => [k.id, k])), AD = (g) => D.meta.gruplar?.[g] || '';

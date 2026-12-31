@@ -31,7 +31,7 @@ export function parseRoute(hash = location.hash) {
   if (m) return { view: 'bolum', no: +m[1], test: +(m[2] || 0), tab: m[3] || 'test', nav: 'dersler' };
   const [a, b] = h.split('/');
   if (!a || a === 'kokpit') return { view: 'kokpit', nav: 'kokpit' };
-  if (a === '11' || a === 'onbir') return { view: 'onbir', sub: b, arg: h.split('/')[2], nav: 'onbir' };
+  if (a === '11' || a === 'onbir') return { view: 'onbir', sub: b, arg: h.split('/')[2], nav: b === 'tyt' ? 'denemeler' : 'onbir' };
   const an = /^anla\/b(\d{3})(?:\/(\d+))?$/.exec(h);   // 9–10 bölümünün konu anlatımı
   if (an) return { view: 'anla', no: +an[1], adim: +(an[2] || 1), nav: 'dersler' };
   if (a === 'sepet') return { view: 'onbir', sub: 'sepet', nav: '' };

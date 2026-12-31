@@ -131,11 +131,11 @@ function konuTab(el, ch) {
       return;
     }
     const icon = { kavram: 'Kavram', formul: 'Formül', tuzak: 'Sınav tuzağı', ornek: 'Örnek', ipucu: 'İpucu' };
-    el.innerHTML = `<div class="grid g-21" style="align-items:start">${kzCard()}<div class="stack">${oz ? `<div class="card-h" style="margin:0"><h2>Konu özeti</h2><span class="label">${oz.kartlar.length} kart</span></div>
+    el.innerHTML = `<div class="grid g-21" style="align-items:start">${kzCard()}<div class="stack"><section class="card kt" id="kt" hidden></section><div id="mk" hidden></div>${oz ? `<div class="card-h" style="margin:0"><h2>Konu özeti</h2><span class="label">${oz.kartlar.length} kart</span></div>
       <div class="oz-grid">${oz.kartlar.map(k => `<article class="oz ${esc(k.tip)}"><div class="oz-k"><span class="tag ${k.tip === 'tuzak' ? 'tag-bad' : k.tip === 'ipucu' ? '' : 'tag-acc'}">${icon[k.tip] || esc(k.tip)}</span><span class="src">${(k.kazanim || []).map(esc).join(' · ')}</span></div>
         <h3 style="margin-bottom:8px">${esc(k.baslik.replace(/^Sınav tuzağı · /, ''))}</h3><div class="md">${md(k.govde)}</div></article>`).join('')}</div>`
       : `<div class="slot"><b style="color:var(--text)">Bu bölümde resimli özet yok</b><br>MEB ders kitabında bu konu için kırpılabilecek anlatım kutusu veya çözümlü örnek bulunmuyor (paragraf, dil bilgisi ve ÖSYM soru bölümleri). <a href="#b${ch.no}/video">Video Kampı</a> ve <a href="#b${ch.no}">Kitap Testleri</a> ile çalış.</div>`}</div></div>`;
-    paintCount();
+    paintCount(); ekKartlar(el, ch.no);
   });
 }
 // MEB paketi varsa: kitabın şekilleri ve ölçücü soruları
